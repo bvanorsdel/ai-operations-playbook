@@ -1,0 +1,135 @@
+{
+  "week_start": "2027-03-01",
+  "week_end": "2027-03-07",
+  "rules": {
+    "weeks_before_stop": 6
+  },
+  "channels": [
+    {
+      "name": "Email to past customers",
+      "weeks_of_effort": 4,
+      "this_week": {
+        "activity": 180,
+        "replies": 14,
+        "signups": 6,
+        "purchases": 2
+      },
+      "last_week": {
+        "activity": 175,
+        "replies": 11,
+        "signups": 4,
+        "purchases": 1
+      },
+      "to_date": {
+        "signups": 17,
+        "complaints": 0
+      }
+    },
+    {
+      "name": "Trade show follow-up",
+      "weeks_of_effort": 6,
+      "this_week": {
+        "activity": 25,
+        "replies": 3,
+        "signups": 0,
+        "purchases": 0
+      },
+      "last_week": {
+        "activity": 40,
+        "replies": 5,
+        "signups": 0,
+        "purchases": 0
+      },
+      "to_date": {
+        "signups": 0,
+        "complaints": 0
+      }
+    },
+    {
+      "name": "Search ads",
+      "weeks_of_effort": 3,
+      "this_week": {
+        "activity": 2100,
+        "replies": null,
+        "signups": 2,
+        "purchases": 0
+      },
+      "last_week": {
+        "activity": 1950,
+        "replies": null,
+        "signups": 3,
+        "purchases": 1
+      },
+      "to_date": {
+        "signups": 8,
+        "complaints": null
+      }
+    },
+    {
+      "name": "Text reminders",
+      "weeks_of_effort": 2,
+      "this_week": {
+        "activity": 300,
+        "replies": 9,
+        "signups": 1,
+        "purchases": 0
+      },
+      "last_week": {
+        "activity": 280,
+        "replies": 12,
+        "signups": 2,
+        "purchases": 0
+      },
+      "to_date": {
+        "signups": 3,
+        "complaints": 2
+      }
+    },
+    {
+      "name": "Partner newsletter",
+      "weeks_of_effort": 2,
+      "this_week": {
+        "activity": 1,
+        "replies": 0,
+        "signups": 0,
+        "purchases": 0
+      },
+      "last_week": {
+        "activity": 1,
+        "replies": 0,
+        "signups": 0,
+        "purchases": 0
+      },
+      "to_date": {
+        "signups": 0,
+        "complaints": 0
+      }
+    },
+    {
+      "name": "Webinar",
+      "weeks_of_effort": 0,
+      "this_week": {
+        "activity": 0,
+        "replies": 0,
+        "signups": 0,
+        "purchases": 0
+      },
+      "last_week": {
+        "activity": 0,
+        "replies": 0,
+        "signups": 0,
+        "purchases": 0
+      },
+      "to_date": {
+        "signups": 0,
+        "complaints": 0
+      }
+    }
+  ],
+  "try_next": [
+    "Send the past-customer email to people who last ordered 12 to 18 months ago."
+  ],
+  "gaps": [
+    "The ad platform does not report replies or complaints, so both show as not read."
+  ]
+}

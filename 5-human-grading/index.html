@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade the messages</title>
+<style>
+  :root { --page: #f5f6f4; --card: #fff; --ink: #1c211e; --soft: #59625c; --line: #cfd5d0; --mark: #1d5c45; --on-mark: #fff; --error: #a3261b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #161a18; --card: #1f2522; --ink: #e9ede9; --soft: #a7b1aa; --line: #3c4640; --mark: #8fd3b4; --on-mark: #10231b; --error: #ff9d92; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 700px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  h1 { font-size: 17px; margin: 0; }
+  .context, label.notes, #status { color: var(--soft); }
+  .context { margin: 0 0 8px; }
+  .text { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 0 0 24px; font-size: 19px; white-space: pre-line; overflow-wrap: anywhere; }
+  fieldset { border: 0; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+  button:hover { border-color: var(--mark); }
+  button[aria-pressed="true"] { background: var(--mark); color: var(--on-mark); border-color: var(--mark); }
+  fieldset button { text-align: left; }
+  kbd { font: inherit; opacity: .7; margin-right: 10px; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 6px; padding: 10px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  #status { min-height: 1.6em; }
+  #status.error { color: var(--error); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="progress">Loading</h1>
+    <div><button id="back">Back</button> <button id="next">Next</button></div>
+  </header>
+  <p class="context" id="context"></p>
+  <p class="text" id="text"></p>
+  <fieldset id="grades"><legend>Your grade</legend></fieldset>
+  <label class="notes" for="notes">What bothers you about it? A few words is enough.</label>
+  <textarea id="notes"></textarea>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let items = [], names = [], session = "", at = 0;
+let saving = Promise.resolve();  // saves run one at a time, so the last choice always wins
+
+function say(message, isError) {
+  $("status").textContent = message;
+  $("status").className = isError ? "error" : "";
+}
+
+function drawStatus() {
+  const item = items[at];
+  $("progress").textContent = `Item ${at + 1} of ${items.length}, ${items.filter((i) => i.grade).length} graded`;
+  for (const button of $("grades").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.value === item.grade));
+  }
+}
+
+function draw() {
+  const item = items[at];
+  $("context").textContent = item.context;
+  $("text").textContent = item.text;
+  $("notes").value = item.draft ?? item.notes;
+  $("back").disabled = at === 0;
+  $("next").disabled = at === items.length - 1;
+  drawStatus();
+}
+
+async function send(item, grade, notes) {
+  try {
+    const answer = await fetch("/grade", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session, id: item.id, version: item.version, grade, notes }),
+    });
+    const body = await answer.json();
+    if (!answer.ok) throw new Error(body.error);
+    Object.assign(item, body);
+    if (item.draft === notes) delete item.draft;
+    say(`Saved item ${items.indexOf(item) + 1}.`);
+    return true;
+  } catch (error) {
+    say(`Item ${items.indexOf(item) + 1} was not saved: ${error.message}`, true);
+    return false;
+  } finally {
+    drawStatus();
+  }
+}
+
+function save(item, grade) {
+  const notes = item.draft ?? item.notes;
+  saving = saving.then(() => send(item, grade ?? item.grade, notes));
+  return saving;
+}
+
+async function choose(grade) {
+  const item = items[at];
+  if ((await save(item, grade)) && items[at] === item) move(1, true);
+}
+
+function move(step, keepStatus) {
+  const target = at + step;
+  if (target < 0 || target >= items.length) return;
+  at = target;
+  if (!keepStatus) say("");
+  draw();
+}
+
+$("back").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("notes").oninput = () => { items[at].draft = $("notes").value; };
+$("notes").onchange = () => {
+  if (items[at].grade) save(items[at]);
+  else if (items[at].draft) say("Pick a grade to save this note.");
+};
+window.onbeforeunload = (event) => {
+  if (items.some((item) => (item.draft ?? item.notes) !== item.notes)) event.preventDefault();
+};
+document.addEventListener("keydown", (event) => {
+  if (event.target === $("notes") || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const grade = names[Number(event.key) - 1];
+  if (grade) choose(grade);
+  else if (event.key === "ArrowLeft") move(-1);
+  else if (event.key === "ArrowRight") move(1);
+});
+
+fetch("/items").then((answer) => answer.json()).then((data) => {
+  if (data.error) return say(data.error, true);
+  items = data.items;
+  session = data.session;
+  names = Object.keys(data.grades);
+  names.forEach((name, index) => {
+    const button = document.createElement("button");
+    const key = document.createElement("kbd");
+    key.textContent = index + 1;
+    button.append(key, data.grades[name]);
+    button.value = name;
+    button.onclick = () => choose(name);
+    $("grades").append(button);
+  });
+  at = Math.max(0, items.findIndex((item) => !item.grade));
+  draw();
+}).catch(() => say("Cannot load the sheet. Is grade.py still running?", true));
+</script>
+</body>
+</html>

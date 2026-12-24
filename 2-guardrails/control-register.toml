@@ -1,0 +1,36 @@
+# Control register
+#
+# One entry per check: the reason it exists, who owns it, the test that
+# proves it works, and the condition under which it should be removed.
+#
+# check_register.py fails if a hook in the settings file has no entry here.
+
+[[control]]
+id = "require-model"
+file = "hooks/require_model.py"
+test = "tests/test_require_model.py"
+owner = "Operations lead"
+why = "Helper agents that named no model ran on the most expensive one, and nobody noticed until the weekly allowance was nearly gone."
+retire_when = "The tool itself makes the model a required choice."
+review_by = 2027-06-30
+if_it_breaks = "open"
+
+[[control]]
+id = "protect-production"
+file = "hooks/protect_production.py"
+test = "tests/test_protect_production.py"
+owner = "System owner"
+why = "An agent that can reach both a practice and a live database can mistake one for the other."
+retire_when = "Agents reach the live system only through a role that cannot write."
+review_by = 2027-06-30
+if_it_breaks = "closed"
+
+[[control]]
+id = "memory-budget"
+file = "hooks/memory_budget.py"
+test = "tests/test_memory_budget.py"
+owner = "Operations lead"
+why = "A written size limit was broken five times in one month. People and AIs both forget a rule at the moment they are breaking it."
+retire_when = "The tool limits or pages its own memory file."
+review_by = 2027-06-30
+if_it_breaks = "open"

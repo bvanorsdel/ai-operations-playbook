@@ -1,0 +1,8 @@
+{
+  "guarded_servers": ["database"],
+  "read_actions": ["list_tables", "list_projects", "get_logs", "search_docs"],
+  "practice_actions": ["execute_sql", "apply_migration"],
+  "target_field": "project_id",
+  "practice_targets": ["example-practice"],
+  "database_clients": ["psql", "pg_dump", "pg_restore", "mysql", "sqlcmd", "postgres://", "postgresql://"]
+}
