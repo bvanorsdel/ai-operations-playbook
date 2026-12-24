@@ -42,9 +42,9 @@ I've also written short notes on [connecting a product to AI assistants](notes/m
 
 [![Animation: a guided walk through a 3D model of a made-up pet food business, one order at a time](system-map/walkthrough.webp)](system-map/)
 
-I can't show the inside of the real product, so this is a similar example to a map we made for one of our other projects with this dark software factory. The business here is invented: made-to-order meals for dogs with allergies. The kind of map is real. It has 85 parts on six floors, with the outside companies floating beyond the walls, and it follows one order from the first question to the follow-up text.
+I can't show the inside of the real product, so this is a similar example to a map we made with this dark software factory. The business here is invented: made-to-order meals for dogs with allergies. The kind of map is real. It has 85 parts: 71 on six floors, and 14 outside companies floating beyond the walls. It follows one order from the first question to the follow-up text.
 
-[Open the map and walk through it yourself](system-map/), including the version where something goes wrong.
+[See how it works, and how to walk through it yourself](system-map/), including the version where something goes wrong.
 
 ## The tools behind it
 

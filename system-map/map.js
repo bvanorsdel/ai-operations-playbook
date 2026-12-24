@@ -59,7 +59,21 @@
     return items.length ? [make("h3", { textContent: title }), make("ul", { className: "links" }, ...items)] : [];
   }
   function drawPanel() {
-    const box = el("detail");
+    const box = el("detail"), held = box.contains(document.activeElement) && nameOf(document.activeElement);
+    fillPanel(box);
+    /* Redrawing removes the button that was just pressed, so give the keyboard its place back. */
+    if (held) {
+      const same = [...box.querySelectorAll("button")].find(b => nameOf(b) === held && !b.disabled);
+      const title = box.querySelector("h2");
+      title.tabIndex = -1;
+      (same ?? title).focus();
+    }
+    const words = [...box.querySelectorAll(".where, h2, p")].map(n => n.textContent).filter(Boolean).join(". ");
+    if (el("spoken").textContent !== words) el("spoken").textContent = words;
+    el("panel").scrollTop = 0;
+  }
+  const nameOf = b => b.getAttribute("aria-label") ?? (b.textContent === "Pause" ? "Play" : b.textContent);
+  function fillPanel(box) {
     box.style.removeProperty("--c");
     if (tour) {
       const s = tour.steps[step], last = tour.steps.length - 1;
@@ -96,7 +110,6 @@
         key,
         make("p"), make("p", { className: "where", textContent: `${parts.length} parts and ${links.length} connections` }));
     }
-    el("panel").scrollTop = 0;
   }
 
   for (const t of tours) {
@@ -114,10 +127,11 @@
       h.style.setProperty("--c", `var(--${f.id})`);
       return [h, make("ul", { className: "links" }, ...found.map(p => partButton(p)))];
     }));
+    if (!el("floors").children.length) el("floors").append(make("p", { textContent: "No part matches that." }));
   }
   el("find").addEventListener("input", drawList);
   addEventListener("keydown", e => {
-    if (e.target.tagName === "INPUT") return;
+    if (e.target.tagName === "INPUT" || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "Escape") choose(null);
     if (tour && e.key === "ArrowRight" && step + 1 < tour.steps.length) { stop(); walk(tour, step + 1); }
     if (tour && e.key === "ArrowLeft" && step) { stop(); walk(tour, step - 1); }
@@ -239,24 +253,35 @@
     const screen = at => { eye.copy(at).project(camera); return Math.abs(eye.z) > 1 ? null : [(eye.x + 1) * w / 2, (1 - eye.y) * h / 2]; };
     function placeNames() {
       const taken = [];
-      const put = (s, x, y, always) => {
+      /* Take the first spot that's free. A name that matters is shown even when none is. */
+      const put = (s, spots, always) => {
         const sw = s.offsetWidth, sh = s.offsetHeight;
-        x = Math.min(Math.max(x, 4), w - sw - 4);
-        const clash = taken.some(([a, b, c, d]) => x < a + c + 4 && x + sw + 4 > a && y < b + d + 2 && y + sh + 2 > b);
-        if ((clash && !always) || y < 0 || y > h - sh) { s.style.visibility = "hidden"; return; }
-        taken.push([x, y, sw, sh]);
+        const inside = spots.map(([x, y]) => [Math.min(Math.max(x, 4), w - sw - 4), y]).filter(([, y]) => y >= 0 && y <= h - sh);
+        const free = inside.find(([x, y]) => !taken.some(([a, b, c, d]) => x < a + c + 4 && x + sw + 4 > a && y < b + d + 2 && y + sh + 2 > b));
+        const spot = free ?? (always ? inside[0] : null);
+        if (!spot) { s.style.visibility = "hidden"; return; }
+        taken.push([...spot, sw, sh]);
         s.style.visibility = "visible";
-        s.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        s.style.transform = `translate(${Math.round(spot[0])}px, ${Math.round(spot[1])}px)`;
       };
+      const putPart = (p, always) => {
+        const at = screen(p.mesh.position);
+        if (!at) { p.label.style.visibility = "hidden"; return; }
+        const [x, y] = at, half = p.label.offsetWidth / 2, tall = p.label.offsetHeight;
+        const spots = [[x - half, y - 36]];
+        if (always) spots.push([x - half, y + 14], [x + 14, y - tall / 2], [x - 2 * half - 14, y - tall / 2], [x - half, y - 60], [x - half, y + 38], [x + 14, y - 36], [x - 2 * half - 14, y - 36], [x + 14, y + 14], [x - 2 * half - 14, y + 14]);
+        put(p.label, spots, always);
+      };
+      const near = (a, b) => camera.position.distanceTo(a.mesh.position) - camera.position.distanceTo(b.mesh.position);
+      if (litParts) for (const p of [...litParts].sort((a, b) => (b === chosen) - (a === chosen) || near(a, b))) putPart(p, true);
       for (const f of floors) {
         if (!f.label) continue;
         const at = screen(f.anchor);
-        if (at) put(f.label, at[0] - f.label.offsetWidth - 10, at[1] - 12, true); else f.label.style.visibility = "hidden";
+        if (at) put(f.label, [[at[0] - f.label.offsetWidth - 10, at[1] - 12]], !litParts); else f.label.style.visibility = "hidden";
       }
-      const rank = p => p === chosen ? 0 : p === hover ? 1 : litParts ? (litParts.has(p) ? 2 : 9) : p.landmark ? 3 : camera.position.distanceTo(p.mesh.position) < 74 ? 4 : 9;
-      for (const p of all.slice().sort((a, b) => rank(a) - rank(b) || camera.position.distanceTo(a.mesh.position) - camera.position.distanceTo(b.mesh.position))) {
-        const at = rank(p) < 9 && screen(p.mesh.position);
-        if (at) put(p.label, at[0] - p.label.offsetWidth / 2, at[1] - 36, rank(p) < 2); else p.label.style.visibility = "hidden";
+      const rank = p => p === hover ? 1 : litParts ? 9 : p.landmark ? 3 : camera.position.distanceTo(p.mesh.position) < 74 ? 4 : 9;
+      for (const p of all.filter(p => !litParts?.has(p)).sort((a, b) => rank(a) - rank(b) || near(a, b))) {
+        if (rank(p) < 9) putPart(p, false); else p.label.style.visibility = "hidden";
       }
     }
 
@@ -279,6 +304,7 @@
       const p = under(e);
       if (p !== hover) { hover = p; canvas.style.cursor = p ? "pointer" : "grab"; stale = true; }
     });
+    for (const done of ["pointerup", "pointercancel"]) addEventListener(done, () => { pressed = null; });
     orbit.addEventListener("start", () => { flight = null; orbit.autoRotate = false; touched = true; });
     orbit.addEventListener("change", () => { stale = true; });
 
@@ -303,6 +329,9 @@
     frame();
     return { refresh, look, home };
   }
-  try { scene3d = start3d(); }
-  catch (error) { console.error(error); el("view").hidden = true; el("help").hidden = true; el("broken").hidden = false; }
+  /* The 3D library arrives after the page. Until then, and if it never comes, the panel does the job. */
+  addEventListener("load", () => {
+    try { scene3d = start3d(); if (litParts) scene3d.look([...litParts]); }
+    catch (error) { console.error(error); el("view").hidden = true; el("help").hidden = true; el("broken").hidden = false; }
+  });
 })();

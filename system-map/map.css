@@ -41,11 +41,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .links button { display: block; width: 100%; padding: 5px 8px; border: 0; border-left: 3px solid var(--c); background: none; text-align: left; }
 .links button:hover { background: var(--night); }
 .links small { display: block; color: var(--quiet); font-size: 13px; }
-.steps { display: flex; gap: 4px; margin: 18px 0 12px; }
-.steps button { flex: 1; height: 8px; padding: 0; border: 0; border-radius: 4px; background: var(--line); }
-.steps button.past { background: #8a733a; }
-.steps button.now { background: var(--lamp); }
+.steps { display: flex; gap: 4px; margin: 10px 0 4px; }
+/* The bar is thin, but the space you can press is not. */
+.steps button { flex: 1; height: 24px; padding: 8px 0; border: 0; border-radius: 12px; background: var(--line) content-box; }
+.steps button.past { background-color: #8a733a; }
+.steps button.now { background-color: var(--lamp); }
 .walk { display: flex; gap: 8px; }
+#spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .key { display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; align-items: center; margin-top: 14px; }
 .key i { height: 0; border-top: 2px solid var(--quiet); }
 .key i.signal { border-top-style: dashed; }
