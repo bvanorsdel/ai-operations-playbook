@@ -107,7 +107,10 @@ class Wave:
         return json.loads(self.record.read_text(encoding="utf-8"))["base"]
 
     def copy(self, name, base):
-        git(self.project, "worktree", "add", "-q", "-b", f"wave/{self.plan['name']}/{name}", str(self.home / name), base)
+        git(self.project, "worktree", "add", "-q", "-b", self.branch(name), str(self.home / name), base)
+
+    def branch(self, name):
+        return f"wave/{self.plan['name']}/{name}"
 
     # ---- run
     def run(self):
@@ -160,32 +163,44 @@ class Wave:
         return None
 
     def verify_lane(self, lane, base):
-        """Return the reason this lane fails, or None. The agent's own report is never read."""
+        """Return (the reason this lane fails or None, the exact version that was checked).
+
+        The agent's own report is never read.
+        """
         folder = self.folder(lane)
+        if git(folder, "rev-parse", "--symbolic-full-name", "HEAD").strip() != f"refs/heads/{self.branch(lane['id'])}":
+            return "it left its own branch", None
         files = self.changed(folder, base)
         if not files:
-            return "changed nothing"
+            return "changed nothing", None
         outside = [f for f in files if not any(covers(o, f) for o in lane["owns"])]
         if outside:
-            return f"changed files it doesn't own: {', '.join(outside[:5])}"
+            return f"changed files it doesn't own: {', '.join(outside[:5])}", None
         if git(folder, "status", "--porcelain"):
             git(folder, "commit", "-q", "-m", f"wave {self.plan['name']}: {lane['id']}")
-        failed = self.run_checks(folder)
-        if failed:
-            return failed
-        # A check that edits tracked files would otherwise be judged on one version and combined as another.
-        if git(folder, "status", "--porcelain", "--untracked-files=no"):
-            return "the checks themselves changed the work"
-        return None
+        version = git(folder, "rev-parse", "HEAD").strip()
+        return self.check_version(lane["id"], version), version
+
+    def check_version(self, name, version):
+        """Run the checks on a clean copy of one version, so that nothing left lying around can help it pass."""
+        clean = self.home / f"checking-{name}"
+        git(self.project, "worktree", "add", "-q", "--detach", str(clean), version)
+        try:
+            return self.run_checks(clean)
+        finally:
+            git(self.project, "worktree", "remove", "--force", str(clean))
 
     def verify(self):
         base = self.base()
         return {lane["id"]: self.verify_lane(lane, base) for lane in self.lanes}
 
+    def reasons(self):
+        return {name: reason for name, (reason, _) in self.verify().items()}
+
     # ---- combine
     def combine(self):
         results = self.verify()
-        failed = {k: v for k, v in results.items() if v}
+        failed = {name: reason for name, (reason, _) in results.items() if reason}
         if failed:
             raise Stop("Not combined, because these lanes failed:\n" + "\n".join(f"  - {k}: {v}" for k, v in failed.items()))
         if (self.home / "combined").exists():
@@ -193,11 +208,12 @@ class Wave:
         self.copy("combined", self.base())
         folder = self.home / "combined"
         for lane in self.lanes:
-            git(folder, "merge", "-q", "--no-ff", "-m", f"wave {self.plan['name']}: add {lane['id']}", f"wave/{self.plan['name']}/{lane['id']}")
-        failed = self.run_checks(folder)
+            # Merge the version that was checked, not whatever the branch says by now.
+            git(folder, "merge", "-q", "--no-ff", "-m", f"wave {self.plan['name']}: add {lane['id']}", results[lane["id"]][1])
+        failed = self.check_version("combined", git(folder, "rev-parse", "HEAD").strip())
         if failed:
             raise Stop(f"Each lane passed alone, but not together: {failed}")
-        return f"wave/{self.plan['name']}/combined"
+        return self.branch("combined")
 
 
 def main(argv=None):
@@ -214,7 +230,7 @@ def main(argv=None):
                 print(f"{lane:20} {result}")
             print("\nFinished isn't the same as correct. Next: verify.")
         elif options.step == "verify":
-            results = wave.verify()
+            results = wave.reasons()
             for lane, reason in results.items():
                 print(f"{'FAIL' if reason else 'PASS'}  {lane:20} {reason or ''}".rstrip())
             return int(any(results.values()))

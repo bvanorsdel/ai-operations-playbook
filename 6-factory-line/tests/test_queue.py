@@ -14,7 +14,7 @@ RULES = change_risk.load()
 
 def change(number, *files, **extra):
     return {"number": number, "title": f"Change {number}", "body": "", "isDraft": False, "mergeable": "MERGEABLE",
-            "files": [{"path": f} for f in files], "changedFiles": len(files), "additions": 1, "deletions": 0,
+            "files": [{"path": f, "changeType": "MODIFIED"} for f in files], "changedFiles": len(files), "additions": 1, "deletions": 0,
             "statusCheckRollup": [{"conclusion": "SUCCESS"}], **extra}
 
 
@@ -71,6 +71,11 @@ class Queue(unittest.TestCase):
     def test_a_cut_off_file_list_needs_a_person(self):
         row = queue_plan.plan([change(1, "a", changedFiles=300)], RULES)[0]
         self.assertEqual(row["risk"], "high")
+
+    def test_a_rename_cannot_hide_where_a_file_came_from(self):
+        for kind in ("RENAMED", "COPIED", None):
+            row = queue_plan.plan([change(1, files=[{"path": "help/a.md", "changeType": kind}], changedFiles=1)], RULES)[0]
+            self.assertEqual(row["risk"], "high", kind)
 
     def test_the_sample(self):
         rows = queue_plan.plan(json.loads((HERE / "sample" / "queue.json").read_text(encoding="utf-8")), RULES)

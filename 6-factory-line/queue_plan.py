@@ -32,7 +32,12 @@ def check_state(change):
 
 
 def files_of(change):
-    names = [f["path"] for f in change.get("files") or []]
+    """The files a change touches, or nothing if that can't be known. Nothing is rated high risk."""
+    listed = change.get("files") or []
+    # GitHub's list leaves out a renamed file's old name, so a file moved out of a risky folder would look safe.
+    if any(f.get("changeType") not in ("ADDED", "MODIFIED", "DELETED", "CHANGED") for f in listed):
+        return []
+    names = [f["path"] for f in listed]
     # A long list can arrive cut short. Judging half a change would be worse than not judging it.
     return names if len(names) == change.get("changedFiles", len(names)) else []
 

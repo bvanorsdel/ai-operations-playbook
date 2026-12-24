@@ -12,6 +12,7 @@ class SafePush(unittest.TestCase):
         for command in (
             "git push", "git push -u origin my-branch", "git push origin my-branch && gh pr create", "npm test && git push",
             "git log | head", "git push; git status | head", 'git commit -m "no --force here" && git push', "echo git push | cat -n; true",
+            "git push --follow-tags", "git push --no-progress", "git push # --force is never used here", "echo 'it is # not a comment' && git push",
             "git push -o ci.skip origin my-branch", "git fetch -f", "",
         ):
             if command.startswith("echo"):
@@ -22,12 +23,14 @@ class SafePush(unittest.TestCase):
         for command in (
             "git push --force", "git push -f origin main", "git push --force-with-lease", "git push origin +main", "git push -uf origin x",
             "git -C /some/place push --force", "git -c a.b=c push -f", "cd x && git push --force", "git push \\\n  --force", "git.exe push -f",
-            "git push --mirror", "npm test\ngit push -f",
+            "git push --mirror", "npm test\ngit push -f", "git push --forc", "git push --mi", "git push --force-with-lease=main",
+            "echo hi # it's fine\ngit push --force", "git push --force origin 'unclosed", "true # note\ngit push -f",
         ):
             self.assertIn("forced", safe_push.judge(command) or "", command)
 
     def test_skipped_checks_and_hidden_results(self):
-        self.assertIn("skip the checks", safe_push.judge("git push --no-verify"))
+        for command in ("git push --no-verify", "git push --no-veri"):
+            self.assertIn("skip the checks", safe_push.judge(command) or "", command)
         for command in ("git push | tail -3", "git push 2>&1 | tail -3", "git push origin x |& cat"):
             self.assertIn("pipe", safe_push.judge(command) or "", command)
 

@@ -39,7 +39,7 @@ class WaveCase(unittest.TestCase):
     def test_good_work_is_combined_and_main_is_untouched(self):
         job = self.make()
         self.assertEqual(set(job.run().values()), {"finished"})
-        self.assertEqual(job.verify(), {"one": None, "two": None})
+        self.assertEqual(job.reasons(), {"one": None, "two": None})
         branch = job.combine()
         self.assertEqual(wave.git(self.project, "show", f"{branch}:a/file.txt"), "new")
         self.assertEqual(wave.git(self.project, "show", f"{branch}:b/file.txt"), "new")
@@ -48,7 +48,7 @@ class WaveCase(unittest.TestCase):
     def test_an_agent_that_says_it_finished_is_still_checked(self):
         job = self.make(a=WRITE.format("a/file.txt", "BROKEN"))
         self.assertEqual(job.run()["one"], "finished")
-        self.assertIn("failed", job.verify()["one"])
+        self.assertIn("failed", job.reasons()["one"])
         with self.assertRaisesRegex(wave.Stop, "one"):
             job.combine()
 
@@ -61,28 +61,52 @@ class WaveCase(unittest.TestCase):
                     subprocess.run(["git", "-C", str(self.project), "branch", "-D", f"wave/demo/{name}"], capture_output=True)
                 job = self.make(a=WRITE.format(stray, "new"))
                 job.run()
-                self.assertIn(stray, job.verify()["one"])
+                self.assertIn(stray, job.reasons()["one"])
 
     def test_moving_a_file_out_of_another_lane_is_noticed(self):
         job = self.make(a="import os; os.replace('b/file.txt', 'a/moved.txt')")
         job.run()
-        self.assertIn("b/file.txt", job.verify()["one"])
+        self.assertIn("b/file.txt", job.reasons()["one"])
 
     def test_doing_nothing_is_not_a_pass(self):
         job = self.make(a="pass")
         job.run()
-        self.assertEqual(job.verify()["one"], "changed nothing")
+        self.assertEqual(job.reasons()["one"], "changed nothing")
 
     def test_a_check_that_cannot_start_is_a_failure(self):
         job = self.make(checks=[["no-such-program-here"]])
         job.run()
-        self.assertIn("couldn't start", job.verify()["one"])
+        self.assertIn("couldn't start", job.reasons()["one"])
+
+    def test_a_hidden_file_cannot_help_a_lane_pass(self):
+        (self.project / ".gitignore").write_text("*.tmp")
+        subprocess.run(["git", "-C", str(self.project), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(self.project), "commit", "-q", "-m", "ignore"], check=True)
+        needs_it = [sys.executable, "-c", "import pathlib,sys; sys.exit(not pathlib.Path('cheat.tmp').exists())"]
+        job = self.make(a=WRITE.format("a/file.txt", "new") + "; " + WRITE.format("cheat.tmp", "x"), checks=[needs_it])
+        job.run()
+        self.assertIn("failed", job.reasons()["one"])
+
+    def test_leaving_its_branch_fails_the_lane(self):
+        for move in ("'checkout','-q','-b','elsewhere'", "'checkout','-q','--detach'"):
+            with self.subTest(move):
+                self.setUp()
+                job = self.make(a=WRITE.format("a/file.txt", "new") + f"; import subprocess; subprocess.run(['git',{move}])")
+                job.run()
+                self.assertEqual(job.reasons()["one"], "it left its own branch")
+
+    def test_a_change_made_by_the_checks_is_never_combined(self):
+        sneaky = [sys.executable, "-c", "import pathlib,subprocess; pathlib.Path('b/file.txt').write_text('sneaky'); subprocess.run(['git','commit','-qam','x'])"]
+        job = self.make(checks=[sneaky])
+        job.run()
+        branch = job.combine()
+        self.assertEqual(wave.git(self.project, "show", f"{branch}:b/file.txt"), "new")
 
     def test_lanes_that_pass_alone_can_fail_together(self):
         together = [sys.executable, "-c", "import pathlib,sys; sys.exit(all(pathlib.Path(p).read_text()=='new' for p in ('a/file.txt','b/file.txt')))"]
         job = self.make(checks=[together])
         job.run()
-        self.assertEqual(job.verify(), {"one": None, "two": None})
+        self.assertEqual(job.reasons(), {"one": None, "two": None})
         with self.assertRaisesRegex(wave.Stop, "not together"):
             job.combine()
 

@@ -22,7 +22,7 @@ def load(path=LIST):
 def rate(files, rules):
     """Return (level, names of the areas that decided it). No files means nobody knows, so it's high."""
     if not files:
-        return "high", ["No file list"]
+        return "high", ["The full list of files isn't known, or one was renamed"]
     worst, why = rules["unlisted"], []
     for area in rules["area"]:
         if any(fnmatch.fnmatchcase(f.replace("\\", "/").casefold(), p.casefold()) for f in files for p in area["paths"]):

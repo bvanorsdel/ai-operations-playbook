@@ -1,10 +1,10 @@
 [
   {"number": 41, "title": "Refuse a second refund", "body": "What changed: ...", "isDraft": false, "mergeable": "MERGEABLE", "changedFiles": 2, "additions": 40, "deletions": 6, "reviewDecision": "",
-   "files": [{"path": "refunds/rules.py"}, {"path": "tests/test_refund_rules.py"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
+   "files": [{"path": "refunds/rules.py", "changeType": "MODIFIED"}, {"path": "tests/test_refund_rules.py", "changeType": "MODIFIED"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
   {"number": 42, "title": "Refund email", "body": "Depends on #41", "isDraft": false, "mergeable": "MERGEABLE", "changedFiles": 1, "additions": 25, "deletions": 0, "reviewDecision": "",
-   "files": [{"path": "templates/refund.html"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
+   "files": [{"path": "templates/refund.html", "changeType": "MODIFIED"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
   {"number": 43, "title": "Help page: how long a refund takes", "body": "", "isDraft": false, "mergeable": "MERGEABLE", "changedFiles": 1, "additions": 18, "deletions": 2, "reviewDecision": "",
-   "files": [{"path": "help/refunds.md"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
+   "files": [{"path": "help/refunds.md", "changeType": "MODIFIED"}], "statusCheckRollup": [{"name": "tests", "conclusion": "SUCCESS"}]},
   {"number": 44, "title": "Faster order search", "body": "", "isDraft": false, "mergeable": "MERGEABLE", "changedFiles": 1, "additions": 90, "deletions": 60, "reviewDecision": "",
-   "files": [{"path": "search/index.py"}], "statusCheckRollup": [{"name": "tests", "conclusion": "", "status": "IN_PROGRESS"}]}
+   "files": [{"path": "search/index.py", "changeType": "MODIFIED"}], "statusCheckRollup": [{"name": "tests", "conclusion": "", "status": "IN_PROGRESS"}]}
 ]
