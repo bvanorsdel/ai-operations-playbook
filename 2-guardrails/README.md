@@ -22,7 +22,7 @@ Claude Code can run a small script before or after the AI takes an action. The s
 | Check | What it does | If the check itself breaks |
 |---|---|---|
 | [`require_model.py`](hooks/require_model.py) | Refuses to start a helper that doesn't name a model. The premium model also needs a written reason. | Work continues. It only controls cost. |
-| [`protect_production.py`](hooks/protect_production.py) | Leaves the practice system alone. For anything else, including a target it doesn't recognize or a database command typed into a shell, it asks a person, or refuses if nobody is there. | The action is blocked. |
+| [`protect_production.py`](hooks/protect_production.py) | Watches the database servers you list, and typed commands that use a database program you list. It leaves the practice system alone. For anything else on those, including a target it doesn't recognize, it asks a person, or refuses if nobody is there. | The action is blocked. |
 | [`memory_budget.py`](hooks/memory_budget.py) | Tells the AI to trim a notes file that has grown past its limit. | Work continues. |
 
 That last column is a decision somebody should make on purpose for every check. A cost control that breaks shouldn't stop the business. A safety control that breaks should.
@@ -55,11 +55,19 @@ The [control register](control-register.toml) lists each hook with its owner, it
 4. Take out any hook you don't want. They don't depend on each other.
 5. Add your own checks to the register, then run `python check_register.py --settings path/to/.claude/settings.json`.
 
-The `onFailure` setting on the production check blocks the action if the check crashes or times out. It needs Claude Code 2.1.295 or later.
+The `onFailure` setting on the production check blocks the action if the check crashes or times out. It needs Claude Code 2.1.295 or later. **On an older version, a missing Python lets the action through,** so update first. The check on commands that a skill runs while it loads needs 2.1.332.
 
 ### What the production check cannot do
 
-It's a seat belt. It catches an honest mistake. It won't catch a disguised command, a database program or connection missing from its list, or a script that connects to the live system by itself. [One of the tests](tests/test_protect_production.py) shows each of these getting through. It can also stop something harmless, such as reading a file with `psql` in its name. Claude Code's documentation makes the same point about [matching command text](https://code.claude.com/docs/en/permissions). The real protection is making sure an unattended agent never holds a password that can change the live system.
+It's a seat belt. It catches an honest mistake. It won't catch:
+
+- a disguised command, or a script that connects to the live system by itself
+- a database program or connection missing from its list
+- other ways to change a live system, such as `vercel deploy --prod` or a database tool's own push command. Add those as rules in your settings
+- a server that isn't what its name says. It trusts the names in your list, so check what each one connects to
+- an agent that edits this check or its settings. The example settings ask you first, but only for edits made with the AI's file tools
+
+[The tests](tests/test_protect_production.py) show several of these getting through. It can also stop something harmless, such as reading a file with `psql` in its name. Claude Code's documentation makes the same point about [matching command text](https://code.claude.com/docs/en/permissions). The real protection is making sure an unattended agent never holds a password that can change the live system.
 
 This version was written to explain the idea. It isn't the one I run.
 

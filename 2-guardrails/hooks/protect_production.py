@@ -1,13 +1,16 @@
 """Keep an AI agent from changing a live system without a person's approval.
 
-Claude Code hook: PreToolUse, on tools that can write to a database or service.
+Claude Code hooks: PreToolUse, on tools that can write to a database, and
+PreSkillShellCommand, for commands a skill runs while it loads.
 
     practice system                  no opinion; normal permissions apply
     anything else, person present    ask the person
     anything else, nobody present    refuse
 
-"Anything else" includes an unnamed target and an action this file has never heard
-of. Unknown is treated as live.
+This covers the database servers listed in protect_production.json, and typed commands
+that use a listed database program. On those, an unnamed target or an action this file
+has never heard of is treated as live. It doesn't cover other ways to change a live
+system, such as a deploy command.
 
 The target is read from a named field in the tool call, never guessed from text.
 A shell command that uses a listed database client therefore counts as "anything
@@ -29,17 +32,24 @@ import sys
 from pathlib import Path
 
 CONFIG = Path(os.environ.get("PROTECT_CONFIG") or Path(__file__).with_name("protect_production.json"))
+SHELLS = {"Bash", "PowerShell"}
 UNATTENDED_MODES = {"bypassPermissions", "dontAsk"}
 LISTS = ("guarded_servers", "read_actions", "practice_actions", "practice_targets", "database_clients")
 
 
+def no_repeats(pairs):
+    if len({key for key, _ in pairs}) != len(pairs):
+        raise ValueError("a setting is written twice")
+    return dict(pairs)
+
+
 def load_config(path):
     """Read the settings, refusing any mistake that would quietly weaken the check."""
-    config = json.loads(path.read_text(encoding="utf-8"))
+    config = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_repeats)
     for name in LISTS:
         values = config[name]
-        if not isinstance(values, list) or not values or not all(isinstance(v, str) and v.strip() for v in values):
-            raise ValueError(f"{name} must be a list of names")
+        if not isinstance(values, list) or not values or not all(isinstance(v, str) and v and v == v.strip() for v in values):
+            raise ValueError(f"{name} must be a list of names, with no spaces around them")
     if not isinstance(config["target_field"], str) or not config["target_field"]:
         raise ValueError("target_field must be a name")
     if set(config["read_actions"]) & set(config["practice_actions"]):
@@ -55,6 +65,8 @@ def risky_target(event, config):
     """Describe the target if this call may change a live system, else None."""
     tool = event["tool_name"]
     request = event.get("tool_input") or {}
+    if tool in SHELLS and not (isinstance(request, dict) and isinstance(request.get("command"), str) and request["command"].strip()):
+        raise ValueError("a typed command with no command in it")
 
     # Tools from connected servers are named mcp__<server>__<action>.
     prefixes = [f"mcp__{server}__" for server in config["guarded_servers"]]
@@ -92,16 +104,20 @@ def judge(event, config, env):
 def main():
     try:
         config = load_config(CONFIG)
-        verdict = judge(json.load(sys.stdin), config, os.environ)
+        event = json.load(sys.stdin)
+        verdict = judge(event, config, os.environ)
     except Exception as error:
         print(f"protect_production could not judge this call ({type(error).__name__}), so it is blocked.", file=sys.stderr)
         return 2  # fail closed
     if verdict:
         decision, reason = verdict
+        when = event.get("hook_event_name") or "PreToolUse"
+        if when != "PreToolUse":  # nobody can be asked while a skill is loading
+            decision, reason = "deny", f"{reason} A skill tried this while it was loading."
         json.dump(
             {
                 "hookSpecificOutput": {
-                    "hookEventName": "PreToolUse",
+                    "hookEventName": when,
                     "permissionDecision": decision,
                     "permissionDecisionReason": reason,
                 }

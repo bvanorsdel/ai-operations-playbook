@@ -72,7 +72,7 @@ Those numbers show use. They don't show how much time was saved, because [I didn
 
 ## What these can't do
 
-- **The separate copies aren't a sandbox.** Agents and their tests run with your access to your computer.
+- **The separate copies aren't a sandbox.** Agents and their tests run with your access to your computer. The checks catch mistakes and careless work. They won't stop an agent that sets out to cheat.
 - **Your own Git hooks don't run on these branches.** The orchestrator switches them off, because an agent could have changed one. If you rely on a hook, such as a scan for passwords, run it on the combined branch.
 - **An agent can weaken its own tests.** The orchestrator runs whatever tests are there. That's why a reviewer still reads the change.
 - **The queue only plans.** Lock your main copy in GitHub, so that nothing gets in without its checks, whoever asks.

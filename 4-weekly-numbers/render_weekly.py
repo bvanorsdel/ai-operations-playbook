@@ -8,26 +8,31 @@ rules, so the same numbers give the same verdict every week. It recommends, and
 a person decides.
 
 Two promises, both covered by tests:
-  * Counts only. An email address, or an unbroken run of 12 or more letters and
-    digits with at least one digit, is refused, and the refusal does not repeat it.
-    It cannot recognize a name, a phone number or a shorter account id.
+  * Counts only. Anything shaped like an email address, a whole number of 12 or more
+    digits, or an unbroken run of 12 or more letters and digits with at least one digit,
+    is refused, and the refusal does not repeat it. It cannot recognize a name, a phone
+    number or a shorter account id.
   * A number nobody read stays "not read". It is never treated as zero, never
     added into a total, and never used to reach a verdict.
 """
 import argparse
 import datetime
 import json
+import os
 import re
 import sys
+import tempfile
+import unicodedata
 from pathlib import Path
 
 COLUMNS = ("activity", "replies", "signups", "purchases")
-EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
-ACCOUNT_ID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|(?=[a-z]*[0-9])[a-z0-9]{12,}", re.I)
+EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
+ACCOUNT_ID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|(?=[^\W\d_]*\d)[^\W_]{12,}", re.I)
 CONTROL = re.compile(r"[\x00-\x1f\x7f\u2028\u2029]")
 
 
 def is_personal(text):
+    text = unicodedata.normalize("NFKC", text)  # full-width digits are still digits
     return bool(EMAIL.search(text) or ACCOUNT_ID.search(text))
 
 
@@ -35,6 +40,8 @@ def find_personal(value, path="snapshot"):
     """Where personal data appears. Says where, never what."""
     if isinstance(value, str):
         return [path] if is_personal(value) else []
+    if type(value) is int:
+        return [path] if abs(value) >= 10**11 else []
     if isinstance(value, list):
         return [hit for i, item in enumerate(value) for hit in find_personal(item, f"{path}[{i}]")]
     if isinstance(value, dict):
@@ -77,10 +84,12 @@ def validate_channel(channel, where, names):
     name, weeks = channel.get("name"), channel.get("weeks_of_effort")
     if not is_line(name):
         errors.append(f"{where}.name: must be one line of text")
-    elif name in names:
+    elif name != " ".join(name.split()):
+        errors.append(f"{where}.name: has extra spaces")
+    elif unicodedata.normalize("NFKC", name).casefold() in names:
         errors.append(f"{where}.name: used twice, which could hide a verdict")
     else:
-        names.add(name)
+        names.add(unicodedata.normalize("NFKC", name).casefold())
     if weeks is None or not is_count(weeks):
         errors.append(f"{where}.weeks_of_effort: must be a whole number")
 
@@ -97,8 +106,9 @@ def validate_channel(channel, where, names):
     recent = [week["signups"] for week in (now, before) if week["signups"] is not None]
     if ever["signups"] is not None and ever["signups"] < sum(recent):
         errors.append(f"{where}.to_date.signups: lower than the last two weeks added together")
-    if weeks == 0 and (now["activity"] or before["activity"]):
-        errors.append(f"{where}.weeks_of_effort: 0, but there was activity")
+    active = sum(1 for week in (now, before) if week["activity"])
+    if weeks < active:
+        errors.append(f"{where}.weeks_of_effort: {weeks}, but there was activity in {active} week(s)")
     return errors
 
 
@@ -110,8 +120,8 @@ def validate(snapshot):
         return errors
     try:
         start, end = (datetime.date.fromisoformat(snapshot[day]) for day in ("week_start", "week_end"))
-        if start > end:
-            errors.append("snapshot.week_end: is before week_start")
+        if (end - start).days != 6:
+            errors.append("snapshot.week_end: must be six days after week_start")
     except (KeyError, TypeError, ValueError):
         errors.append("snapshot: week_start and week_end must be dates like 2027-03-01")
     rules = snapshot.get("rules")
@@ -135,15 +145,15 @@ def verdict(channel, rules):
     """The stop rules, agreed before the results came in."""
     signups, complaints = channel["to_date"]["signups"], channel["to_date"]["complaints"]
     weeks, limit = channel["weeks_of_effort"], rules["weeks_before_stop"]
-    if complaints:
+    if complaints:  # one complaint is enough, whatever else is missing
         return f"PAUSE NOW: {complaints} complaint(s)"
-    if signups is None:
-        return "NO VERDICT: sign-ups not read"
     unknown = " (complaints not read)" if complaints is None else ""
+    if signups is None:
+        return f"NO VERDICT: sign-ups not read{unknown}"
     if signups > 0:
         return f"KEEP: {signups} sign-ups to date{unknown}"
     if weeks == 0:
-        return "NOT STARTED"
+        return f"NOT STARTED{unknown}"
     if weeks >= limit:
         return f"STOP unless someone argues for it: {weeks} weeks of effort, no sign-ups{unknown}"
     return f"TOO EARLY: week {weeks} of {limit}, no sign-ups yet{unknown}"
@@ -151,7 +161,9 @@ def verdict(channel, rules):
 
 def plain(text):
     """Keep supplied words as words: no table breaks, links, images or HTML."""
-    return re.sub(r"([\\|\[\]<>*_`#!])", r"\\\1", text)
+    text = re.sub(r"([\\|\[\]<>*_`#!~])", r"\\\1", text)
+    # GitHub turns a bare web address into a link, unless its punctuation is marked as plain.
+    return re.sub(r"(?i)(www)\.", r"\1\\.", text.replace("://", "\\://"))
 
 
 def show(value):
@@ -218,6 +230,17 @@ def no_repeats(pairs):
     return dict(pairs)
 
 
+def write(path, page):
+    """Write a copy, then swap it in, so a crash never leaves half a page."""
+    handle, copy = tempfile.mkstemp(prefix="weekly-", suffix=".tmp", dir=path.resolve().parent)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as target:
+            target.write(page)
+        os.replace(copy, path)
+    finally:
+        Path(copy).unlink(missing_ok=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Render the weekly numbers page.")
     parser.add_argument("snapshot")
@@ -235,7 +258,11 @@ def main(argv=None):
         print(error, file=sys.stderr)
         return 1
     if options.out:
-        Path(options.out).write_text(page, encoding="utf-8", newline="\n")
+        out = Path(options.out)
+        if out.exists() and out.samefile(options.snapshot):
+            print("That would replace the snapshot with the page. Choose another name for --out.", file=sys.stderr)
+            return 1
+        write(out, page)
     else:
         sys.stdout.reconfigure(encoding="utf-8")
         print(page, end="")

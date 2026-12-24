@@ -32,7 +32,7 @@ At first, one connection reached both, and every question to the database needed
 
 An order takes several minutes and many steps, and any step can fail. [Inngest](https://www.inngest.com) runs the steps in order, remembers which ones finished, and retries the one that failed. Without something like it, one failed step could mean starting the whole order over.
 
-It's also where an AI could do real damage while trying to help. An agent looking into a stuck order might decide to run it again, and that could repeat a customer's order or charge. So on the live system the AI can read every run, and it can't restart, cancel or send anything. If a fix needs one of those, it writes me the exact steps.
+It's also where an AI could do real damage while trying to help. An agent looking into a stuck job might decide to run it again. In any system, running a half-finished job twice can do its work twice. So on the live system the AI can read every run, and it can't restart, cancel or send anything. If a fix needs one of those, it writes me the exact steps.
 
 **Worth it when** a job takes longer than a web page can wait, or when half-finished work would cost you something.
 
@@ -56,4 +56,4 @@ The most useful rule is about bad answers. If a reply is incomplete or breaks a 
 
 It holds the settings for our domains, the daily copy of customer documents, our public images and the check that keeps bots from signing up.
 
-**Watch for:** Cloudflare can route traffic through its own network, which is helpful for a website and harmful for email records. Turn it on for those and the mail still goes out, but the receiving side can no longer confirm that it came from you. Nothing shows an error. If your team sends email from its own domain, ask someone to check this.
+**Watch for:** Cloudflare can route traffic through its own network, which is helpful for a website and wrong for records that email depends on. What breaks depends on the record. In one common case, the mail still goes out but the receiving side can no longer confirm that it came from you, and nothing shows an error. Their [page on this](https://developers.cloudflare.com/dns/proxy-status/) says which records to leave alone. If your team sends email from its own domain, ask someone to check this.

@@ -22,6 +22,19 @@ class ProtectProduction(unittest.TestCase):
         self.assertIsNone(self.decision(call(project_id="example-practice")))
         self.assertIsNone(self.decision(call(mode="bypassPermissions", project_id="example-practice")))
 
+    def test_a_command_run_while_a_skill_loads_is_refused(self):
+        event = {"hook_event_name": "PreSkillShellCommand", "tool_name": "Bash", "tool_input": {"command": "psql -h example-live"}}
+        code, verdict, _ = run_hook("protect_production.py", event)
+        self.assertEqual((code, verdict["permissionDecision"], verdict["hookEventName"]), (0, "deny", "PreSkillShellCommand"))
+
+    def test_a_typed_command_that_cannot_be_read_is_blocked(self):
+        for request in ({}, [], {"command": ""}, {"command": ["psql"]}, None):
+            self.assertEqual(run_hook("protect_production.py", {"tool_name": "Bash", "tool_input": request})[0], 2, request)
+
+    def test_every_listed_database_program_is_noticed(self):
+        for command in ("PSQL -c x", "pg_dump x", "pg_restore x", "mysql -e x", "sqlcmd -Q x", "x postgres://a", "x postgresql://a"):
+            self.assertEqual(self.decision(call(tool="Bash", command=command)), "ask", command)
+
     def test_live_system_asks_when_a_person_is_present(self):
         self.assertEqual(self.decision(call(project_id="example-live")), "ask")
 

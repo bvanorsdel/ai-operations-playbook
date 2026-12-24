@@ -1,12 +1,15 @@
-"""How many of each AI reviewer's findings are real, and how many rounds does a change take?
+"""How many of each AI reviewer's findings are real, and how late do findings still turn up?
 
     python review_report.py sample/outcomes.jsonl
     python review_report.py sample/outcomes.jsonl --audit 10
 
---audit draws a random set of the judged findings and hides who raised them
-and the recorded result, so a person
-can judge them independently and compare by id. The set changes daily. Use --seed to draw
-an earlier set again.
+--audit draws a random set of the judged findings and hides who raised them and the
+recorded result, so a person can judge them independently and compare by id. That works
+only if the ids and summaries don't give the answer away. The set changes daily. Use
+--seed to draw an earlier set again.
+
+It only sees findings. A change with none, or a last round that found nothing, isn't
+in the file, so this can't tell you how many rounds a change took.
 """
 import argparse
 import datetime
@@ -22,20 +25,37 @@ WRONG = {"false_positive"}
 NOT_JUDGED = {"already_fixed", "needs_person"}
 WORDS = ("id", "reviewer", "severity", "result", "summary")
 NUMBERS = ("change", "round")
+SERIOUS = {"high", "critical"}
 SMALL_SAMPLE = 20
 
 
+def percent(part, whole):
+    """Rounded, but 100% only when there were no misses."""
+    return "100%" if part == whole else f"{min(99, round(100 * part / whole))}%"
+
+
+def no_repeats(pairs):
+    if len({key for key, _ in pairs}) != len(pairs):
+        raise ValueError("a field is written twice")
+    return dict(pairs)
+
+
 def load(path):
-    rows, seen = [], set()
+    rows, seen, reviewers = [], set(), {}
     for number, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
-        row = json.loads(line)
+        try:
+            row = json.loads(line, object_pairs_hook=no_repeats)
+        except ValueError as error:
+            raise ValueError(f"line {number}: {error}") from None
         if not isinstance(row, dict):
             raise ValueError(f"line {number}: not an object")
         for field in WORDS:
             if not isinstance(row.get(field), str) or not row[field].strip():
                 raise ValueError(f"line {number}: '{field}' is missing or is not text")
+            if row[field] != " ".join(row[field].split()):
+                raise ValueError(f"line {number}: '{field}' has extra spaces or more than one line")
         for field in NUMBERS:
             if type(row.get(field)) is not int or row[field] < 1:
                 raise ValueError(f"line {number}: '{field}' is missing or is not a whole number")
@@ -44,6 +64,13 @@ def load(path):
         seen.add(row["id"])
         if row["result"] not in REAL | WRONG | NOT_JUDGED:
             raise ValueError(f"line {number}: unknown result '{row['result']}'")
+        if reviewers.setdefault(row["reviewer"].casefold(), row["reviewer"]) != row["reviewer"]:
+            raise ValueError(f"line {number}: reviewer '{row['reviewer']}' is written two ways")
+        if row["result"] == "deferred" and not row.get("link"):
+            raise ValueError(f"line {number}: a deferred finding needs a 'link' to the work that will fix it")
+        if row["result"] == "risk_accepted" or (row["result"] == "deferred" and row["severity"].casefold() in SERIOUS):
+            if not row.get("approved_by"):
+                raise ValueError(f"line {number}: a person has to agree to this. Say who, in 'approved_by'")
         rows.append(row)
     return rows
 
@@ -62,7 +89,7 @@ def report(rows):
     lines = ["Reviewer      Real / judged   Share   Not judged"]
     for name, count in sorted(by_reviewer(rows).items()):
         judged = count["real"] + count["wrong"]
-        share = f"{count['real'] / judged:.0%}" if judged else "n/a"
+        share = percent(count["real"], judged) if judged else "n/a"
         note = "   small sample" if judged < SMALL_SAMPLE else ""
         lines.append(f"{name:<14}{count['real']:>4} / {judged:<9}{share:>5}{count['not_judged']:>9}{note}")
 
@@ -105,4 +132,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows can't print every symbol otherwise
     sys.exit(main())

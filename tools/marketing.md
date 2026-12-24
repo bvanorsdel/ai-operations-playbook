@@ -41,6 +41,8 @@ The wider lesson applies to any outreach: some podcast forms ask the guest to fi
 
 The tool did its job. In eight weeks it sent about 700 alerts. In the last five of those weeks, I didn't find one conversation worth joining. Many of the matches were other companies promoting themselves.
 
-We had set a stop rule the day it started: fewer than three useful conversations across two weeks in a row, and it ends. So I ended it.
+We had set a stop rule the day it started: fewer than three useful conversations across two weeks in a row, and it ends. The rule was met by mid-October. I ended it in mid-November, about a month late.
+
+That drift is what a stop rule is meant to prevent. A rule also needs a date, and something that says out loud when it's been met. [The weekly page](../4-weekly-numbers/) does that.
 
 What worked better was asking. One honest question, posted once, got replies from four salespeople. It was the most useful information the whole experiment produced.

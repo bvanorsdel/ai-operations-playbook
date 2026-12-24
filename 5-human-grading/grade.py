@@ -4,7 +4,11 @@
     python grade.py sample/messages.csv --sample 25
 
 The sheet needs these columns: id, text, context, grade, notes. Extra columns are
-left alone. One person at a time per sheet. Each click saves to the sheet right away. Nothing leaves your computer.
+left alone. Each click saves to the sheet right away. Nothing leaves your computer.
+
+One person at a time per sheet: a second copy refuses to start. Close the sheet in other
+programs first. If you change a message after grading it, clear its grade, because this
+can't tell which wording was graded. Keep the sheet in a private folder.
 
 --sample shows a random set, the same one all day, for a daily spot check.
 """
@@ -67,8 +71,8 @@ def read_sheet(path):
 
 
 def version(row):
-    """Changes whenever the words being graded change."""
-    return hashlib.sha256(json.dumps([row["text"], row["context"]]).encode()).hexdigest()[:16]
+    """Changes whenever anything on the page changes, so an old tab can't undo a newer grade."""
+    return hashlib.sha256(json.dumps([row[c] for c in ("text", "context", "grade", "notes")]).encode()).hexdigest()[:16]
 
 
 class Sheet:
@@ -106,7 +110,16 @@ class Sheet:
                 raise Stale("this item changed in the sheet; reload the page before grading it")
             row["grade"], row["notes"] = grade, notes
             self.write(fields, rows)
-        return {"grade": grade, "notes": notes}
+        return {"grade": grade, "notes": notes, "version": version(row)}
+
+    def claim(self):
+        """Leave a marker beside the sheet, so nobody else can start grading it."""
+        marker = self.path.with_name(self.path.name + ".grading")
+        try:
+            os.close(os.open(marker, os.O_CREAT | os.O_EXCL))
+        except FileExistsError:
+            raise ValueError(f"someone is already grading this sheet. If not, delete {marker}") from None
+        return marker
 
     def write(self, fields, rows):
         """Write a copy, then swap it in, so a crash never leaves half a sheet."""
@@ -126,7 +139,9 @@ class Sheet:
         except PermissionError:
             raise ValueError("cannot save; close the sheet in any other program and try again") from None
         finally:
-            Path(copy).unlink(missing_ok=True)
+            if os.path.exists(copy):
+                os.chmod(copy, 0o600)  # Windows won't delete a read-only file
+                os.unlink(copy)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -143,6 +158,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
         # Another site must not be able to show this page inside its own.
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
@@ -160,11 +176,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.from_this_computer():
             return
-        if self.path == "/":
+        if self.path.partition("?")[0] == "/":
             self.reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
         elif self.path == "/items":
+            # Someone else signed in to this computer could reach this address. The key is what they don't have.
+            if not secrets.compare_digest(self.headers.get("X-Key") or "", self.session):
+                return self.reply(403, {"error": "open the full address that grade.py printed when it started"})
             try:
-                self.reply(200, {"grades": GRADES, "items": self.sheet.rows(), "session": self.session})
+                self.reply(200, {"grades": GRADES, "items": self.sheet.rows()})
             except ValueError as error:
                 self.reply(400, {"error": str(error)})
             except OSError:
@@ -209,15 +228,23 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765)
     options = parser.parse_args(argv)
     try:
-        server = make_server(Sheet(options.sheet, options.sample, options.seed), options.port)
+        sheet = Sheet(options.sheet, options.sample, options.seed)
+        marker = sheet.claim()
     except (OSError, ValueError) as error:
         print(f"Cannot start: {error}", file=sys.stderr)
         return 1
-    print(f"Open http://127.0.0.1:{server.server_address[1]}/ and press Ctrl+C here when you are done.", flush=True)
     try:
+        server = make_server(sheet, options.port)
+        key = server.RequestHandlerClass.session
+        print(f"Open http://127.0.0.1:{server.server_address[1]}/?key={key}\nPress Ctrl+C here when you are done.", flush=True)
         server.serve_forever()
+    except OSError as error:
+        print(f"Cannot start: {error}", file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         pass
+    finally:
+        marker.unlink(missing_ok=True)
     return 0
 
 

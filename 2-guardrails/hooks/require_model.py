@@ -27,9 +27,10 @@ ROUTING = {
     "fable": "design or security judgment",
 }
 PREMIUM = {"fable"}
+KNOWN = re.compile(rf"(?:claude-)?({'|'.join(ROUTING)})(?:-\d+)*(?:\[1m\])?")
 
-# Helper types that already have a model fixed elsewhere. A "fork" always runs on
-# its parent's model.
+# Helper types that already have a model fixed elsewhere, so they don't need to name
+# one. A "fork" always runs on its parent's model, whatever the request says.
 EXEMPT_TYPES = {"fork", "statusline-setup", "claude-code-guide"}
 
 REASON = re.compile(r"^\s*reason:\s*\w+\W+\w+", re.I)
@@ -38,16 +39,17 @@ REASON = re.compile(r"^\s*reason:\s*\w+\W+\w+", re.I)
 def judge(event):
     """Return the reason to refuse the call, or None to let it through."""
     request = event.get("tool_input") or {}
-    if request.get("subagent_type") in EXEMPT_TYPES:
+    kind, model = request.get("subagent_type"), request.get("model")
+    if kind == "fork" or (kind in EXEMPT_TYPES and model is None):
         return None
 
-    model = request.get("model")
     model = model.strip().lower() if isinstance(model, str) else ""
-    if not any(name in model for name in ROUTING):
+    known = KNOWN.fullmatch(model)
+    if not known:
         choices = "; ".join(f"{name}: {use}" for name, use in ROUTING.items())
         return f"Name a model for this helper, then call again. {choices}."
 
-    if any(name in model for name in PREMIUM):
+    if known[1] in PREMIUM:
         if not REASON.match(str(request.get("description") or "")):
             return (
                 f"{model} is the premium model. Begin the description with "

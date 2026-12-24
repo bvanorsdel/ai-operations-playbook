@@ -10,11 +10,11 @@ I run several AI work sessions at once, often from my phone. Each one stopped to
 
 I counted before I changed anything. In September 2026 the records showed that, in review sessions, I had accepted the AI's recommendation 434 times out of 475 (91%). A wider recount in December gave 775 of 871 (89%) for the same period. For those questions I was mostly a delay.
 
-One kind of question was different. When it let me pick several options at once, I took the AI's suggestion less than half the time. My judgment was adding something there.
+One kind of question was different. When it let me pick several options at once, I took the AI's suggestion less than half the time (12 of 28, so a small sample). My judgment seemed to be adding something there.
 
 So I split the decisions:
 
-- The AI acts on its own recommendation, and logs it in one plain sentence, when a mistake would be cheap to undo.
+- The AI acts on its own recommendation, and logs it in one plain sentence, for kinds of decision I've handed to it. Those are ones where a mistake would be cheap to undo.
 - It always asks about [seven kinds of question](decision-rights-template.md#2-what-the-ai-always-asks-about), including money, live systems and anything hard to reverse.
 - A short list is never the AI's to decide, whatever anyone says in the conversation.
 

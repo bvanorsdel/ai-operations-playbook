@@ -13,7 +13,8 @@ import review_report  # noqa: E402
 
 
 def finding(result, change=1, round=1, reviewer="a"):
-    return {"id": "x", "change": change, "round": round, "reviewer": reviewer, "severity": "low", "result": result, "summary": f"problem {change}"}
+    return {"id": "x", "change": change, "round": round, "reviewer": reviewer, "severity": "low", "result": result, "summary": f"problem {change}",
+            "link": "task 1", "approved_by": "Dana"}
 
 
 class ReviewReport(unittest.TestCase):
@@ -34,6 +35,18 @@ class ReviewReport(unittest.TestCase):
 
     def test_nothing_judged_is_not_zero_percent(self):
         self.assertIn("n/a", review_report.report([finding("needs_person")]))
+
+    def test_a_miss_never_rounds_up_to_a_perfect_score(self):
+        self.assertIn("99%", review_report.report([finding("fixed")] * 399 + [finding("false_positive")]))
+        self.assertIn("100%", review_report.report([finding("fixed")] * 20))
+
+    def test_the_rounds_line(self):
+        rows = [finding("fixed", change=c, round=r) for c, r in ((1, 1), (2, 1), (3, 1), (4, 9), (4, 2))]
+        self.assertIn("5 findings on 4 changes.\nLast round with a finding: median 1, most 9.", review_report.report(rows))
+
+    def test_a_field_written_twice_is_refused(self):
+        with self.assertRaises(ValueError):
+            json.loads('{"result": "false_positive", "result": "fixed"}', object_pairs_hook=review_report.no_repeats)
 
     def test_no_findings(self):
         self.assertEqual(review_report.report([]), "No findings recorded.")
@@ -66,6 +79,12 @@ class ReviewReport(unittest.TestCase):
                 ([{**good, "reviewer": None}], "'reviewer'"),
                 ([["fixed"]], "not an object"),
                 ([good, good], "used twice"),
+                ([{**good, "reviewer": "a "}], "extra spaces"),
+                ([{**good, "summary": "two\nlines"}], "more than one line"),
+                ([good, {**good, "id": "y", "reviewer": "A"}], "written two ways"),
+                ([{**finding("deferred"), "link": ""}], "needs a 'link'"),
+                ([{**finding("deferred"), "severity": "high", "approved_by": ""}], "a person has to agree"),
+                ([{**finding("risk_accepted"), "approved_by": None}], "a person has to agree"),
             ):
                 path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
                 with contextlib.redirect_stderr(io.StringIO()) as err:

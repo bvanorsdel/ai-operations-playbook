@@ -240,6 +240,7 @@ class Wave:
             # If a check rewrites a file and then passes, it passed on something nobody will get.
             if not failed and (git(clean, "status", "--porcelain", "--untracked-files=no") or git(clean, "rev-parse", "HEAD").strip() != version):
                 failed = "the checks themselves changed the work"
+            self.check_settings()
             return failed
         finally:
             git(self.project, "worktree", "remove", "--force", str(clean))
@@ -263,6 +264,7 @@ class Wave:
         self.copy("combined", self.saved()["base"])
         folder = self.home / "combined"
         for lane in self.lanes:
+            self.check_settings()
             # Merge the version that was checked, not whatever the branch says by now.
             git(folder, "merge", "-q", "--no-ff", "-m", f"wave {self.plan['name']}: add {lane['id']}", results[lane["id"]][1])
         failed = self.check_version("combined", git(folder, "rev-parse", "HEAD").strip())

@@ -21,7 +21,7 @@ class SafePush(unittest.TestCase):
         for command in (
             "git push --force", "git push -f origin main", "git push --force-with-lease", "git push origin +main", "git push -uf origin x",
             "git -C /some/place push --force", "git -c a.b=c push -f", "cd x && git push --force", "git push \\\n  --force", "git.exe push -f",
-            "git push --mirror", "npm test\ngit push -f", "git push --forc", "git push --mi", "git push --m", "git push --force-with-lease=main",
+            "git -C '' push --force", "git push -o '' --force", "git push --mirror", "npm test\ngit push -f", "git push --forc", "git push --mi", "git push --m", "git push --force-with-lease=main",
             "true # note\ngit push -f", "git commit -m '#12 fix' && git push --force", "echo a#b && git push -f", "echo \\# && git push -f",
             "FOO=1 git push -f", "GIT_DIR=/srv/git git push -f", "X=/bin/echo git push -f", "sudo -u git git push -f", "timeout 60 git push -f",
             "if true; then git push -f; fi", "{ git push -f; }", "! git push -f", "(git push -f)", "echo $(git push -f)",
@@ -50,6 +50,8 @@ class SafePush(unittest.TestCase):
     def test_the_hook_answers_the_way_claude_code_expects(self):
         code, verdict, _ = run_hook("safe_push.py", {"tool_name": "PowerShell", "tool_input": {"command": "git push -f"}})
         self.assertEqual((code, verdict["permissionDecision"]), (0, "deny"))
+        _, verdict, _ = run_hook("safe_push.py", {"hook_event_name": "PreSkillShellCommand", "tool_name": "Bash", "tool_input": {"command": "git push -f"}})
+        self.assertEqual((verdict["hookEventName"], verdict["permissionDecision"]), ("PreSkillShellCommand", "deny"))
         for bad in ("not json", "{}", {"tool_input": {"command": 'echo "unclosed'}}):
             self.assertEqual(run_hook("safe_push.py", bad)[:2], (0, None))
 

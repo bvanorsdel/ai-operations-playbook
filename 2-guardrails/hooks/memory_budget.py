@@ -7,6 +7,9 @@ past a certain size some tools cut off the end without saying so. The edit has
 already happened when this runs, so it reports the problem back to the AI, which
 then trims the file in the same turn.
 
+It sees edits made with the AI's file tools. It doesn't see a file changed by a typed
+command, so run checks/instruction_size.py with your other automatic checks too.
+
 It fails open: a housekeeping check should never stop someone from working.
 """
 import json
@@ -28,7 +31,7 @@ BUDGETS = {
 
 
 def problems(raw, budget):
-    lines = raw.decode("utf-8").splitlines()
+    lines = raw.decode("utf-8", errors="replace").splitlines()
     size = len(raw)
     found = []
     if size > budget.get("bytes", size):
@@ -47,9 +50,9 @@ def problems(raw, budget):
 
 def main():
     try:
-        event = json.load(sys.stdin)
+        event = json.loads(sys.stdin.buffer.read().decode("utf-8"))  # paths can hold any letter
         path = Path((event.get("tool_input") or {}).get("file_path") or "")
-        budget = BUDGETS.get(path.name)
+        budget = next((limits for name, limits in BUDGETS.items() if name.lower() == path.name.lower()), None)
         found = problems(path.read_bytes(), budget) if budget else []
     except Exception:
         return 0  # fail open: see the note at the top
