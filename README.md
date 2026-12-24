@@ -2,7 +2,7 @@
 
 I design the systems that make AI agents reliable enough for real work.
 
-I'm a product manager and builder, not a career software engineer. I founded a B2B software product, and I develop it with what people call a dark software factory: AI agents write, test and review the code, and a person stays at the controls. I decide what gets built and what reaches customers.
+I'm a product manager and builder. I founded a B2B software product, and I develop it with what people call a dark software factory: AI agents write, test and review the code, and a person stays at the controls. I decide what gets built and what reaches customers.
 
 This repo holds five pieces of that system, rewritten so other teams can use them. Each one starts with a business problem and ends with what I would do differently.
 
