@@ -2,9 +2,9 @@
 
 **For:** anyone who has to understand, explain or change a system with a lot of moving parts.
 
-[![Animation: a guided walk through a 3D model of a made-up pet food business](walkthrough.webp)](index.html)
+[![Animation: a guided walk through a 3D model of a made-up pet food business](walkthrough.webp)](walkthrough.webp)
 
-This is a similar example to what we did in one of our other projects using this dark software factory. The real one can't be public, so this business is made up. Thistle & Paw cooks meals to order for dogs with allergies. It has 85 parts and 136 connections, about the size and shape of a real product.
+This is a similar example to a map we made with this dark software factory. The real one can't be public, so this business is made up. Thistle & Paw cooks meals to order for dogs with allergies. It has 85 parts and 138 connections, about the size and shape of a real product.
 
 ## The problem
 
@@ -35,7 +35,7 @@ Everything on the map is in [`map-data.js`](map-data.js), as plain text: the flo
 python -m unittest discover -s system-map/tests
 ```
 
-The tests fail if a connection or a step names a part that doesn't exist, or if a part isn't connected to anything. They can't tell you whether the map is true. For the real one, a script also compares the map with the code and lists anything that's in one and not the other.
+Keep the seven floors, because the page has a shape and a color for each. You can rename them. The tests fail if a connection or a step names a part that doesn't exist, or if a part isn't connected to anything. They can't tell you whether the map is true. For the real one, a script also compares the map with the code and lists anything that's in one and not the other.
 
 ## What I'd do differently
 

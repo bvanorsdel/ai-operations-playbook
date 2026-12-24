@@ -52,6 +52,32 @@ class MapData(unittest.TestCase):
         for part in self.map["parts"]:
             self.assertTrue(part[4] == "" or part[4] in self.map["states"], part[0])
 
+    def test_every_floor_can_be_drawn(self):
+        # map.js has a shape, and map.css a color, for exactly these.
+        known = ["people", "shop", "door", "flow", "work", "data", "out"]
+        self.assertEqual([f["id"] for f in self.map["floors"]], known)
+        self.assertEqual(set(self.floor_of.values()) - set(known), set())
+        for floor in self.map["floors"]:
+            self.assertEqual(floor["y"] is None, floor["id"] == "out")
+
+    def test_outside_parts_have_a_place(self):
+        for part, at in self.map["outside"].items():
+            self.assertEqual([type(n) in (int, float) for n in at], [True] * 3, part)
+
+    def test_nothing_is_blank(self):
+        for part in self.map["parts"]:
+            self.assertTrue(part[2] and part[3], part[0])
+        self.assertTrue(self.map["tours"])
+        for tour in self.map["tours"]:
+            self.assertTrue(tour["name"] and tour["steps"], tour["id"])
+            for step in tour["steps"]:
+                self.assertTrue(step["t"] and step["b"], tour["id"])
+
+    def test_the_repo_front_page_agrees(self):
+        outside = len(self.map["outside"])
+        front = (HERE.parent / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"{len(self.floor_of)} parts: {len(self.floor_of) - outside} on six floors, and {outside} outside", front)
+
     def test_front_page_counts_are_true(self):
         readme = (HERE / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"{len(self.floor_of)} parts and {len(self.links)} connections", readme)
