@@ -8,9 +8,9 @@ This repo holds five pieces of that system, rewritten so other teams can use the
 
 ## The factory in motion
 
-[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week](media/factory-in-motion.webp)](media/factory-in-motion.mp4)
+[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week](media/factory-in-motion.webp)](media/factory-in-motion.webp)
 
-This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
+This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Download the full-size video](media/factory-in-motion.mp4?raw=true), or read [how it was made and counted](notes/evidence.md#the-animation).
 
 ## The five examples
 
