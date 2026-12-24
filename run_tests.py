@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 # Named one by one, so that a suite that goes missing is a failure.
-SUITES = ("2-guardrails", "3-ai-reviewing-ai", "4-weekly-numbers", "5-human-grading")
+SUITES = ("2-guardrails", "3-ai-reviewing-ai", "4-weekly-numbers", "5-human-grading", "system-map")
 
 
 def run(folder, *arguments):

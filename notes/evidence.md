@@ -4,7 +4,7 @@ The real system is private, so you can't check these yourself. What I can do is 
 
 | Claim | How it was counted | What it doesn't show |
 |---|---|---|
-| 1,749 changes, 119 in March to 476 in November | Merged pull requests listed by GitHub from February 13 to December 23, leaving out 17 made by automated update tools | That the factory caused the growth. AI models improved over the same months, and so did my time on the project. A count of changes also says nothing about their value. |
+| 1,749 changes, 119 in March to 476 in November | Merged pull requests listed by GitHub in the current project from February 24, when two earlier projects were combined into it, to the evening of December 23, leaving out 17 made by automated update tools. Months are in UTC | That the factory caused the growth. AI models improved over the same months, and so did my time on the project. A count of changes also says nothing about their value. |
 | Helpers naming a model: 134 of 1,309, then 600 of 2,260, then 1,339 of 1,348 | Every attempt to launch a helper in my saved session logs, leaving out types whose model is fixed. The rule was written down on September 9. November 30, the day the script arrived, is left out. The script refused the last nine. | How much money it saved, or how much of the first rise came from the rule. A default model was also set that day. That affects cost, but not whether a helper names a model. |
 | Findings recorded as real: 319 of 326, 271 of 274, 23 of 43 | The recorded result of 934 findings from 573 reviewed changes, November 10 to December 22. The three reviewers in the table account for 643 of them. Another 121 came from smaller sources, such as security scans and people, and 170 were never judged, mostly because the problem was already gone. | Whether someone independent would agree. The agents doing the fixing recorded the results, so a needless fix counts as real. It also can't count problems that every reviewer missed. |
 | At least half of all changes settled in one review round | The review record of each of the 573 changes, including those with no findings, says how many rounds it took. The median was one. | Whether that is faster than before. There's no fair earlier figure. |
@@ -21,6 +21,15 @@ The real system is private, so you can't check these yourself. What I can do is 
 | Database restored in just under 12 minutes | One rehearsal, on September 1 | How long a real emergency would take |
 | Eight pages reported missing from Google that were there | Each page checked one at a time on September 16. The report was last updated on September 3. | Whether they were missing when the report was made. They may well have been. |
 | Instruction file sizes | The files' own version history | |
+
+## The animation
+
+The [animation on the front page](../README.md#the-factory-in-motion) was drawn by [Gource](https://gource.io), a free tool that turns a project's history into a picture.
+
+- **What moves:** 2,563 saved changes from December 10, 2025 to the last one before the morning of December 24, 2026 (Arizona time). Automatic merges are left out.
+- **What the counter counts:** 1,752 merged pull requests in the current project, which began on February 24. That's three more than the figure above because three more merged later that evening. Another 18 made by automated update tools are left out, and so are 45 from February 13 to 24 in the two projects it replaced. Their work still moves on screen, along with earlier work that had no pull requests, while the counter stays at zero.
+- **What was changed:** every file and folder name was replaced with a code before drawing, and the top folders were given plain names.
+- **What it doesn't show:** whether any of the changes were good. A busy picture is only a busy picture.
 
 ## Things I haven't measured
 

@@ -6,6 +6,12 @@ I'm a product manager and builder. I founded a B2B software product, and I devel
 
 This repo holds five pieces of that system, rewritten so other teams can use them. Each one starts with a business problem and ends with what I would do differently.
 
+## The factory in motion
+
+[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week](media/factory-in-motion.webp)](media/factory-in-motion.webp)
+
+This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Download the full-size video](media/factory-in-motion.mp4?raw=true), or read [how it was made and counted](notes/evidence.md#the-animation).
+
 ## The five examples
 
 | | The problem | What's inside |
@@ -31,6 +37,14 @@ If you only have two minutes, read [example 5](5-human-grading/). If you lead a 
 A change passes through several AI agents and three points where a person decides. [The full path is here](notes/how-a-change-ships.md), with a diagram.
 
 I've also written short notes on [connecting a product to AI assistants](notes/mcp-server.md) and on [what an AI should remember](notes/memory-and-instructions.md).
+
+## What it builds
+
+[![Animation: a guided walk through a 3D model of a made-up pet food business, one order at a time](system-map/walkthrough.webp)](system-map/)
+
+I can't show the inside of the real product, so this is a similar example to a map we made with this dark software factory. The business here is invented: made-to-order meals for dogs with allergies. The kind of map is real. It has 85 parts: 71 on six floors, and 14 outside companies floating beyond the walls. It follows one order from the first question to the follow-up text.
+
+[See how it works, and how to walk through it yourself](system-map/), including the version where something goes wrong.
 
 ## The tools behind it
 
