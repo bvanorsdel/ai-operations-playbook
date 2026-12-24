@@ -32,6 +32,31 @@ A change passes through several AI agents and three points where a person decide
 
 I've also written short notes on [connecting a product to AI assistants](notes/mcp-server.md) and on [what an AI should remember](notes/memory-and-instructions.md).
 
+## The tools behind it
+
+I use a long list of products to run this, and the useful part is how close the AI gets to each one: what it can do alone, what needs my approval, and what it can never do.
+
+- [Tools that run the factory](tools/factory.md), such as Claude Code, Linear, Codex and Better Stack
+- [Tools inside the product](tools/product.md), such as Supabase, Inngest and Vercel
+- [Marketing tools](tools/marketing.md), such as lemlist, PostHog and Google Search Console
+
+## Ask your own assistant
+
+If you'd rather not read all of this, paste the following into ChatGPT, Claude or whichever assistant you use. It needs to be able to open web pages.
+
+```
+Read https://github.com/bvanorsdel/ai-operations-playbook, including the pages
+in the numbered folders and the tools folder. Don't install or run anything.
+
+Then ask me up to five questions, one at a time, about my team, the work we
+repeat, the tools we already have, and what we'd never let an AI do alone.
+
+When you have my answers, tell me:
+1. The three ideas here that would help us most, and why.
+2. Which one to try first, and the smallest version we could try this week.
+3. What in here doesn't fit us, or isn't proven.
+```
+
 ## Using these
 
 The templates are plain text. Copy them and change whatever you like.

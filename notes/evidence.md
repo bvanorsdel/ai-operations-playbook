@@ -17,6 +17,9 @@ The real system is private, so you can't check these yourself. What I can do is 
 | 296 messages graded, 287 with a stock phrase | My grades from November 19, then a text search of the same messages for the phrases I had complained about and close variants of them. The `sameness.py` in this repo is newer and only matches exact wording. | How another person would have graded them |
 | First five messages afterward had no stock phrase | Two test runs in late November | Five messages prove very little |
 | 14-hour run: about 3 hours of work, 4 of tool problems, 7 waiting | A write-up made after that run, in October. Not counted again. | Whether later runs were better. I didn't repeat the breakdown. |
+| Reddit alerts: about 700 in eight weeks, none worth joining in the last five | The weekly record kept during the experiment, September 17 to mid-November. The last week's count is a minimum. | Whether better phrases would have found more. I judged which conversations were worth joining. |
+| Database restored in just under 12 minutes | One rehearsal, on September 1 | How long a real emergency would take |
+| Eight pages reported missing from Google that were there | Each page checked one at a time on September 16. The report was last updated on September 3. | Whether they were missing when the report was made. They may well have been. |
 | Instruction file sizes | The files' own version history | |
 
 ## Things I haven't measured
