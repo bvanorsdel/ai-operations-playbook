@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --night: #0b1220; --panel: #131d30; --line: #2b3a55; --text: #e8eef7; --quiet: #9fb0c8; --lamp: #ffc643;
+  --people: #ff9e7a; --shop: #7db7ff; --door: #58d0c4; --flow: #ffc643; --work: #9bd66f; --data: #b9a5ff; --out: #a9b6c8;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--night); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+#top { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+#top h1 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.2; }
+#top p { margin: 2px 0 0; color: var(--quiet); }
+#tours { display: flex; gap: 8px; flex-wrap: wrap; }
+.go { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.go:hover { border-color: var(--lamp); }
+.go[aria-pressed="true"], .go.main { background: var(--lamp); border-color: var(--lamp); color: #1b1503; font-weight: 600; }
+.go:disabled { opacity: .4; cursor: default; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+#scene { position: relative; min-width: 0; overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#names span { position: absolute; top: 0; left: 0; white-space: nowrap; visibility: hidden; }
+.part { padding: 1px 7px; border-radius: 10px; background: rgba(11, 18, 32, .82); font-size: 12.5px; border: 1px solid var(--c); }
+.part.lit { background: var(--c); color: #10151f; font-weight: 600; }
+.floor { color: var(--c); font-size: 15px; font-weight: 600; text-shadow: 0 0 6px var(--night), 0 0 3px var(--night); }
+#help { position: absolute; left: 16px; bottom: 10px; margin: 0; color: var(--quiet); font-size: 13px; }
+#broken { position: absolute; inset: 40% 24px auto; text-align: center; color: var(--quiet); }
+
+#panel { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: var(--panel); }
+#detail { padding: 20px; }
+#detail h2 { margin: 2px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+#detail h3 { margin: 20px 0 6px; font-size: 14px; font-weight: 600; color: var(--quiet); }
+#detail p { margin: 0 0 10px; }
+.where { color: var(--c, var(--quiet)); font-weight: 600; font-size: 14px; }
+.state { color: var(--lamp); }
+.links { list-style: none; margin: 0; padding: 0; }
+.links button { display: block; width: 100%; padding: 5px 8px; border: 0; border-left: 3px solid var(--c); background: none; text-align: left; }
+.links button:hover { background: var(--night); }
+.links small { display: block; color: var(--quiet); font-size: 13px; }
+.steps { display: flex; gap: 4px; margin: 18px 0 12px; }
+.steps button { flex: 1; height: 8px; padding: 0; border: 0; border-radius: 4px; background: var(--line); }
+.steps button.past { background: #8a733a; }
+.steps button.now { background: var(--lamp); }
+.walk { display: flex; gap: 8px; }
+.key { display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; align-items: center; margin-top: 14px; }
+.key i { height: 0; border-top: 2px solid var(--quiet); }
+.key i.signal { border-top-style: dashed; }
+
+#all { border-top: 1px solid var(--line); padding: 12px 20px 24px; }
+#all summary { cursor: pointer; font-weight: 600; }
+#all label { display: block; margin: 12px 0; color: var(--quiet); }
+#find { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--night); color: var(--text); }
+#floors h3 { margin: 14px 0 4px; font-size: 14px; color: var(--c); }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); }
+  #panel { border-left: 0; border-top: 1px solid var(--line); }
+  #help { display: none; }
+  #top { padding: 10px 14px; }
+  #top p { display: none; }
+  .go { padding: 6px 10px; }
+}
