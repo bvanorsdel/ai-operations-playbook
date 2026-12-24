@@ -35,6 +35,7 @@ The [animation on the front page](../README.md#the-factory-in-motion) was drawn 
 
 - **What moves:** 2,563 saved changes from December 10, 2025 to the last one before the morning of December 24, 2026 (Arizona time). Automatic merges are left out.
 - **What the counter counts:** 1,752 merged pull requests in the current project, which began on February 24. That's three more than the figure above because three more merged later that evening. Another 18 made by automated update tools are left out, and so are 45 from February 13 to 24 in the two projects it replaced. Their work still moves on screen, along with earlier work that had no pull requests, while the counter stays at zero.
+- **What the colors mean:** each file is sorted by its name and type into code, tests, screens, database, documents or settings. The sorting is automatic, so a few will be in the wrong group. Beams show a file being added, changed or removed.
 - **What was changed:** every file and folder name was replaced with a code before drawing, and the top folders were given plain names.
 - **What it doesn't show:** whether any of the changes were good. A busy picture is only a busy picture.
 

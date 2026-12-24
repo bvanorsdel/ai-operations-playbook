@@ -22,7 +22,8 @@ class SafePush(unittest.TestCase):
         for command in (
             "git push --force", "git push -f origin main", "git push --force-with-lease", "git push origin +main", "git push -uf origin x",
             "git -C /some/place push --force", "git -c a.b=c push -f", "cd x && git push --force", "git push \\\n  --force", "git.exe push -f",
-            "cat <<EOF > a\nDon't\nEOF\ngit push --force", "FOO=1 git push -f", "sudo git push -f", "git push --mirror", "npm test\ngit push -f", "git push --forc", "git push --mi", "git push --force-with-lease=main",
+            "cat <<EOF > a\nDon't\nEOF\ngit push --force", "FOO=1 git push -f", "if true; then git push -f; fi", "{ git push -f; }", "! git push -f", "timeout 60 git push -f",
+            "bash <<EOF\ngit push --force\nEOF", "cat <<EOF | sh\ngit push -f\nEOF", "cat <<< hi\ngit push -f\nhi", "sudo git push -f", "git push --mirror", "npm test\ngit push -f", "git push --forc", "git push --mi", "git push --force-with-lease=main",
             "echo hi # it's fine\ngit push --force", "true # note\ngit push -f", "git push --m",
             "git commit -m '#12 fix' && git push --force", 'git commit -m "#12 fix" && git push -f', "echo a#b && git push -f", "echo \\# && git push -f",
         ):

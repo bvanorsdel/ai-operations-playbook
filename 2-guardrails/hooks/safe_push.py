@@ -26,10 +26,11 @@ TAKES_A_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "-o", "-
 # Git accepts a long option cut short, such as --forc.
 FORCED = ("--force", "--force-with-lease", "--force-if-includes")
 SKIPPED = ("--no-verify",)
-# Words that can come before the real command.
-LEADS = {"sudo", "env", "command", "exec", "time", "nohup"}
-# Text handed to another program, up to its closing word. It isn't a command.
-HANDED_OVER = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n.*?^\s*\3\s*$", re.S | re.M)
+# Commands that only handle text, so "git push" after one of them isn't a push.
+ONLY_TEXT = {"echo", "printf", "grep", "rg", "write-output", "write-host", "select-string"}
+# Text handed to another program, up to its closing word. If a shell gets it, it's still a command.
+HANDED_OVER = re.compile(r"^([^\n]*)(?<!<)<<-?(?!<)\s*(['\"]?)(\w+)\2([^\n]*)\n(.*?)^\s*\3\s*$", re.S | re.M)
+RUNS_IT = re.compile(r"\b(sh|bash|zsh|dash|ksh|ssh|pwsh|powershell|eval|xargs)\b", re.I)
 BREAKS = {"&&", "||", ";", "&", "|", "|&", "\n", "(", ")"}
 
 
@@ -66,6 +67,12 @@ def words(command):
     return list(reader)
 
 
+def without_handed_over(command):
+    def keep(found):
+        return found[0] if RUNS_IT.search(found[1] + found[4]) else found[1] + found[4]
+    return HANDED_OVER.sub(keep, command)
+
+
 def git_pushes(command):
     """Yield (arguments after 'push', the symbol that ends the command) for each git push."""
     piece, every = [], [*words(command), ";"]
@@ -73,12 +80,11 @@ def git_pushes(command):
         if word not in BREAKS:
             piece.append(word)
             continue
-        while piece and (piece[0] in LEADS or re.fullmatch(r"\w+=.*", piece[0], re.S)):
-            piece = piece[1:]
-        if piece and piece[0].replace("\\", "/").rsplit("/", 1)[-1].lower() in ("git", "git.exe"):
+        names = [w.replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe") for w in piece]
+        if "git" in names and names[0] not in ONLY_TEXT:
             if word == ")" and place + 1 < len(every):
                 word = every[place + 1]  # (git push) | tail
-            rest = piece[1:]
+            rest = piece[names.index("git") + 1:]
             while rest and rest[0].startswith("-"):
                 rest = rest[2:] if rest[0] in TAKES_A_VALUE else rest[1:]
             if rest and rest[0] == "push":
@@ -93,9 +99,9 @@ def short_for(word, options, least):
 
 def judge(command):
     try:
-        pushes = list(git_pushes(without_comments(HANDED_OVER.sub(r"\1", command))))
+        pushes = list(git_pushes(without_comments(without_handed_over(command))))
     except ValueError:  # quotes that don't match up
-        if re.search(r"\bgit\b.*\bpush\b", HANDED_OVER.sub("", command), re.S):
+        if re.search(r"\bgit\b.*\bpush\b", without_handed_over(command), re.S):
             return "This push can't be read, because its quotes don't match up. Run it alone, without them."
         return None
     for arguments, ending in pushes:

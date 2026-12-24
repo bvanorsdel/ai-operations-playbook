@@ -8,9 +8,9 @@ This repo holds eight examples from that system, and a map, rewritten so other t
 
 ## The factory in motion
 
-[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week](media/factory-in-motion.webp)](media/factory-in-motion.webp)
+[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week, with a key to the colors on the left](media/factory-in-motion.webp)](media/factory-in-motion.webp)
 
-This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](https://bvanorsdel.github.io/ai-operations-playbook/media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
+This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, colored by what it's for, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](https://bvanorsdel.github.io/ai-operations-playbook/media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
 
 ## Two ways in
 
