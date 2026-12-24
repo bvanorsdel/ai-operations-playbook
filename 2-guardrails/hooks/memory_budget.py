@@ -13,6 +13,12 @@ import json
 import sys
 from pathlib import Path
 
+try:
+    from usage_log import note
+except ImportError:  # copied without the log, which is fine
+    def note(*_):
+        pass
+
 # file name -> limits. Set these below the point where your tools truncate.
 BUDGETS = {
     "MEMORY.md": {"bytes": 12_000, "lines": 90, "line_length": 220},
@@ -49,6 +55,7 @@ def main():
         return 0  # fail open: see the note at the top
     if not found:
         return 0
+    note("stopped", "memory-budget")
     print(
         f"{path.name} is over its limit: {'; '.join(found)}. Fix it now: move detail to a "
         "file that is read only when needed, and leave a one-line pointer. Do not delete "

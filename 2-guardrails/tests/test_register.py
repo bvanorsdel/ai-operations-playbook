@@ -62,7 +62,7 @@ class Register(unittest.TestCase):
 
     def test_passed_review_date_is_reported_not_failed(self):
         errors, overdue = check(self.controls, self.settings, ROOT, datetime.date(2028, 1, 1))
-        self.assertEqual((errors, len(overdue)), ([], 3))
+        self.assertEqual((errors, len(overdue)), ([], len(self.controls)))
 
 
 if __name__ == "__main__":

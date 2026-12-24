@@ -4,6 +4,7 @@
 # proves it works, and the condition under which it should be removed.
 #
 # check_register.py fails if a hook in the settings file has no entry here.
+# reports_to_log means the check tells usage_log.py each time it steps in.
 
 [[control]]
 id = "require-model"
@@ -14,6 +15,7 @@ why = "Helper agents that named no model ran on the most expensive one, and nobo
 retire_when = "The tool itself makes the model a required choice."
 review_by = 2027-06-30
 if_it_breaks = "open"
+reports_to_log = true
 
 [[control]]
 id = "protect-production"
@@ -32,5 +34,48 @@ test = "tests/test_memory_budget.py"
 owner = "Operations lead"
 why = "A written size limit was broken five times in one month. People and AIs both forget a rule at the moment they are breaking it."
 retire_when = "The tool limits or pages its own memory file."
+review_by = 2027-06-30
+if_it_breaks = "open"
+reports_to_log = true
+
+[[control]]
+id = "check-report"
+file = "hooks/check_report.py"
+test = "tests/test_check_report.py"
+owner = "Operations lead"
+why = "Reports arrived in a different shape every time, and 'you do this' meant one person to the writer and another to the reader."
+retire_when = "The tool can enforce a report format itself."
+review_by = 2027-06-30
+if_it_breaks = "open"
+reports_to_log = true
+
+[[control]]
+id = "safe-push"
+file = "hooks/safe_push.py"
+test = "tests/test_safe_push.py"
+owner = "Operations lead"
+why = "A push piped into another command can fail without anyone noticing, and a forced one can erase work."
+retire_when = "The place that keeps your code refuses all three by itself."
+review_by = 2027-06-30
+if_it_breaks = "open"
+reports_to_log = true
+
+[[control]]
+id = "usage-log"
+file = "hooks/usage_log.py"
+test = "tests/test_usage_log.py"
+owner = "Operations lead"
+why = "Tools pile up, and nobody knows which ones still do anything."
+retire_when = "The tool reports which skills ran and which hooks stepped in."
+review_by = 2027-06-30
+if_it_breaks = "open"
+
+[[control]]
+id = "show-board"
+file = "hooks/show_board.py"
+test = "tests/test_show_board.py"
+owner = "Operations lead"
+why = "A new session starts cold, and asks about work that's already under way."
+retire_when = "The tool carries open work from one session to the next."
 review_by = 2027-06-30
 if_it_breaks = "open"

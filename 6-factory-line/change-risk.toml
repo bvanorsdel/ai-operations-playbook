@@ -1,0 +1,31 @@
+# The one list of what counts as risky here. Every other tool reads this file, so
+# nobody keeps a second list that slowly disagrees with it.
+#
+# Paths are matched without regard to letter case. "*" matches anything, slashes included.
+
+unlisted = "low"
+
+[[area]]
+name = "Money"
+level = "high"
+paths = ["billing/*", "refunds/*"]
+
+[[area]]
+name = "Sign-in and access"
+level = "high"
+paths = ["auth/*", "*permissions*"]
+
+[[area]]
+name = "Changes to stored data"
+level = "high"
+paths = ["migrations/*"]
+
+[[area]]
+name = "The rules themselves"
+level = "high"
+paths = [".github/*", ".claude/*", "*AGENTS.md", "*CLAUDE.md", "*change-risk.toml"]
+
+[[area]]
+name = "What customers read"
+level = "medium"
+paths = ["templates/*", "help/*"]
