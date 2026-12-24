@@ -27,14 +27,33 @@ Claude Code can run a small script before or after the AI takes an action. The s
 
 That last column is a decision somebody should make on purpose for every check. A cost control that breaks shouldn't stop the business. A safety control that breaks should.
 
-The [control register](control-register.toml) lists each check with its owner, its test, the reason for it, and when to retire it. [`check_register.py`](check_register.py) fails if your settings run a check that nobody registered, or one it can't read. It understands Python scripts in your project's `.claude` folder.
+Four more, added later:
+
+| Hook | What it does | If it breaks |
+|---|---|---|
+| [`check_report.py`](hooks/check_report.py) | Sends back an [end-of-work report](../1-when-ai-should-ask/end-of-work-report.md) that's out of shape or says "you" without saying who. It does this once, then lets it through. | Work continues. |
+| [`safe_push.py`](hooks/safe_push.py) | Refuses to send work in three ways that hide a problem: forced, with the checks skipped, or with the result cut off. | Work continues. The real lock belongs in GitHub. |
+| [`usage_log.py`](hooks/usage_log.py) | Notes which skills run. The other hooks tell it when they step in, except the production check, which I kept as simple as possible. | Work continues. |
+| [`show_board.py`](hooks/show_board.py) | Shows the top of your list of open work when a session starts. | Work continues. |
+
+The [control register](control-register.toml) lists each hook with its owner, its test, the reason for it, and when to retire it. [`check_register.py`](check_register.py) fails if your settings run a check that nobody registered, or one it can't read. It understands Python scripts in your project's `.claude` folder.
+
+### Checks and reports you run yourself
+
+| Script | What it does |
+|---|---|
+| [`usage_report.py`](usage_report.py) | Shows what ran, what stepped in and what never did. That's where to look for things to remove |
+| [`instruction_size.py`](checks/instruction_size.py) | Fails when an AI instruction file grows past the point where some tools stop reading it |
+| [`ratchet.py`](checks/ratchet.py) | Lets a number go down but never up, such as warnings or the length of your biggest file |
+| [`doc_links.py`](checks/doc_links.py) | Finds links to pages that are gone. This repo runs it on itself |
 
 ### Try it
 
-1. Copy `hooks/` into `.claude/hooks/` in your project.
+1. Copy the whole `hooks/` folder into `.claude/hooks/` in your project.
 2. Merge [`settings.example.json`](settings.example.json) into `.claude/settings.json`. On Windows, use `python` if `python3` isn't found.
 3. Put your own servers, system names and actions in `protect_production.json`. It judges only the servers you list there.
-4. Add your own checks to the register, then run `python check_register.py --settings path/to/.claude/settings.json`.
+4. Take out any hook you don't want. They don't depend on each other.
+5. Add your own checks to the register, then run `python check_register.py --settings path/to/.claude/settings.json`.
 
 The `onFailure` setting on the production check blocks the action if the check crashes or times out. It needs Claude Code 2.1.295 or later.
 

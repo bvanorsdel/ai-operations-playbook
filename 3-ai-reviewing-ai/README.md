@@ -31,6 +31,12 @@ vendor-b         6 / 16         38%        2   small sample
 
 The sample data is made up. The method isn't tied to software. A second AI could review contracts, claims summaries or customer replies under the same contract with a different rubric.
 
+### Three things that catch people out
+
+- **A green check isn't a clean result.** One of our reviewers showed green whether it had found nothing or something serious. Now it reports a count, and a missing count means "no answer yet". It never means zero.
+- **A loop can fix its own fixes forever.** [The review loop](../6-factory-line/skills/review-loop/SKILL.md) has rules for when to stop.
+- **Reviewers believe what you tell them.** We gave ours a document describing our safety controls. When we checked it against the system, we recorded 82 statements in it as wrong. A reviewer that's told a problem is handled will pass it.
+
 ## What it changed
 
 These are real results from 573 reviewed changes, November 10 to December 22, 2026:

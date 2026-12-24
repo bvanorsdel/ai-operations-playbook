@@ -25,6 +25,7 @@ So I split the decisions:
 | [Decision rights template](decision-rights-template.md) | Agree the split for one process, in one meeting |
 | [Question format](question-format.md) | Get questions you can answer on the first read |
 | [Five-line report](end-of-work-report.md) | Know what needs you without reading everything |
+| [Report checker](../2-guardrails/hooks/check_report.py) | Send back a report that's out of shape or doesn't say who acts. This one is a script, for Claude Code |
 | [Hand-off note](handoff-note-template.md) | Pass work to the next session, or the next person |
 | [Claude skill](skill/decision-rights/SKILL.md) | Have Claude follow all of the above |
 
@@ -37,6 +38,8 @@ To use the skill, copy the `decision-rights` folder into `.claude/skills/` in yo
 In review sessions, decisions that are cheap to undo no longer wait for me, and each one is logged where I can read it.
 
 It did not make the AI ask less often overall. When I recounted in December, review sessions averaged 0.77 questions each, up from 0.69 before the change. I had added other rules in the meantime, including one that says every open decision must be asked properly instead of being buried in a paragraph. I can't separate the effects.
+
+The five-line report didn't hold up as a written rule either. From November 30 to December 24, 2026, our own checker sent back 209 questions and reports, mostly for not saying who acts.
 
 ## What I'd do differently
 

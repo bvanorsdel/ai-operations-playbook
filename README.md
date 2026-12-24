@@ -4,7 +4,7 @@ I design the systems that make AI agents reliable enough for real work.
 
 I'm a product manager and builder. I founded a B2B software product, and I develop it with what people call a dark software factory: AI agents write, test and review the code, and a person stays at the controls. I decide what gets built and what reaches customers.
 
-This repo holds five pieces of that system, rewritten so other teams can use them. Each one starts with a business problem and ends with what I would do differently.
+This repo holds eight pieces of that system, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
 
 ## The factory in motion
 
@@ -12,17 +12,32 @@ This repo holds five pieces of that system, rewritten so other teams can use the
 
 This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Download the full-size video](media/factory-in-motion.mp4?raw=true), or read [how it was made and counted](notes/evidence.md#the-animation).
 
-## The five examples
+## Two ways in
 
-| | The problem | What's inside |
+### If you lead a team
+
+You don't need to read any code. Each of these opens with a business problem.
+
+| Start here | The problem | What you can use |
 |---|---|---|
-| [1. When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates for any team, no code needed |
-| [2. Guardrails](2-guardrails/) | Written rules get forgotten, by people and by AI | Three automatic checks, and a register that says when to retire each one |
-| [3. AI reviewing AI](3-ai-reviewing-ai/) | The author of the work shouldn't be the only one checking it | A contract for reviewers, and a record of how often each one is right |
-| [4. Weekly numbers](4-weekly-numbers/) | It's hard to stop a marketing channel once you're fond of it | A one-page report with the stop rules agreed in advance |
-| [5. Human grading](5-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, a guide, and the check I was missing |
+| [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
+| [Checking yourself](7-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
+| [Human grading](5-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, and the check I was missing |
+| [Weekly numbers](4-weekly-numbers/) | It's hard to stop a marketing channel once you're fond of it | A one-page report with the stop rules agreed in advance |
+| [Everyday work](8-everyday-work/) | AI's writing doesn't sound like you, and your mail hides what matters | A kit for your own voice, and a morning mail briefing |
 
-If you only have two minutes, read [example 5](5-human-grading/). If you lead a team that is new to AI, start with [example 1](1-when-ai-should-ask/).
+**Only have two minutes?** Read [human grading](5-human-grading/).
+
+### If you build with AI agents
+
+| Start here | The problem | What you can use |
+|---|---|---|
+| [The factory line](6-factory-line/) | Several agents finish at once, and "finished" often isn't | Five skills, a small orchestrator and a merge planner |
+| [Guardrails](2-guardrails/) | Written rules get forgotten, by people and by AI | Seven hooks, four checks and reports, and a register that says when to retire each hook |
+| [AI reviewing AI](3-ai-reviewing-ai/) | The author of the work shouldn't be the only one checking it | A contract for reviewers, and a record of how often each one is right |
+| [System map](system-map/) | A system with 85 parts doesn't fit in anyone's head | A 3D map you can fill in with your own business |
+
+**Only want one thing?** Copy [check-the-request](6-factory-line/skills/check-the-request/SKILL.md). It's one page and needs nothing else.
 
 ## What it has done
 
@@ -34,7 +49,7 @@ If you only have two minutes, read [example 5](5-human-grading/). If you lead a 
 
 ## How the factory works
 
-A change passes through several AI agents and three points where a person decides. [The full path is here](notes/how-a-change-ships.md), with a diagram.
+A change passes through several AI agents and three points where a person decides. [The full path is here](notes/how-a-change-ships.md), with a diagram. [The tools for each step are here](6-factory-line/).
 
 I've also written short notes on [connecting a product to AI assistants](notes/mcp-server.md) and on [what an AI should remember](notes/memory-and-instructions.md).
 
@@ -75,7 +90,7 @@ When you have my answers, tell me:
 
 The templates are plain text. Copy them and change whatever you like.
 
-The tools need Python 3.11 or later and nothing else. To run every test:
+The tools need Python 3.11 or later. The merge planner and the orchestrator also need Git, and the planner needs GitHub's `gh`. To run every test:
 
 ```
 python run_tests.py

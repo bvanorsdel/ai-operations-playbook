@@ -26,6 +26,8 @@ I did the same with the longest procedure the AI follows. It went from 293,260 b
 
 Each note holds one fact and the reason for it. The reason is what lets the AI, or a new employee, handle a case the rule didn't foresee.
 
+The live board is the part that gets out of date fastest. Ours once grew to 327 lines, and most of the 30 lines a session sees were finished work. [`show_board.py`](../2-guardrails/hooks/show_board.py) shows only the top, so finished items have to leave. [`instruction_size.py`](../2-guardrails/checks/instruction_size.py) does the same job for the instruction file.
+
 ## The most useful kind of note
 
 It says "this is finished, don't do it again". An AI that comes across something that looks half done will try to be helpful and finish it. That's a problem if the thing was an email to 250 people.
