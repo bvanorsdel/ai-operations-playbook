@@ -50,6 +50,8 @@ class SafePush(unittest.TestCase):
     def test_the_hook_answers_the_way_claude_code_expects(self):
         code, verdict, _ = run_hook("safe_push.py", {"tool_name": "PowerShell", "tool_input": {"command": "git push -f"}})
         self.assertEqual((code, verdict["permissionDecision"]), (0, "deny"))
+        _, verdict, _ = run_hook("safe_push.py", {"hook_event_name": "PreSkillShellCommand", "tool_name": "Bash", "tool_input": {"command": "git push -f"}})
+        self.assertEqual((verdict["hookEventName"], verdict["permissionDecision"]), ("PreSkillShellCommand", "deny"))
         for bad in ("not json", "{}", {"tool_input": {"command": 'echo "unclosed'}}):
             self.assertEqual(run_hook("safe_push.py", bad)[:2], (0, None))
 

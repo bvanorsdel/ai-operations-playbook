@@ -55,7 +55,7 @@ The [control register](control-register.toml) lists each hook with its owner, it
 4. Take out any hook you don't want. They don't depend on each other.
 5. Add your own checks to the register, then run `python check_register.py --settings path/to/.claude/settings.json`.
 
-The `onFailure` setting on the production check blocks the action if the check crashes or times out. It needs Claude Code 2.1.295 or later. The check on commands that a skill runs while it loads needs 2.1.332.
+The `onFailure` setting on the production check blocks the action if the check crashes or times out. It needs Claude Code 2.1.295 or later. **On an older version, a missing Python lets the action through,** so update first. The check on commands that a skill runs while it loads needs 2.1.332.
 
 ### What the production check cannot do
 

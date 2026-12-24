@@ -86,7 +86,7 @@ class Register(unittest.TestCase):
         production = [(event, group.get("matcher")) for event, groups in hooks.items() for group in groups if "protect_production" in str(group)]
         self.assertEqual(production, [("PreToolUse", "Bash|PowerShell|Monitor|mcp__.*"), ("PreSkillShellCommand", None)])
         self.assertEqual(hooks["PreToolUse"][0]["matcher"], "Agent|Task")
-        self.assertIn("Edit(/.claude/hooks/**)", self.settings["permissions"]["ask"])
+        self.assertIn("Edit(/.claude/settings*.json)", self.settings["permissions"]["ask"])
 
     def test_problems_make_the_command_fail(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
@@ -94,6 +94,13 @@ class Register(unittest.TestCase):
             path.write_text("{}", encoding="utf-8")
             self.assertEqual(check_register.main(["--settings", str(path)]), 1)
             self.assertEqual(check_register.main([]), 0)
+
+    def test_a_personal_settings_file_cannot_quietly_switch_everything_off(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as out:
+            (Path(folder) / "settings.json").write_text(json.dumps(self.settings), encoding="utf-8")
+            (Path(folder) / "settings.local.json").write_text('{"disableAllHooks": true}', encoding="utf-8")
+            check_register.main(["--settings", str(Path(folder) / "settings.json")])
+        self.assertIn("settings.local.json switches every hook off", out.getvalue())
 
     def test_missing_test_file_is_caught(self):
         self.controls[0]["test"] = "tests/nope.py"

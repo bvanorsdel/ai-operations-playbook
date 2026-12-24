@@ -95,6 +95,9 @@ def main(argv=None):
     controls = register.get("control", [])
     installed = options.settings.resolve().parent
     errors, overdue = check(controls, settings, [HERE, installed], datetime.date.today())
+    personal = installed / "settings.local.json"
+    if personal.is_file() and json.loads(personal.read_text(encoding="utf-8")).get("disableAllHooks"):
+        errors.append("settings.local.json switches every hook off")
     if options.settings.resolve() != HERE / "settings.example.json":
         errors += [f"{s}: runs, but is not installed" for s in sorted(wired_hooks(settings)[0]) if not (installed / s).is_file()]
     for line in errors:

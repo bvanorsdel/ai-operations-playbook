@@ -1,6 +1,7 @@
 """Refuse three ways of sending work that hide a problem.
 
-Claude Code hook: PreToolUse, on typed commands.
+Claude Code hooks: PreToolUse, on typed commands, and PreSkillShellCommand, for commands
+a skill runs while it loads.
 
   - a forced push, which can erase someone else's work (--force-with-lease is safer,
     but it can still erase, so it's refused too)
@@ -93,7 +94,8 @@ def judge(command):
 
 def main():
     try:
-        refusal = judge(str((json.load(sys.stdin).get("tool_input") or {}).get("command") or ""))
+        event = json.load(sys.stdin)
+        refusal = judge(str((event.get("tool_input") or {}).get("command") or ""))
     except Exception:
         return 0  # fail open: see the note at the top
     if refusal:
@@ -101,7 +103,7 @@ def main():
         json.dump(
             {
                 "hookSpecificOutput": {
-                    "hookEventName": "PreToolUse",
+                    "hookEventName": event.get("hook_event_name") or "PreToolUse",
                     "permissionDecision": "deny",
                     "permissionDecisionReason": refusal,
                 }
