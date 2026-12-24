@@ -15,8 +15,8 @@ These tools do the work, check it and tell me when I'm needed. None of them depe
 
 [Claude Code](https://code.claude.com/docs) is the AI agent that writes the software. Out of the box it's a capable assistant. Three features turned it into something I could rely on:
 
-- **Skills** are written procedures it follows for a kind of job, such as answering review comments. [Here's one you can copy](../1-when-ai-should-ask/skill/decision-rights/SKILL.md).
-- **Hooks** are small scripts that run every time it tries to do something. They enforce the rules that matter most. [Three examples are here](../2-guardrails/).
+- **Skills** are written procedures it follows for a kind of job, such as answering review comments. [Here's one you can copy](../1-when-ai-should-ask/skill/decision-rights/SKILL.md), and [five more for building](../6-factory-line/).
+- **Hooks** are small scripts that run every time it tries to do something. They enforce the rules that matter most. [Seven examples are here](../2-guardrails/).
 - **Parallel sessions** let several agents work at once, each on its own copy, so they can't overwrite each other.
 
 **Worth it when** the work repeats often enough to be worth writing down.

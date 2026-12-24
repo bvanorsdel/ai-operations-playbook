@@ -36,6 +36,8 @@ Large jobs get split among agents that work at the same time, up to ten on the b
 
 For three tasks or fewer I skip the coordinator, because coordinating isn't free.
 
+[The tools for these steps](../6-factory-line/) are in this repo, including a small orchestrator that checks each agent's work itself.
+
 ## What this approach assumes
 
 There's one decision maker. Nothing here settles a disagreement between two people. A larger team would need to add that, along with a second person who can approve.

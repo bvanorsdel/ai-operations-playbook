@@ -2,7 +2,7 @@
 
 **For:** anyone who has to understand, explain or change a system with a lot of moving parts.
 
-[![Animation: a guided walk through a 3D model of a made-up pet food business](walkthrough.webp)](walkthrough.webp)
+[![Animation: a guided walk through a 3D model of a made-up pet food business](walkthrough.webp)](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html)
 
 This is a similar example to a map we made with this dark software factory. The real one can't be public, so this business is made up. Thistle & Paw cooks meals to order for dogs with allergies. It has 85 parts and 138 connections, about the size and shape of a real product.
 
@@ -23,7 +23,7 @@ A flat diagram struggles with this many parts. It ends up too small to read or t
 
 ## Try it
 
-Download this repo and open `system-map/index.html` in a browser. It needs an internet connection the first time, to load the 3D library ([three.js](https://threejs.org)). Nothing you do in it is sent anywhere.
+**[Open the map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html).** It works on a phone too. You can also download this repo and open `system-map/index.html`. Either way it needs an internet connection the first time, to load the 3D library ([three.js](https://threejs.org)). Nothing you do in it is sent anywhere.
 
 Choose **Follow one order**, then use the arrow keys.
 

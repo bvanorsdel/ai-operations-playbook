@@ -13,6 +13,12 @@ import json
 import re
 import sys
 
+try:
+    from usage_log import note
+except ImportError:  # copied without the log, which is fine
+    def note(*_):
+        pass
+
 # Edit these to match your own models and your own idea of what each is for.
 ROUTING = {
     "haiku": "short, repetitive lookups",
@@ -56,6 +62,7 @@ def main():
     except Exception:
         return 0  # fail open: see the note at the top
     if refusal:
+        note("stopped", "require-model")
         json.dump(
             {
                 "hookSpecificOutput": {

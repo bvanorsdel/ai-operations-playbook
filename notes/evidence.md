@@ -20,6 +20,13 @@ The real system is private, so you can't check these yourself. What I can do is 
 | Reddit alerts: about 700 in eight weeks, none worth joining in the last five | The weekly record kept during the experiment, September 17 to mid-November. The last week's count is a minimum. | Whether better phrases would have found more. I judged which conversations were worth joining. |
 | Database restored in just under 12 minutes | One rehearsal, on September 1 | How long a real emergency would take |
 | Eight pages reported missing from Google that were there | Each page checked one at a time on September 16. The report was last updated on September 3. | Whether they were missing when the report was made. They may well have been. |
+| Our versions ran 507, 502, 321 and 49 times | Our usage log, October 31 to December 24. Counted December 24, for review, close-out, checking and building a request, and writing in my voice. | Whether each run was any good. Some may be restarts of the same job. |
+| 209 questions and reports sent back | The report checker's own log, November 30 to December 24. It also checks questions, which the version in this repo doesn't. | How many were needless. Nobody checked. |
+| 21 changes merged and closed out in about eight hours | A write-up made after that run, on November 13. Not counted again. | What it would have taken without the queue |
+| 485 promises, 109 real ones, 41 due within a week | A search of session records, change descriptions and open tasks in November. Not counted again. | How many were missed |
+| Three of the first 35 changes | The record kept at each merge, November 24 and 25. Not counted again. | What a different rule would have done |
+| 82 statements recorded as wrong | The review of our safety document in November. Not counted again. | Whether any of them let a real problem through |
+| A board of 327 lines | A note made when it was tidied in November | |
 | Instruction file sizes | The files' own version history | |
 
 ## The animation
@@ -28,6 +35,7 @@ The [animation on the front page](../README.md#the-factory-in-motion) was drawn 
 
 - **What moves:** 2,563 saved changes from December 10, 2025 to the last one before the morning of December 24, 2026 (Arizona time). Automatic merges are left out.
 - **What the counter counts:** 1,752 merged pull requests in the current project, which began on February 24. That's three more than the figure above because three more merged later that evening. Another 18 made by automated update tools are left out, and so are 45 from February 13 to 24 in the two projects it replaced. Their work still moves on screen, along with earlier work that had no pull requests, while the counter stays at zero.
+- **What the colors mean:** each file is sorted by its name and type into code, tests, screens, database, documents or settings. The sorting is automatic, so a few will be in the wrong group. Beams show a file being added, changed or removed.
 - **What was changed:** every file and folder name was replaced with a code before drawing, and the top folders were given plain names.
 - **What it doesn't show:** whether any of the changes were good. A busy picture is only a busy picture.
 
