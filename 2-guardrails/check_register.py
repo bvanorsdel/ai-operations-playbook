@@ -3,6 +3,11 @@
     python check_register.py                                      check the example settings
     python check_register.py --settings ../.claude/settings.json  check your own
     python check_register.py --strict                             also fail on a passed review date
+
+It checks that every hook that runs is registered, that every registered hook runs, and
+that a check meant to block when it breaks is set to. It can't tell whether a hook is
+attached to the right tools. If you switch one off on purpose, add
+switched_off_because = "your reason" to its entry.
 """
 import argparse
 import datetime
@@ -16,31 +21,37 @@ HERE = Path(__file__).resolve().parent
 REQUIRED = ("id", "file", "test", "owner", "why", "retire_when", "review_by", "if_it_breaks")
 
 
-# The one form of hook command this check understands: python, then a script in the
-# project's .claude folder, then plain arguments and an optional "|| exit 2". Anything
-# else, such as a second command chained on the end, is reported as unreadable.
-COMMAND = re.compile(
-    r'python3? +"?\$\{?CLAUDE_PROJECT_DIR\}?"?/\.claude/([\w./-]+\.py)"?(?: +[\w./=-]+)*(?: +\|\| +exit 2)?'
-)
+# The two forms of hook command this check understands. Anything else, such as a second
+# command chained on the end, is reported as unreadable.
+SCRIPT = r"\$\{CLAUDE_PROJECT_DIR\}/\.claude/([\w./-]+\.py)"
+IN_A_SHELL = re.compile(r'python3? +"\$\{?CLAUDE_PROJECT_DIR\}?/\.claude/([\w./-]+\.py)"(?: +[\w./=-]+)*(?: +\|\| +exit 2)?')
+
+
+def script_of(hook):
+    """The script a hook runs, or None if this check can't tell."""
+    command, arguments = str(hook.get("command", "")), hook.get("args")
+    if arguments is None:
+        match = IN_A_SHELL.fullmatch(command)
+    else:
+        match = command in ("python", "python3") and arguments and re.fullmatch(SCRIPT, str(arguments[0]))
+    return match[1] if match and ".." not in match[1] else None
 
 
 def wired_hooks(settings):
-    """(scripts the settings run, commands this check cannot read)"""
-    scripts, unreadable = set(), []
+    """({script: the hooks that run it}, commands this check cannot read)"""
+    scripts, unreadable = {}, []
     for groups in settings.get("hooks", {}).values():
-        for group in groups:
-            for hook in group.get("hooks", []):
-                command = str(hook.get("command", ""))
-                match = COMMAND.fullmatch(command)
-                if match:
-                    scripts.add(match[1])
-                else:
-                    unreadable.append(command or f"a hook of type {hook.get('type')}")
+        for hook in (hook for group in groups for hook in group.get("hooks", [])):
+            script = script_of(hook)
+            if script:
+                scripts.setdefault(script, []).append(hook)
+            else:
+                unreadable.append(" ".join([str(hook.get("command", "")), *map(str, hook.get("args") or [])]).strip() or f"a hook of type {hook.get('type')}")
     return scripts, unreadable
 
 
-def check(controls, settings, root, today):
-    """Return (errors, overdue)."""
+def check(controls, settings, roots, today):
+    """Return (errors, overdue). A script or test may sit in any of the roots."""
     errors, overdue, seen = [], [], set()
     for control in controls:
         name = control.get("id", "(no id)")
@@ -49,7 +60,7 @@ def check(controls, settings, root, today):
             errors.append(f"{name}: listed twice")
         seen.add(name)
         for field in ("file", "test"):
-            if control.get(field) and not (root / control[field]).is_file():
+            if control.get(field) and not any((root / control[field]).is_file() for root in roots):
                 errors.append(f"{name}: {field} '{control[field]}' does not exist")
         if control.get("if_it_breaks") not in (None, "open", "closed"):
             errors.append(f"{name}: if_it_breaks must be 'open' or 'closed'")
@@ -61,8 +72,16 @@ def check(controls, settings, root, today):
 
     scripts, unreadable = wired_hooks(settings)
     registered = {control.get("file") for control in controls}
-    errors += [f"{script}: runs, but is not in the register" for script in sorted(scripts - registered)]
+    errors += [f"{script}: runs, but is not in the register" for script in sorted(set(scripts) - registered)]
     errors += [f"cannot check this hook command: {command}" for command in unreadable]
+    if settings.get("disableAllHooks"):
+        errors.append("the settings switch every hook off")
+    for control in controls:
+        script = control.get("file")
+        if script and script not in scripts and not control.get("switched_off_because"):
+            errors.append(f"{control.get('id')}: is in the register, but nothing runs it")
+        if control.get("if_it_breaks") == "closed" and any(hook.get("onFailure") != "block" for hook in scripts.get(script, [])):
+            errors.append(f"{control.get('id')}: should block if it breaks, but the settings don't say so")
     return errors, overdue
 
 
@@ -74,9 +93,9 @@ def main(argv=None):
     register = tomllib.loads((HERE / "control-register.toml").read_text(encoding="utf-8"))
     settings = json.loads(options.settings.read_text(encoding="utf-8"))
     controls = register.get("control", [])
-    errors, overdue = check(controls, settings, HERE, datetime.date.today())
+    installed = options.settings.resolve().parent
+    errors, overdue = check(controls, settings, [HERE, installed], datetime.date.today())
     if options.settings.resolve() != HERE / "settings.example.json":
-        installed = options.settings.resolve().parent
         errors += [f"{s}: runs, but is not installed" for s in sorted(wired_hooks(settings)[0]) if not (installed / s).is_file()]
     for line in errors:
         print(f"FAIL  {line}")

@@ -23,11 +23,12 @@ class RequireModel(unittest.TestCase):
         self.assertEqual(self.decision(helper(model=True)), "deny")
 
     def test_unlisted_model_is_refused(self):
-        for model in ("default", "inherit", "sonet"):
+        for model in ("default", "inherit", "sonet", "sonnettypo", "my-opus"):
             self.assertEqual(self.decision(helper(model=model)), "deny", model)
 
     def test_named_model_passes(self):
-        self.assertIsNone(self.decision(helper(model="sonnet")))
+        for model in ("sonnet", " Opus ", "claude-haiku-5-5", "claude-opus-5-6[1m]"):
+            self.assertIsNone(self.decision(helper(model=model)), model)
 
     def test_premium_model_needs_a_reason(self):
         self.assertEqual(self.decision(helper(model="fable", description="look around")), "deny")
@@ -37,6 +38,8 @@ class RequireModel(unittest.TestCase):
 
     def test_helper_with_a_fixed_model_passes(self):
         self.assertIsNone(self.decision(helper(subagent_type="fork")))
+        self.assertIsNone(self.decision(helper(subagent_type="statusline-setup")))
+        self.assertEqual(self.decision(helper(subagent_type="statusline-setup", model="fable")), "deny")
 
     def test_unreadable_input_fails_open(self):
         for bad in ("not json", "[]", ""):

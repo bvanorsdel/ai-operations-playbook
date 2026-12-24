@@ -6,10 +6,11 @@ from helpers import run_hook
 
 
 class MemoryBudget(unittest.TestCase):
-    def edit(self, name, text):
+    def edit(self, name, text, folder_name="notes"):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / name
-            path.write_bytes(text.encode("utf-8"))
+            path = Path(folder) / folder_name / name
+            path.parent.mkdir()
+            path.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
             code, _, message = run_hook("memory_budget.py", {"tool_input": {"file_path": str(path)}})
         return code, message
 
@@ -34,6 +35,12 @@ class MemoryBudget(unittest.TestCase):
     def test_windows_line_endings_are_counted(self):
         code, _ = self.edit("AGENTS.md", ("x" * 88 + "\r\n") * 301)
         self.assertEqual(code, 2)
+
+    def test_odd_names_and_bytes_do_not_hide_a_big_file(self):
+        big = "x" * 27_001
+        self.assertEqual(self.edit("claude.md", big)[0], 2)
+        self.assertEqual(self.edit("AGENTS.md", b"\xff" + big.encode())[0], 2)
+        self.assertEqual(self.edit("AGENTS.md", big, folder_name="r\u00e9sum\u00e9 \u65e5")[0], 2)
 
     def test_other_files_are_ignored(self):
         self.assertEqual(self.edit("notes.md", "x" * 50_000), (0, ""))

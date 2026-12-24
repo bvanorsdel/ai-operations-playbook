@@ -1,7 +1,7 @@
 {"id": "f001", "change": 104, "round": 1, "reviewer": "pre-check", "severity": "low", "result": "fixed", "summary": "Error message does not say what to do next"}
 {"id": "f002", "change": 104, "round": 2, "reviewer": "vendor-a", "severity": "low", "result": "fixed", "summary": "Log line missing the order number"}
 {"id": "f003", "change": 105, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Import drops rows with a blank phone number"}
-{"id": "f004", "change": 105, "round": 2, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Two settings share one label"}
+{"id": "f004", "change": 105, "round": 2, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Two settings share one label", "link": "task 411"}
 {"id": "f005", "change": 106, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Import drops rows with a blank phone number"}
 {"id": "f006", "change": 106, "round": 1, "reviewer": "vendor-b", "severity": "medium", "result": "false_positive", "summary": "Test still passes when the fix is removed"}
 {"id": "f007", "change": 106, "round": 2, "reviewer": "pre-check", "severity": "medium", "result": "fixed", "summary": "Import drops rows with a blank phone number"}
@@ -13,19 +13,19 @@
 {"id": "f013", "change": 108, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
 {"id": "f014", "change": 109, "round": 1, "reviewer": "pre-check", "severity": "medium", "result": "fixed", "summary": "Help page describes a button that was removed"}
 {"id": "f015", "change": 109, "round": 1, "reviewer": "pre-check", "severity": "low", "result": "fixed", "summary": "Error message does not say what to do next"}
-{"id": "f016", "change": 109, "round": 2, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Test still passes when the fix is removed"}
+{"id": "f016", "change": 109, "round": 2, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Test still passes when the fix is removed", "link": "task 412"}
 {"id": "f017", "change": 110, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
 {"id": "f018", "change": 110, "round": 1, "reviewer": "vendor-b", "severity": "high", "result": "false_positive", "summary": "Refund issued with no matching charge"}
 {"id": "f019", "change": 110, "round": 3, "reviewer": "vendor-a", "severity": "low", "result": "fixed", "summary": "Error message does not say what to do next"}
 {"id": "f020", "change": 111, "round": 1, "reviewer": "vendor-b", "severity": "medium", "result": "fixed", "summary": "Help page describes a button that was removed"}
-{"id": "f021", "change": 112, "round": 1, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Log line missing the order number"}
+{"id": "f021", "change": 112, "round": 1, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Log line missing the order number", "link": "task 413"}
 {"id": "f022", "change": 112, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
-{"id": "f023", "change": 112, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
+{"id": "f023", "change": 112, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Report header shows last month's date"}
 {"id": "f024", "change": 113, "round": 1, "reviewer": "vendor-b", "severity": "low", "result": "fixed", "summary": "Two settings share one label"}
 {"id": "f025", "change": 113, "round": 2, "reviewer": "pre-check", "severity": "low", "result": "fixed", "summary": "Two settings share one label"}
 {"id": "f026", "change": 113, "round": 2, "reviewer": "vendor-b", "severity": "medium", "result": "false_positive", "summary": "Import drops rows with a blank phone number"}
 {"id": "f027", "change": 114, "round": 1, "reviewer": "pre-check", "severity": "high", "result": "fixed", "summary": "Refund issued with no matching charge"}
-{"id": "f028", "change": 114, "round": 1, "reviewer": "vendor-a", "severity": "high", "result": "deferred", "summary": "Customer list shown to the wrong account"}
+{"id": "f028", "change": 114, "round": 1, "reviewer": "vendor-a", "severity": "high", "result": "deferred", "summary": "Customer list shown to the wrong account", "link": "task 414", "approved_by": "Dana"}
 {"id": "f029", "change": 114, "round": 1, "reviewer": "vendor-b", "severity": "high", "result": "fixed", "summary": "Refund issued with no matching charge"}
 {"id": "f030", "change": 114, "round": 2, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Import drops rows with a blank phone number"}
 {"id": "f031", "change": 115, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Test still passes when the fix is removed"}
@@ -33,14 +33,14 @@
 {"id": "f033", "change": 117, "round": 1, "reviewer": "vendor-b", "severity": "low", "result": "fixed", "summary": "Two settings share one label"}
 {"id": "f034", "change": 120, "round": 2, "reviewer": "pre-check", "severity": "high", "result": "fixed", "summary": "Refund issued with no matching charge"}
 {"id": "f035", "change": 122, "round": 1, "reviewer": "vendor-b", "severity": "low", "result": "false_positive", "summary": "Two settings share one label"}
-{"id": "f036", "change": 123, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Reminder goes out in the wrong time zone"}
+{"id": "f036", "change": 123, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Reminder goes out in the wrong time zone", "link": "task 415"}
 {"id": "f037", "change": 123, "round": 1, "reviewer": "vendor-a", "severity": "low", "result": "fixed", "summary": "Error message does not say what to do next"}
 {"id": "f038", "change": 123, "round": 1, "reviewer": "vendor-b", "severity": "medium", "result": "needs_person", "summary": "Empty report delivered as finished"}
-{"id": "f039", "change": 123, "round": 2, "reviewer": "pre-check", "severity": "low", "result": "risk_accepted", "summary": "Two settings share one label"}
+{"id": "f039", "change": 123, "round": 2, "reviewer": "pre-check", "severity": "low", "result": "risk_accepted", "summary": "Two settings share one label", "approved_by": "Dana"}
 {"id": "f040", "change": 123, "round": 3, "reviewer": "vendor-b", "severity": "low", "result": "false_positive", "summary": "Error message does not say what to do next"}
 {"id": "f041", "change": 124, "round": 1, "reviewer": "pre-check", "severity": "low", "result": "fixed", "summary": "Two settings share one label"}
 {"id": "f042", "change": 126, "round": 1, "reviewer": "vendor-a", "severity": "high", "result": "fixed", "summary": "Retry could send the invoice twice"}
-{"id": "f043", "change": 128, "round": 1, "reviewer": "vendor-a", "severity": "high", "result": "deferred", "summary": "Retry could send the invoice twice"}
+{"id": "f043", "change": 128, "round": 1, "reviewer": "vendor-a", "severity": "high", "result": "deferred", "summary": "Retry could send the invoice twice", "link": "task 416", "approved_by": "Dana"}
 {"id": "f044", "change": 129, "round": 1, "reviewer": "pre-check", "severity": "low", "result": "already_fixed", "summary": "Log line missing the order number"}
 {"id": "f045", "change": 129, "round": 1, "reviewer": "pre-check", "severity": "high", "result": "fixed", "summary": "Customer list shown to the wrong account"}
 {"id": "f046", "change": 129, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Test still passes when the fix is removed"}
@@ -61,12 +61,12 @@
 {"id": "f061", "change": 134, "round": 2, "reviewer": "pre-check", "severity": "low", "result": "fixed", "summary": "Log line missing the order number"}
 {"id": "f062", "change": 135, "round": 1, "reviewer": "pre-check", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
 {"id": "f063", "change": 135, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Help page describes a button that was removed"}
-{"id": "f064", "change": 135, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Test still passes when the fix is removed"}
+{"id": "f064", "change": 135, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "deferred", "summary": "Test still passes when the fix is removed", "link": "task 417"}
 {"id": "f065", "change": 135, "round": 1, "reviewer": "vendor-b", "severity": "low", "result": "false_positive", "summary": "Log line missing the order number"}
 {"id": "f066", "change": 135, "round": 3, "reviewer": "vendor-b", "severity": "medium", "result": "false_positive", "summary": "Empty report delivered as finished"}
 {"id": "f067", "change": 136, "round": 1, "reviewer": "vendor-a", "severity": "low", "result": "fixed", "summary": "Two settings share one label"}
 {"id": "f068", "change": 138, "round": 1, "reviewer": "vendor-a", "severity": "medium", "result": "fixed", "summary": "Empty report delivered as finished"}
 {"id": "f069", "change": 138, "round": 3, "reviewer": "pre-check", "severity": "high", "result": "fixed", "summary": "Refund issued with no matching charge"}
-{"id": "f070", "change": 138, "round": 3, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Log line missing the order number"}
+{"id": "f070", "change": 138, "round": 3, "reviewer": "vendor-a", "severity": "low", "result": "deferred", "summary": "Log line missing the order number", "link": "task 418"}
 {"id": "f071", "change": 140, "round": 2, "reviewer": "vendor-b", "severity": "medium", "result": "needs_person", "summary": "Test still passes when the fix is removed"}
-{"id": "f072", "change": 140, "round": 3, "reviewer": "pre-check", "severity": "medium", "result": "risk_accepted", "summary": "Import drops rows with a blank phone number"}
+{"id": "f072", "change": 140, "round": 3, "reviewer": "pre-check", "severity": "medium", "result": "risk_accepted", "summary": "Import drops rows with a blank phone number", "approved_by": "Dana"}

@@ -45,7 +45,8 @@
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-let items = [], names = [], session = "", at = 0;
+const session = new URLSearchParams(location.search).get("key") ?? "";
+let items = [], names = [], at = 0, waiting = 0;
 let saving = Promise.resolve();  // saves run one at a time, so the last choice always wins
 
 function say(message, isError) {
@@ -94,13 +95,15 @@ async function send(item, grade, notes) {
 
 function save(item, grade) {
   const notes = item.draft ?? item.notes;
-  saving = saving.then(() => send(item, grade ?? item.grade, notes));
+  waiting++;
+  saving = saving.then(() => send(item, grade ?? item.grade, notes)).finally(() => { waiting--; });
   return saving;
 }
 
 async function choose(grade) {
   const item = items[at];
-  if ((await save(item, grade)) && items[at] === item) move(1, true);
+  // Stay here if more was typed while the grade was being saved.
+  if ((await save(item, grade)) && items[at] === item && item.draft === undefined) move(1, true);
 }
 
 function move(step, keepStatus) {
@@ -119,7 +122,7 @@ $("notes").onchange = () => {
   else if (items[at].draft) say("Pick a grade to save this note.");
 };
 window.onbeforeunload = (event) => {
-  if (items.some((item) => (item.draft ?? item.notes) !== item.notes)) event.preventDefault();
+  if (waiting || items.some((item) => (item.draft ?? item.notes) !== item.notes)) event.preventDefault();
 };
 document.addEventListener("keydown", (event) => {
   if (event.target === $("notes") || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -129,10 +132,9 @@ document.addEventListener("keydown", (event) => {
   else if (event.key === "ArrowRight") move(1);
 });
 
-fetch("/items").then((answer) => answer.json()).then((data) => {
+fetch("/items", { headers: { "X-Key": session } }).then((answer) => answer.json()).then((data) => {
   if (data.error) return say(data.error, true);
   items = data.items;
-  session = data.session;
   names = Object.keys(data.grades);
   names.forEach((name, index) => {
     const button = document.createElement("button");

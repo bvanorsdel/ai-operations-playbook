@@ -47,7 +47,7 @@ Read the first list back to the person before they approve the change.
 
 ## When to ask
 
-Follow your [decision rights](../../../1-when-ai-should-ask/decision-rights-template.md). Always ask before accepting a real problem, spending money, touching a live system or approving the change itself.
+Follow your [decision rights](../../../1-when-ai-should-ask/decision-rights-template.md). Always ask before accepting a real problem, putting off a serious one, spending money, touching a live system or approving the change itself.
 
 ## Finished means
 

@@ -26,7 +26,7 @@ Each message was fine by itself. Together they sounded like a machine.
 
 1. Put your messages in a sheet like [this one](sample/messages.csv).
 2. Give your graders the [one-page guide](grading-guide.md).
-3. Start the grading page. It runs on your own computer and sends nothing out.
+3. Start the grading page. It runs on your own computer and sends nothing out. Open the address it prints, all of it: the last part is a key that keeps other people on the same computer out.
 
    ```
    python grade.py sample/messages.csv
@@ -59,6 +59,6 @@ The lessons apply to anything an AI writes for customers:
 
 ## What I'd do differently
 
-I'd run the sameness check first. It takes a second, and it would have shown me the problem before I read a single message. I added it to this version for that reason.
+I'd run a sameness check first. It takes a second, and it might have shown me the problem before I read a single message. I added one to this version for that reason. It only catches exact wording, so it would have missed some of what I found by reading.
 
 I was also the only grader. A second person would have told me which objections were real problems and which were just my taste.

@@ -44,7 +44,7 @@ def git_pushes(command):
     """Yield (arguments after 'push', the symbol that ends the command) for each git push."""
     piece, every = [], [*words(command), ";"]
     for place, word in enumerate(every):
-        if word not in BREAKS and not set(word) <= set("();&|"):
+        if word not in BREAKS and not (word and set(word) <= set("();&|")):
             piece.append(word)
             continue
         while piece and re.fullmatch(r"\w+=.*", piece[0], re.S):  # settings that come before the command

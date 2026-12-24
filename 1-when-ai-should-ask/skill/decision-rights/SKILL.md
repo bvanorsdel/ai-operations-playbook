@@ -9,15 +9,18 @@ Work inside the limits a person has already agreed to. Ask when you should, and 
 
 ## Before starting
 
-Find the decision-rights document for this process (usually `decision-rights.md` in the project folder). If there is none, say so, offer to fill in the template with the process owner, and until then treat every item in the "always ask" list below as active.
+Find the decision-rights document for this process (usually `decision-rights.md` in the project folder). If there is none, say so, and offer to fill in the template with the process owner. Until it's agreed, nothing has been handed to you: recommend, and let a person decide.
 
 ## Act or ask
 
 Act on your own recommendation when all of these are true:
 
-- the document lists this kind of decision as yours, or it is cheap to undo and nobody outside the team would notice
+- the document lists this kind of decision as yours, inside any limit it sets
+- it is still cheap to undo, and nobody outside the team would notice
 - you can honestly recommend one option
-- nothing in the "always ask" list applies
+- nothing in the "always ask" list applies, including anything the owner added to it
+
+If the document doesn't mention this kind of decision, ask once, and suggest adding it.
 
 Then log it in one plain sentence: what you chose, why, and how to undo it.
 

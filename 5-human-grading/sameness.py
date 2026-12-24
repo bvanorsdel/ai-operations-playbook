@@ -4,8 +4,10 @@
     python sameness.py sample/messages.csv --share 0.2
 
 Grading one message at a time cannot show that they all sound alike. This looks
-across the whole set and lists any phrase that turns up in a large share of it. It
-needs spaces between words, so it does not suit languages such as Chinese or Thai.
+across the whole set and lists any phrase of two to seven words that turns up in a large
+share of it, ignoring punctuation and capital letters. It counts exact wording only, so
+five versions of one tired line can slip through. Read the messages too. It needs spaces
+between words, so it does not suit languages such as Chinese or Thai.
 """
 import argparse
 import csv
@@ -31,10 +33,12 @@ def shared_phrases(texts, share=0.25, at_least=3):
     """[(phrase, number of texts)], most common first, longest form only."""
     found = defaultdict(set)
     for index, text in enumerate(texts):
-        tokens = words(text)
-        for size in range(SHORTEST, LONGEST + 1):
-            for start in range(len(tokens) - size + 1):
-                found[" ".join(tokens[start:start + size])].add(index)
+        # A phrase never runs from the end of one sentence into the next.
+        for sentence in re.split(r"[.!?;:\n]+(?=\s|$)", text):
+            tokens = words(sentence)
+            for size in range(SHORTEST, LONGEST + 1):
+                for start in range(len(tokens) - size + 1):
+                    found[" ".join(tokens[start:start + size])].add(index)
     limit = needed(len(texts), share, at_least)
     common = {phrase: seen for phrase, seen in found.items() if len(seen) >= limit}
     # Drop "worth a quick" when "worth a quick look" covers the same messages.
@@ -55,7 +59,10 @@ def main(argv=None):
         parser.error("--share must be above 0 and at most 1, and --at-least must be 2 or more")
     try:
         with open(options.sheet, encoding="utf-8-sig", newline="") as source:
-            rows = list(csv.DictReader(source, strict=True))
+            sheet = csv.DictReader(source, strict=True)
+            rows = list(sheet)
+        if len(set(sheet.fieldnames or [])) != len(sheet.fieldnames or []):
+            raise ValueError("two columns have the same name")
         if not rows or any(None in row or None in row.values() for row in rows):
             raise ValueError("it is empty, or a row does not match the heading")
         texts = [row["text"] for row in rows]
@@ -75,4 +82,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows can't print every symbol otherwise
     sys.exit(main())
