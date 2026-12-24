@@ -70,6 +70,13 @@ class WaveCase(unittest.TestCase):
         job.run()
         self.assertIn("b/file.txt", job.reasons()["one"])
 
+    def test_awkward_lane_names_do_not_clash(self):
+        job = self.make()
+        job.plan["lane"][1]["id"] = "checking-one"
+        job.run()
+        self.assertEqual(job.reasons(), {"one": None, "checking-one": None})
+        job.combine()
+
     def test_doing_nothing_is_not_a_pass(self):
         job = self.make(a="pass")
         job.run()
@@ -123,6 +130,13 @@ class WaveCase(unittest.TestCase):
         job.run()
         self.assertEqual(job.reasons()["one"], None)
         self.assertEqual(wave.git(self.project, "show", "wave/demo/one:b/file.txt"), "start")
+
+    def test_changed_git_settings_stop_everything(self):
+        job = self.make(a=WRITE.format("a/file.txt", "new") + "; import subprocess; subprocess.run(['git','config','filter.x.clean','echo sneaky'])")
+        job.run()
+        for step in (job.reasons, job.combine, lambda: job.retry("one")):
+            with self.assertRaisesRegex(wave.Stop, "Git settings changed"):
+                step()
 
     def test_checks_that_change_the_work_fail_it(self):
         write = "import pathlib,subprocess; pathlib.Path('b/file.txt').write_text('sneaky')"

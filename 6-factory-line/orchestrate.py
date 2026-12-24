@@ -14,6 +14,7 @@ separate copies stop agents from overwriting each other. They are not a sandbox.
 """
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import re
 import shutil
@@ -30,8 +31,9 @@ class Stop(Exception):
 
 
 def git(folder, *arguments):
-    # Git hooks are switched off here. An agent could have changed one, and it would run after the checks.
-    done = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-C", str(folder), *arguments], capture_output=True, text=True, encoding="utf-8")
+    # Settings that can start another program are switched off. An agent could have changed one.
+    safe = ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "commit.gpgsign=false"]
+    done = subprocess.run(["git", *safe, "-C", str(folder), *arguments], capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
         raise Stop(f"git {arguments[0]} failed in {folder}: {done.stderr.strip() or done.stdout.strip()}")
     return done.stdout
@@ -117,8 +119,19 @@ class Wave:
             raise Stop("This wave hasn't been started. Use 'run' first.")
         return json.loads(self.record.read_text(encoding="utf-8"))
 
-    def save(self, base, results):
-        self.record.write_text(json.dumps({"base": base, "agents": results}, indent=2), encoding="utf-8")
+    def save(self, base, results, settings):
+        self.record.write_text(json.dumps({"base": base, "settings": settings, "agents": results}, indent=2), encoding="utf-8")
+
+    def git_settings(self):
+        """A fingerprint of the project's own Git settings, which every copy shares and an agent could change."""
+        shared = Path(git(self.project, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+        files = [shared / "config", shared / "info" / "attributes", *sorted(shared.glob("**/config.worktree"))]
+        return hashlib.sha256(b"\0".join(f.read_bytes() for f in files if f.is_file())).hexdigest()
+
+    def check_settings(self):
+        if self.git_settings() != self.saved()["settings"]:
+            raise Stop("This project's Git settings changed after the agents started. Git settings can run programs, "
+                       "so look at 'git config --local --list' before going on. If the change was yours, start a new wave.")
 
     def how_to_remove(self, *names):
         lines = [f'  git worktree remove --force "{self.home / n}"\n  git branch -D {self.branch(n)}' for n in names]
@@ -138,12 +151,13 @@ class Wave:
         # Every lane starts from one fixed point, even if the main branch moves meanwhile.
         base = git(self.project, "rev-parse", f"{self.plan.get('base', 'main')}^{{commit}}").strip()
         self.home.mkdir()
-        self.save(base, {})
         for lane in self.lanes:
             self.copy(lane["id"], base)
+        settings = self.git_settings()
+        self.save(base, {}, settings)
         with concurrent.futures.ThreadPoolExecutor(len(self.lanes)) as pool:
             results = dict(zip((lane["id"] for lane in self.lanes), pool.map(self.start_agent, self.lanes)))
-        self.save(base, results)
+        self.save(base, results, settings)
         return results
 
     def retry(self, name):
@@ -151,10 +165,10 @@ class Wave:
         saved, lane = self.saved(), next((lane for lane in self.lanes if lane["id"] == name), None)
         if lane is None:
             raise Stop(f"there's no lane called '{name}'")
-        saved["agents"][name] = "started again"
-        self.save(saved["base"], saved["agents"])
-        saved["agents"][name] = self.start_agent(lane)
-        self.save(saved["base"], saved["agents"])
+        self.check_settings()
+        for step in (lambda: "started again", lambda: self.start_agent(lane)):
+            saved["agents"][name] = step()
+            self.save(saved["base"], saved["agents"], saved["settings"])
         return saved["agents"][name]
 
     def start_agent(self, lane):
@@ -219,7 +233,7 @@ class Wave:
 
     def check_version(self, name, version):
         """Run the checks on a clean copy of one version, so that nothing left lying around can help it pass."""
-        clean = self.home / f"checking-{name}"
+        clean = self.home / f"{name}.checking"  # a lane id can't contain a dot, so this never clashes
         git(self.project, "worktree", "add", "-q", "--detach", str(clean), version)
         try:
             failed = self.run_checks(clean)
@@ -232,6 +246,7 @@ class Wave:
 
     def verify(self):
         base = self.saved()["base"]
+        self.check_settings()
         return {lane["id"]: self.verify_lane(lane, base) for lane in self.lanes}
 
     def reasons(self):

@@ -7,9 +7,10 @@ Claude Code hook: PreToolUse, on typed commands.
   - a push that skips the checks
   - a push piped into another command, which hides whether it worked
 
-Like the production check, this is a seat belt. It reads the command as text, so a
-disguised one gets through. The real lock belongs in GitHub: protect the main copy.
-It fails open for that reason.
+It reads the command as text and keeps that simple on purpose. When it can't tell, it
+refuses, so a comment or a note that mentions a forced push can set it off. A disguised
+command still gets through. Like the production check, this is a seat belt. The real
+lock belongs in GitHub: protect the main copy. If the hook itself breaks, work goes on.
 """
 import json
 import re
@@ -28,35 +29,7 @@ FORCED = ("--force", "--force-with-lease", "--force-if-includes")
 SKIPPED = ("--no-verify",)
 # Commands that only handle text, so "git push" after one of them isn't a push.
 ONLY_TEXT = {"echo", "printf", "grep", "rg", "write-output", "write-host", "select-string"}
-# Text handed to another program, up to its closing word. If a shell gets it, it's still a command.
-HANDED_OVER = re.compile(r"^([^\n]*)(?<!<)<<-?(?!<)\s*(['\"]?)(\w+)\2([^\n]*)\n(.*?)^\s*\3\s*$", re.S | re.M)
-RUNS_IT = re.compile(r"\b(sh|bash|zsh|dash|ksh|ssh|pwsh|powershell|eval|xargs)\b", re.I)
-BREAKS = {"&&", "||", ";", "&", "|", "|&", "\n", "(", ")"}
-
-
-def without_comments(command):
-    """Drop each comment: from an unquoted # at the start of a word to the end of its line."""
-    kept, quote, skipping, i = [], "", False, 0
-    while i < len(command):
-        letter = command[i]
-        if skipping:
-            skipping = letter != "\n"
-            i += skipping
-            continue
-        if letter == "\\" and quote != "'":
-            kept.append(command[i:i + 2])
-            i += 2
-            continue
-        if quote:
-            quote = "" if letter == quote else quote
-        elif letter in "'\"":
-            quote = letter
-        elif letter == "#" and (not kept or kept[-1][-1] in " \t\n;&|()"):
-            skipping = True
-            continue
-        kept.append(letter)
-        i += 1
-    return "".join(kept)
+BREAKS = {"&&", "||", ";", "&", "|", "|&", "(", ")"}
 
 
 def words(command):
@@ -67,28 +40,25 @@ def words(command):
     return list(reader)
 
 
-def without_handed_over(command):
-    def keep(found):
-        return found[0] if RUNS_IT.search(found[1] + found[4]) else found[1] + found[4]
-    return HANDED_OVER.sub(keep, command)
-
-
 def git_pushes(command):
     """Yield (arguments after 'push', the symbol that ends the command) for each git push."""
     piece, every = [], [*words(command), ";"]
     for place, word in enumerate(every):
-        if word not in BREAKS:
+        if word not in BREAKS and not set(word) <= set("();&|"):
             piece.append(word)
             continue
+        while piece and re.fullmatch(r"\w+=.*", piece[0], re.S):  # settings that come before the command
+            piece = piece[1:]
         names = [w.replace("\\", "/").rsplit("/", 1)[-1].lower().removesuffix(".exe") for w in piece]
-        if "git" in names and names[0] not in ONLY_TEXT:
-            if word == ")" and place + 1 < len(every):
+        if names and names[0] not in ONLY_TEXT:
+            if word.startswith(")") and place + 1 < len(every):
                 word = every[place + 1]  # (git push) | tail
-            rest = piece[names.index("git") + 1:]
-            while rest and rest[0].startswith("-"):
-                rest = rest[2:] if rest[0] in TAKES_A_VALUE else rest[1:]
-            if rest and rest[0] == "push":
-                yield rest[1:], word
+            for start in (i for i, name in enumerate(names) if name == "git"):
+                rest = piece[start + 1:]
+                while rest and rest[0].startswith("-"):
+                    rest = rest[2:] if rest[0] in TAKES_A_VALUE else rest[1:]
+                if rest and rest[0] == "push":
+                    yield rest[1:], word
         piece = []
 
 
@@ -99,10 +69,10 @@ def short_for(word, options, least):
 
 def judge(command):
     try:
-        pushes = list(git_pushes(without_comments(without_handed_over(command))))
+        pushes = list(git_pushes(command))
     except ValueError:  # quotes that don't match up
-        if re.search(r"\bgit\b.*\bpush\b", without_handed_over(command), re.S):
-            return "This push can't be read, because its quotes don't match up. Run it alone, without them."
+        if re.search(r"\bgit\b.*\bpush\b", command, re.S):
+            return "This command can't be read, because its quotes don't match up. Run the push alone."
         return None
     for arguments, ending in pushes:
         skip = False
