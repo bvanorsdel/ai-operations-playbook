@@ -31,6 +31,8 @@ def problems(text):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows can't print every symbol otherwise
     if len(sys.argv) != 2:
         sys.exit("Usage: python check_description.py description.md")
     result = problems(Path(sys.argv[1]).read_text(encoding="utf-8"))

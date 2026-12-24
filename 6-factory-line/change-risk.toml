@@ -3,29 +3,35 @@
 #
 # Paths are matched without regard to letter case. "*" matches anything, slashes included.
 
-unlisted = "low"
+# A file nobody thought about is high risk until someone puts it on the list.
+unlisted = "high"
 
 [[area]]
 name = "Money"
 level = "high"
-paths = ["billing/*", "refunds/*"]
+paths = ["*billing/*", "*refunds/*"]
 
 [[area]]
 name = "Sign-in and access"
 level = "high"
-paths = ["auth/*", "*permissions*"]
+paths = ["*auth/*", "*permissions*"]
 
 [[area]]
 name = "Changes to stored data"
 level = "high"
-paths = ["migrations/*"]
+paths = ["*migrations/*"]
 
 [[area]]
 name = "The rules themselves"
 level = "high"
-paths = [".github/*", ".claude/*", "*AGENTS.md", "*CLAUDE.md", "*change-risk.toml"]
+paths = ["*.github/*", "*.claude/*", "*AGENTS.md", "*CLAUDE.md", "*change-risk.toml"]
 
 [[area]]
 name = "What customers read"
 level = "medium"
-paths = ["templates/*", "help/*"]
+paths = ["*templates/*", "*help/*"]
+
+[[area]]
+name = "Ordinary code and tests"
+level = "low"
+paths = ["search/*", "tests/*", "reports/*"]

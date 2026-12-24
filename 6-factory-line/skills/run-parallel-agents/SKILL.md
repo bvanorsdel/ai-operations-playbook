@@ -1,6 +1,6 @@
 ---
 name: run-parallel-agents
-description: Plan and run several AI agents on one job at the same time, using orchestrate.py. Use when a job has three or more parts that touch different files, or when someone asks for work to be split between agents.
+description: Plan and run several AI agents on one job at the same time, using orchestrate.py. Use when a job has four or more parts that touch different files, or when someone asks for work to be split between agents.
 ---
 
 # Run agents in parallel
@@ -9,7 +9,7 @@ You lead. The script enforces. It makes the separate copies, starts the agents a
 
 ## Is it worth it?
 
-Use this only when there are three or more parts that are ready now and touch no files in common. For one or two parts, or parts that all touch the same file, use one agent and do them in order. Coordinating isn't free.
+Use this only when there are four or more parts that are ready now and touch no files in common. For three or fewer, or for parts that all touch the same file, use one agent and do them in order. Coordinating isn't free.
 
 ## Plan
 
@@ -23,12 +23,14 @@ Use this only when there are three or more parts that are ready now and touch no
 ## Run
 
 1. `run` starts every agent. Wait for it. Don't check in on them.
-2. `verify` runs the checks again for each lane. **Never tell anyone a lane is done because the agent said so.** Quote what `verify` said.
-3. If a lane fails, read its log and find out why.
-   - The task was unclear: fix the plan, then run that part again as a new wave.
+2. **Read every log, even from agents that finished.** An agent may have written that it wasn't sure, or left something out.
+3. `verify` runs the checks again for each lane. **Never tell anyone a lane is done because the agent said so.** Quote what `verify` said.
+4. If a lane fails, read its log and find out why.
+   - The agent stopped or gave up: its log says why. Fix the task in the plan, then use `retry` for that lane.
+   - The task was unclear: the same.
    - It needed a file it didn't own: the split was wrong. Tell the person, and suggest a better one.
    - It failed the same way twice: stop. The plan is the problem.
-4. `combine` puts the passing work on one new branch and checks it as a whole. Parts that pass alone can still fail together.
+5. When every lane passes, `combine` puts it all on one new branch and checks it as a whole. If even one fails, it combines nothing. Parts that pass alone can still fail together.
 
 ## Finish
 

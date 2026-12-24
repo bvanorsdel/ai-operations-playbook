@@ -13,8 +13,9 @@ import sys
 
 import change_risk
 
-FIELDS = "number,title,body,isDraft,mergeable,files,changedFiles,additions,deletions,statusCheckRollup,reviewDecision"
-NEEDS = re.compile(r"^\s*(?:depends on|after):?\s+((?:#\d+[\s,and]*)+)", re.I | re.M)
+FIELDS = "number,title,body,isDraft,mergeable,mergeStateStatus,baseRefName,files,changedFiles,additions,deletions,statusCheckRollup,reviewDecision"
+LINK = r"(?:PR\s*)?(?:#|https://github\.com/[\w.-]+/[\w.-]+/pull/)(\d+)"
+NEEDS = re.compile(rf"\b(?:depends on|blocked by)\W{{0,6}}({LINK}(?:(?:\s|,|and)+{LINK})*)", re.I)
 GOOD = {"SUCCESS", "NEUTRAL", "SKIPPED"}
 WAITING = {"", "PENDING", "QUEUED", "IN_PROGRESS", "EXPECTED", "WAITING", "REQUESTED"}
 
@@ -43,10 +44,10 @@ def files_of(change):
 
 
 def needs(change):
-    return {int(n) for found in NEEDS.findall(change.get("body") or "") for n in re.findall(r"#(\d+)", found)}
+    return {int(n) for found in NEEDS.finditer(change.get("body") or "") for n in re.findall(LINK, found[1], re.I)}
 
 
-def state_of(change):
+def state_of(change, main="main"):
     if change.get("isDraft"):
         return "draft"
     if change.get("mergeable") == "CONFLICTING":
@@ -56,19 +57,31 @@ def state_of(change):
         return {"none": "no checks ran", "running": "checks running", "failing": "checks failing"}[checks]
     if change.get("reviewDecision") == "CHANGES_REQUESTED":
         return "changes asked for"
-    return "ready" if change.get("mergeable") == "MERGEABLE" else "not known yet"
+    if change.get("reviewDecision") == "REVIEW_REQUIRED":
+        return "needs a review"
+    if change.get("baseRefName") != main:
+        return "not for main"
+    # GitHub's own verdict covers rules this script can't see. Being behind is fine: that's fixed at its turn.
+    if change.get("mergeStateStatus") == "BLOCKED":
+        return "blocked by a rule"
+    fine = change.get("mergeable") == "MERGEABLE" and change.get("mergeStateStatus") in ("CLEAN", "BEHIND", "HAS_HOOKS", "UNSTABLE")
+    return "ready" if fine else "not known yet"
 
 
-def plan(changes, rules):
-    """Return one row per change, in merge order, then the ones that can't go yet."""
-    rows = {}
+def plan(changes, rules, complete=True, main="main"):
+    """Return one row per change, in merge order, then the ones that can't go yet.
+
+    If the list is complete, a change that isn't on it is no longer open. If it was cut
+    short, nobody knows, so anything that depends on a missing change has to wait.
+    """
+    rows, listed = {}, {c["number"] for c in changes}
     for change in changes:
         files = files_of(change)
         level, why = change_risk.rate(files, rules)
         rows[change["number"]] = {
-            "number": change["number"], "title": change["title"], "state": state_of(change), "risk": level, "why": why,
+            "number": change["number"], "title": change["title"], "state": state_of(change, main), "risk": level, "why": why,
             "files": {f.casefold() for f in files}, "size": change.get("additions", 0) + change.get("deletions", 0),
-            "waits_for": sorted(needs(change) & {c["number"] for c in changes} - {change["number"]}),
+            "waits_for": sorted((needs(change) & listed if complete else needs(change)) - {change["number"]}),
         }
     order, left = [], [r for r in rows.values() if r["state"] == "ready"]
     while left:
@@ -101,6 +114,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Plan the order for merging open changes.")
     parser.add_argument("--file", help="a saved list, instead of asking GitHub")
     options = parser.parse_args(argv)
+    complete, trunk = True, "main"
     if options.file:
         with open(options.file, encoding="utf-8") as saved:
             changes = json.load(saved)
@@ -110,11 +124,15 @@ def main(argv=None):
             print(done.stderr.strip() or "gh couldn't list the pull requests", file=sys.stderr)
             return 1
         changes = json.loads(done.stdout)
+        trunk = subprocess.run(["gh", "repo", "view", "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
         if len(changes) == 100:
+            complete = False
             print("There may be more than 100 open changes. Only 100 were read.", file=sys.stderr)
-    print(table(plan(changes, change_risk.load())) if changes else "Nothing is waiting.")
+    print(table(plan(changes, change_risk.load(), complete, trunk)) if changes else "Nothing is waiting.")
     return 0
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows can't print every symbol otherwise
     sys.exit(main())

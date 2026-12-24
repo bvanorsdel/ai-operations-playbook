@@ -52,9 +52,9 @@ class Checks(unittest.TestCase):
         self.write("guide/two words.md", "# The plan: part one\n\n## Same\n\n## Same\n")
         self.write("README.md", "\n".join((
             "# Top", "[ok](guide/two%20words.md#the-plan-part-one)", "[ok](guide/two%20words.md#same-1)", "[ok](#top)", "[web](https://example.com/x)",
-            "[folder](guide/)", "`[code](nope.md)`", "```", "[code](nope.md)", "```", "[bad](gone.md)", "![bad](gone.png)", "[bad](#nowhere)", "[bad](guide/two%20words.md#same-2)")))
+            "[folder](guide/)", "`[code](nope.md)`", "```", "[code](nope.md)", "```", "[bad](gone.md)", "[bad](guide/Two%20Words.md)", "[ok](guide/ 'a title')", "![bad](gone.png)", "[bad](#nowhere)", "[bad](guide/two%20words.md#same-2)")))
         dead = doc_links.dead_links(self.root)
-        self.assertEqual(len(dead), 4, dead)
+        self.assertEqual(len(dead), 5, dead)
 
     def test_this_repo_has_no_dead_links(self):
         self.assertEqual(doc_links.dead_links(Path(__file__).resolve().parents[2]), [])

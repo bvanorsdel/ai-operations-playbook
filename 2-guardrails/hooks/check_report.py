@@ -26,12 +26,12 @@ SHAPE = [
     ("5. Finished:", re.compile(r"5\.\s+Finished:")),
 ]
 # "I" and "you" mean different people to whoever reads the report later.
-VAGUE = re.compile(r"\b(I|I'm|I'll|I've|you|you'll|your|my)\b", re.I)
+VAGUE = re.compile(r"(?<![\w/-])(I|I'm|I'll|I've|you|you'll|your|my)(?![\w/-])", re.I)
 
 
 def problems(message):
     lines = [re.sub(r"[*`]", "", line).strip() for line in message.replace("\u2019", "'").strip().splitlines()]
-    lines = [line for line in lines if line]
+    lines = [line for line in lines if line.strip("-_= ")]
     starts = [next((i for i, line in enumerate(lines) if pattern.match(line)), None) for _, pattern in SHAPE]
     if sum(start is not None for start in starts) < 3:
         return []  # not a report
@@ -57,9 +57,9 @@ def problems(message):
     if len(names) > 1:
         found.append(f"lines 1, 2 and 4 name different people ({', '.join(sorted(names))})")
     verdict = lines[starts[4]].split(":", 1)[1].strip()
-    if not re.match(r"(YES|NO)\b", verdict):
+    if not re.match(r"(YES|NO)\b", verdict, re.I):
         found.append("line 5 must say YES or NO")
-    elif verdict.startswith("NO") and len(verdict.split()) < 3:
+    elif verdict.upper().startswith("NO") and len(verdict.split()) < 3:
         found.append("line 5 says NO but not what it's waiting for")
     if ends[4] - starts[4] > 1:
         found.append("something comes after line 5. It has to be last")

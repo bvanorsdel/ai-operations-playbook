@@ -23,14 +23,15 @@ def rate(files, rules):
     """Return (level, names of the areas that decided it). No files means nobody knows, so it's high."""
     if not files:
         return "high", ["The full list of files isn't known, or one was renamed"]
-    worst, why = rules["unlisted"], []
-    for area in rules["area"]:
-        if any(fnmatch.fnmatchcase(f.replace("\\", "/").casefold(), p.casefold()) for f in files for p in area["paths"]):
-            if LEVELS.index(area["level"]) > LEVELS.index(worst):
-                worst, why = area["level"], []
-            if area["level"] == worst:
-                why.append(area["name"])
-    return worst, why
+    found = {}
+    for name in files:
+        name = name.replace("\\", "/").removeprefix("./").casefold()
+        areas = [a for a in rules["area"] if any(fnmatch.fnmatchcase(name, p.casefold()) for p in a["paths"])]
+        # The level for unlisted files is only for files that no area lists.
+        for level, why in [(a["level"], a["name"]) for a in areas] or [(rules["unlisted"], "Not on the list")]:
+            found.setdefault(level, []).append(why)
+    worst = max(found, key=LEVELS.index)
+    return worst, sorted(set(found[worst]))
 
 
 if __name__ == "__main__":

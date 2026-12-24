@@ -23,6 +23,8 @@ class CheckReport(unittest.TestCase):
     def test_a_good_report_passes(self):
         self.assertIsNone(self.reason(GOOD))
         self.assertIsNone(self.reason(GOOD.replace("1. Dana decides:", "**1. Dana decides:**")))
+        self.assertIsNone(self.reason(GOOD.replace("YES", "Yes\n\n---")))
+        self.assertIsNone(self.reason(GOOD.replace("three suppliers", "the I/O tests and the my-voice skill")))
         self.assertIsNone(self.reason(GOOD.replace("          YES", " NO, waiting for Dana's approval")))
 
     def test_ordinary_replies_are_left_alone(self):

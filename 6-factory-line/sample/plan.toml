@@ -1,10 +1,11 @@
-# Three agents, one job. No two lanes may own the same file or folder.
+# Four agents, one job. No two lanes may own the same file or folder.
 name = "refund-emails"
 base = "main"
 timeout_minutes = 45
 
-# How to start an agent. The task is added at the end. This lets Claude Code edit
-# files without asking, but not run other commands without asking.
+# How to start an agent. It gets the task as its input. This lets Claude Code edit
+# files. With -p there's nobody to ask, so anything else it would need permission for
+# is refused. It can't run the tests, which is fine, because the script does that.
 agent = ["claude", "-p", "--permission-mode", "acceptEdits"]
 
 # Run by the script, not the agent: once per lane, then once on everything combined.
@@ -18,9 +19,14 @@ task = "Write the refund email in the approved tone, with tests that the amount 
 [[lane]]
 id = "rules"
 owns = ["refunds/rules.py", "tests/test_refund_rules.py"]
-task = "Refuse a second refund for the same order. Write the failing test first."
+task = "Refuse a second refund for the same order. Include a test that would fail without your change."
 
 [[lane]]
 id = "help-page"
 owns = ["help/refunds.md"]
 task = "Explain to customers how long a refund takes. Use only facts from refunds/policy.md."
+
+[[lane]]
+id = "monthly-report"
+owns = ["reports/refunds.py", "tests/test_refund_report.py"]
+task = "Count refunds by month and reason. Include a test for a month with none."

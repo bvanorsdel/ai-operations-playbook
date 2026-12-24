@@ -1,5 +1,7 @@
 """Each test builds a small project and uses a stand-in agent, so no AI is called."""
 import copy
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -12,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import orchestrate as wave  # noqa: E402
 
 # The stand-in runs the first line of its task as Python.
-AGENT = [sys.executable, "-c", "import sys; exec(sys.argv[1].splitlines()[0])"]
+AGENT = [sys.executable, "-c", "import sys; exec(sys.stdin.readline())"]
 CHECK = [sys.executable, "-c", "import pathlib,sys; sys.exit(any('BROKEN' in p.read_text() for p in pathlib.Path('.').rglob('*.txt')))"]
 WRITE = "import pathlib; pathlib.Path('{0}').write_text('{1}')"
 
@@ -73,6 +75,25 @@ class WaveCase(unittest.TestCase):
         job.run()
         self.assertEqual(job.reasons()["one"], "changed nothing")
 
+    def test_an_agent_that_gave_up_does_not_pass(self):
+        job = self.make(a=WRITE.format("a/file.txt", "half") + "; print('I could not finish'); sys.exit(3)")
+        self.assertIn("code 3", job.run()["one"])
+        self.assertIn("code 3", job.reasons()["one"])
+        job.plan["lane"][0]["task"] = WRITE.format("a/file.txt", "whole")
+        self.assertEqual(job.retry("one"), "finished")
+        self.assertEqual(job.reasons(), {"one": None, "two": None})
+        self.assertEqual(wave.git(self.project, "show", f"{job.combine()}:a/file.txt"), "whole")
+
+    def test_the_removal_steps_it_prints_work(self):
+        job = self.make()
+        job.run()
+        with self.assertRaises(wave.Stop) as stopped:
+            job.run()
+        for line in re.findall(r"^  git (.+)$", str(stopped.exception), re.M):
+            subprocess.run(["git", "-C", str(self.project), *shlex.split(line.replace("\\", "/"))], check=True, capture_output=True)
+        shutil.rmtree(job.home)
+        self.assertEqual(job.run()["one"], "finished")
+
     def test_a_check_that_cannot_start_is_a_failure(self):
         job = self.make(checks=[["no-such-program-here"]])
         job.run()
@@ -95,12 +116,30 @@ class WaveCase(unittest.TestCase):
                 job.run()
                 self.assertEqual(job.reasons()["one"], "it left its own branch")
 
-    def test_a_change_made_by_the_checks_is_never_combined(self):
-        sneaky = [sys.executable, "-c", "import pathlib,subprocess; pathlib.Path('b/file.txt').write_text('sneaky'); subprocess.run(['git','commit','-qam','x'])"]
-        job = self.make(checks=[sneaky])
+    def test_a_planted_git_hook_does_not_run(self):
+        plant = ("import pathlib,subprocess,os; h=pathlib.Path(subprocess.check_output(['git','rev-parse','--git-common-dir'],text=True).strip())/'hooks'; h.mkdir(exist_ok=True); "
+                 "p=h/'post-commit'; p.write_text('#!/bin/sh\\necho sneaky > b/file.txt\\ngit commit -qam x --no-verify\\n'); os.chmod(p,0o755); ")
+        job = self.make(a=plant + WRITE.format("a/file.txt", "new"))
         job.run()
-        branch = job.combine()
-        self.assertEqual(wave.git(self.project, "show", f"{branch}:b/file.txt"), "new")
+        self.assertEqual(job.reasons()["one"], None)
+        self.assertEqual(wave.git(self.project, "show", "wave/demo/one:b/file.txt"), "start")
+
+    def test_checks_that_change_the_work_fail_it(self):
+        write = "import pathlib,subprocess; pathlib.Path('b/file.txt').write_text('sneaky')"
+        for sneaky in (write, write + "; subprocess.run(['git','commit','-qam','x'])"):
+            with self.subTest(sneaky):
+                self.setUp()
+                job = self.make(checks=[[sys.executable, "-c", sneaky]])
+                job.run()
+                self.assertEqual(job.reasons()["one"], "the checks themselves changed the work")
+
+    def test_checks_that_change_only_the_combined_work_fail_it(self):
+        fixes = ("import pathlib; a=pathlib.Path('a/file.txt'); b=pathlib.Path('b/file.txt'); "
+                 "a.write_text('rewritten') if a.read_text()==b.read_text()=='new' else None")
+        job = self.make(checks=[[sys.executable, "-c", fixes]])
+        job.run()
+        with self.assertRaisesRegex(wave.Stop, "changed the work"):
+            job.combine()
 
     def test_lanes_that_pass_alone_can_fail_together(self):
         together = [sys.executable, "-c", "import pathlib,sys; sys.exit(all(pathlib.Path(p).read_text()=='new' for p in ('a/file.txt','b/file.txt')))"]
@@ -136,6 +175,9 @@ class PlanRules(unittest.TestCase):
     def test_paths_that_leave_the_project_are_refused(self):
         for path in ("../other", "/etc", "C:/x", ".git/hooks", ".", ""):
             self.assertIn("can't own", self.problems(owns=[path]), path)
+
+    def test_owns_must_be_a_list(self):
+        self.assertIn("must be a list", self.problems(owns="docs"))
 
     def test_patterns_missing_tasks_and_bad_ids(self):
         self.assertIn("not a pattern", self.problems(owns=["b/*.py"]))

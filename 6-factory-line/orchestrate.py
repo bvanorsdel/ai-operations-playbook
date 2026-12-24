@@ -3,7 +3,8 @@
     python orchestrate.py check   plan.toml    is the plan safe to run?
     python orchestrate.py run     plan.toml    make the copies and start the agents, all at once
     python orchestrate.py verify  plan.toml    check each agent's work without asking the agent
-    python orchestrate.py combine plan.toml    put the work that passed on one new branch, and check that
+    python orchestrate.py retry   plan.toml --lane rules    start one agent again, on the copy it already has
+    python orchestrate.py combine plan.toml    if every lane passed, put it all on one new branch and check that
 
 Run it from the project folder. It never touches your main branch and never pushes
 anything. You decide what happens to the combined branch.
@@ -15,6 +16,7 @@ import argparse
 import concurrent.futures
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -28,10 +30,16 @@ class Stop(Exception):
 
 
 def git(folder, *arguments):
-    done = subprocess.run(["git", "-C", str(folder), *arguments], capture_output=True, text=True, encoding="utf-8")
+    # Git hooks are switched off here. An agent could have changed one, and it would run after the checks.
+    done = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-C", str(folder), *arguments], capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
         raise Stop(f"git {arguments[0]} failed in {folder}: {done.stderr.strip() or done.stdout.strip()}")
     return done.stdout
+
+
+def command(words):
+    """Find the program the way a terminal would. On Windows, npm is really npm.cmd."""
+    return [shutil.which(words[0]) or words[0], *words[1:]]
 
 
 def parts(path):
@@ -69,6 +77,9 @@ def plan_problems(plan):
             problems.append(f"{name}: has no task")
         if not lane.get("owns"):
             problems.append(f"{name}: doesn't say which files it owns")
+        if not isinstance(lane.get("owns") or [], list):
+            problems.append(f"{name}: 'owns' must be a list, like [\"docs\"]")
+            return problems
         for path in lane.get("owns") or []:
             if not parts(path) or ".." in parts(path) or ".git" in parts(path) or re.match(r"[/\\]|[A-Za-z]:", path):
                 problems.append(f"{name}: can't own '{path}'")
@@ -101,10 +112,17 @@ class Wave:
     def folder(self, lane):
         return self.home / lane["id"]
 
-    def base(self):
+    def saved(self):
         if not self.record.is_file():
             raise Stop("This wave hasn't been started. Use 'run' first.")
-        return json.loads(self.record.read_text(encoding="utf-8"))["base"]
+        return json.loads(self.record.read_text(encoding="utf-8"))
+
+    def save(self, base, results):
+        self.record.write_text(json.dumps({"base": base, "agents": results}, indent=2), encoding="utf-8")
+
+    def how_to_remove(self, *names):
+        lines = [f'  git worktree remove --force "{self.home / n}"\n  git branch -D {self.branch(n)}' for n in names]
+        return "Look at what's in it first. To remove it:\n" + "\n".join(lines)
 
     def copy(self, name, base):
         git(self.project, "worktree", "add", "-q", "-b", self.branch(name), str(self.home / name), base)
@@ -115,15 +133,29 @@ class Wave:
     # ---- run
     def run(self):
         if self.home.exists():
-            raise Stop(f"{self.home} already exists. Look at what's in it, then remove it or rename the wave.")
+            names = [p.name for p in sorted(self.home.iterdir()) if p.is_dir()]
+            raise Stop(f"{self.home} already exists. {self.how_to_remove(*names)}\nThen delete the folder. Or give this wave another name.")
         # Every lane starts from one fixed point, even if the main branch moves meanwhile.
         base = git(self.project, "rev-parse", f"{self.plan.get('base', 'main')}^{{commit}}").strip()
         self.home.mkdir()
-        self.record.write_text(json.dumps({"base": base}), encoding="utf-8")
+        self.save(base, {})
         for lane in self.lanes:
             self.copy(lane["id"], base)
         with concurrent.futures.ThreadPoolExecutor(len(self.lanes)) as pool:
-            return dict(zip((lane["id"] for lane in self.lanes), pool.map(self.start_agent, self.lanes)))
+            results = dict(zip((lane["id"] for lane in self.lanes), pool.map(self.start_agent, self.lanes)))
+        self.save(base, results)
+        return results
+
+    def retry(self, name):
+        """Start one agent again, on the copy it already has, with the task as the plan has it now."""
+        saved, lane = self.saved(), next((lane for lane in self.lanes if lane["id"] == name), None)
+        if lane is None:
+            raise Stop(f"there's no lane called '{name}'")
+        saved["agents"][name] = "started again"
+        self.save(saved["base"], saved["agents"])
+        saved["agents"][name] = self.start_agent(lane)
+        self.save(saved["base"], saved["agents"])
+        return saved["agents"][name]
 
     def start_agent(self, lane):
         task = (
@@ -133,8 +165,9 @@ class Wave:
         )
         log = self.home / f"{lane['id']}.log"
         try:
+            # The task goes in as input, so nothing in it can be read as part of a command.
             with log.open("wb") as out:
-                done = subprocess.run([*self.plan["agent"], task], cwd=self.folder(lane), stdin=subprocess.DEVNULL, stdout=out,
+                done = subprocess.run(command(self.plan["agent"]), cwd=self.folder(lane), input=task.encode("utf-8"), stdout=out,
                                       stderr=subprocess.STDOUT, timeout=60 * self.plan.get("timeout_minutes", 60))
             return "finished" if done.returncode == 0 else f"stopped with code {done.returncode}, see {log.name}"
         except subprocess.TimeoutExpired:
@@ -143,15 +176,14 @@ class Wave:
             return f"couldn't start: {error}"
 
     # ---- verify
-    def changed(self, folder, base):
-        """Every file that differs from the starting point, saved or not, including both ends of a rename."""
-        git(folder, "add", "--all")
-        return [p for p in git(folder, "diff", "--cached", "--name-only", "--no-renames", "-z", base).split("\0") if p]
+    def changed(self, base, version):
+        """Every file that differs between two versions, including both ends of a rename."""
+        return [p for p in git(self.project, "diff", "--name-only", "--no-renames", "-z", base, version).split("\0") if p]
 
     def run_checks(self, folder):
         for check in self.plan["checks"]:
             try:
-                done = subprocess.run(check, cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                done = subprocess.run(command(check), cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
                                       errors="replace", timeout=60 * self.plan.get("timeout_minutes", 60))
             except subprocess.TimeoutExpired:
                 return f"'{' '.join(check)}' ran out of time"
@@ -167,18 +199,22 @@ class Wave:
 
         The agent's own report is never read.
         """
-        folder = self.folder(lane)
+        folder, agent = self.folder(lane), self.saved()["agents"].get(lane["id"], "never finished")
+        if agent != "finished":
+            return f"the agent {agent}", None
         if git(folder, "rev-parse", "--symbolic-full-name", "HEAD").strip() != f"refs/heads/{self.branch(lane['id'])}":
             return "it left its own branch", None
-        files = self.changed(folder, base)
+        git(folder, "add", "--all")
+        if git(folder, "status", "--porcelain"):
+            git(folder, "commit", "-q", "-m", f"wave {self.plan['name']}: {lane['id']}")
+        # From here on, everything is about this one version. The folder isn't looked at again.
+        version = git(folder, "rev-parse", "HEAD").strip()
+        files = self.changed(base, version)
         if not files:
             return "changed nothing", None
         outside = [f for f in files if not any(covers(o, f) for o in lane["owns"])]
         if outside:
             return f"changed files it doesn't own: {', '.join(outside[:5])}", None
-        if git(folder, "status", "--porcelain"):
-            git(folder, "commit", "-q", "-m", f"wave {self.plan['name']}: {lane['id']}")
-        version = git(folder, "rev-parse", "HEAD").strip()
         return self.check_version(lane["id"], version), version
 
     def check_version(self, name, version):
@@ -186,12 +222,16 @@ class Wave:
         clean = self.home / f"checking-{name}"
         git(self.project, "worktree", "add", "-q", "--detach", str(clean), version)
         try:
-            return self.run_checks(clean)
+            failed = self.run_checks(clean)
+            # If a check rewrites a file and then passes, it passed on something nobody will get.
+            if not failed and (git(clean, "status", "--porcelain", "--untracked-files=no") or git(clean, "rev-parse", "HEAD").strip() != version):
+                failed = "the checks themselves changed the work"
+            return failed
         finally:
             git(self.project, "worktree", "remove", "--force", str(clean))
 
     def verify(self):
-        base = self.base()
+        base = self.saved()["base"]
         return {lane["id"]: self.verify_lane(lane, base) for lane in self.lanes}
 
     def reasons(self):
@@ -204,8 +244,8 @@ class Wave:
         if failed:
             raise Stop("Not combined, because these lanes failed:\n" + "\n".join(f"  - {k}: {v}" for k, v in failed.items()))
         if (self.home / "combined").exists():
-            raise Stop("There's already a combined copy. Remove it to combine again.")
-        self.copy("combined", self.base())
+            raise Stop(f"There's already a combined copy. {self.how_to_remove('combined')}")
+        self.copy("combined", self.saved()["base"])
         folder = self.home / "combined"
         for lane in self.lanes:
             # Merge the version that was checked, not whatever the branch says by now.
@@ -218,8 +258,9 @@ class Wave:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Run several AI agents on one job and check every one.")
-    parser.add_argument("step", choices=("check", "run", "verify", "combine"))
+    parser.add_argument("step", choices=("check", "run", "retry", "verify", "combine"))
     parser.add_argument("plan", type=Path)
+    parser.add_argument("--lane", help="which lane to retry")
     options = parser.parse_args(argv)
     try:
         wave = Wave(load(options.plan), Path.cwd())
@@ -228,7 +269,9 @@ def main(argv=None):
         elif options.step == "run":
             for lane, result in wave.run().items():
                 print(f"{lane:20} {result}")
-            print("\nFinished isn't the same as correct. Next: verify.")
+            print("\nRead every log. Finished isn't the same as correct. Next: verify.")
+        elif options.step == "retry":
+            print(f"{options.lane}: {wave.retry(options.lane)}")
         elif options.step == "verify":
             results = wave.reasons()
             for lane, reason in results.items():
@@ -243,4 +286,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")  # Windows can't print every symbol otherwise
     sys.exit(main())

@@ -47,6 +47,6 @@ The goal in one sentence, the claims you confirmed or corrected, how anyone will
 - Write a test that fails for the right reason, then make it pass.
 - Run every check yourself.
 - Have a reviewer that didn't write the change look for what's wrong with it. A different company's AI is best.
-- Describe the change using the [description template](../../description-template.md).
+- Describe the change under four headings: what changed, why, how to test it, and what could go wrong. Say whether it was reviewed, and what the review found.
 
 Then stop. Someone else decides whether it goes in.

@@ -25,6 +25,10 @@ class UsageLog(unittest.TestCase):
         self.assertEqual([(e["kind"], e["name"]) for e in self.entries()], [("skill", "close-out")])
         self.assertNotIn("private", self.log.read_text(encoding="utf-8"))
 
+    def test_a_skill_someone_typed_is_logged_too(self):
+        run_hook("usage_log.py", {"hook_event_name": "UserPromptExpansion", "command_name": "/close-out", "prompt": "private words"}, USAGE_LOG=str(self.log))
+        self.assertEqual([(e["kind"], e["name"]) for e in self.entries()], [("skill", "close-out")])
+
     def test_checks_report_when_they_step_in(self):
         stopped = {
             "require_model.py": {"tool_input": {}}, "safe_push.py": {"tool_input": {"command": "git push -f"}},

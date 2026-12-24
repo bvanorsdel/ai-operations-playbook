@@ -14,6 +14,7 @@ RULES = change_risk.load()
 
 def change(number, *files, **extra):
     return {"number": number, "title": f"Change {number}", "body": "", "isDraft": False, "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN", "baseRefName": "main",
             "files": [{"path": f, "changeType": "MODIFIED"} for f in files], "changedFiles": len(files), "additions": 1, "deletions": 0,
             "statusCheckRollup": [{"conclusion": "SUCCESS"}], **extra}
 
@@ -26,13 +27,22 @@ class Risk(unittest.TestCase):
     def test_the_riskiest_file_decides(self):
         self.assertEqual(change_risk.rate(["help/a.md", "billing/tax.py"], RULES), ("high", ["Money"]))
         self.assertEqual(change_risk.rate(["help/a.md"], RULES)[0], "medium")
-        self.assertEqual(change_risk.rate(["search/a.py"], RULES), ("low", []))
+        self.assertEqual(change_risk.rate(["search/a.py"], RULES), ("low", ["Ordinary code and tests"]))
+
+    def test_a_cautious_default_does_not_override_the_list(self):
+        rules = {"unlisted": "high", "area": [{"name": "Docs", "level": "low", "paths": ["docs/*"]}]}
+        self.assertEqual(change_risk.rate(["docs/a.md"], rules), ("low", ["Docs"]))
+        self.assertEqual(change_risk.rate(["docs/a.md", "new/b.py"], rules), ("high", ["Not on the list"]))
 
     def test_letter_case_and_slashes_do_not_hide_a_file(self):
         self.assertEqual(change_risk.rate(["Billing\\Tax.py"], RULES)[0], "high")
 
     def test_the_risk_list_protects_itself(self):
         self.assertEqual(change_risk.rate(["6-factory-line/change-risk.toml"], RULES)[0], "high")
+
+    def test_forgotten_and_nested_files_are_high_risk(self):
+        for name in ("package.json", "apps/web/auth/login.ts", "./billing/x.py", "src/billing/x.py", "Dockerfile", "db/migrations/1.sql"):
+            self.assertEqual(change_risk.rate([name], RULES)[0], "high", name)
 
     def test_an_unknown_file_list_is_high_risk(self):
         self.assertEqual(change_risk.rate([], RULES)[0], "high")
@@ -53,6 +63,21 @@ class Queue(unittest.TestCase):
         self.assertEqual(self.state(isDraft=True), "draft")
         self.assertEqual(self.state(mergeable="CONFLICTING"), "conflict")
         self.assertEqual(self.state(reviewDecision="CHANGES_REQUESTED"), "changes asked for")
+        self.assertEqual(self.state(reviewDecision="REVIEW_REQUIRED"), "needs a review")
+
+    def test_github_has_the_last_word(self):
+        self.assertEqual(self.state(mergeStateStatus="BLOCKED"), "blocked by a rule")
+        self.assertEqual(self.state(mergeStateStatus="BEHIND"), "ready")
+        self.assertEqual(self.state(mergeStateStatus="UNKNOWN"), "not known yet")
+        self.assertEqual(self.state(mergeStateStatus=None), "not known yet")
+        self.assertEqual(self.state(baseRefName="someone-elses-branch"), "not for main")
+
+    def test_the_ways_people_write_what_a_change_needs(self):
+        for text in ("Depends on #41", "- depends on: #41", "**Depends on:** #41", "This depends on PR #41.", "Blocked by #41",
+                     "Depends on https://github.com/a/b/pull/41", "x\r\nDepends on #41\r\n"):
+            self.assertEqual(queue_plan.needs({"body": text}), {41}, text)
+        self.assertEqual(queue_plan.needs({"body": "Depends on #41, #42 and #43. Closes #9"}), {41, 42, 43})
+        self.assertEqual(queue_plan.needs({"body": "After #41 we saw growth"}), set())
 
     def test_needed_changes_go_first(self):
         self.assertEqual(numbers([change(1, "a", body="Depends on #2 and #3"), change(2, "b", additions=99), change(3, "c")]), [3, 2, 1])
@@ -62,8 +87,13 @@ class Queue(unittest.TestCase):
         self.assertNotIn("order", rows[0])
         self.assertIn("waits for #2", queue_plan.table(rows))
 
+    def test_a_missing_change_blocks_only_when_the_list_was_cut_short(self):
+        waiting = [change(1, "a", body="Depends on #101")]
+        self.assertIn("order", queue_plan.plan(waiting, RULES)[0])
+        self.assertNotIn("order", queue_plan.plan(waiting, RULES, complete=False)[0])
+
     def test_a_circle_does_not_hang(self):
-        self.assertEqual(numbers([change(1, "a", body="After #2"), change(2, "b", body="After #1")]), [])
+        self.assertEqual(numbers([change(1, "a", body="Blocked by #2"), change(2, "b", body="Depends on #1")]), [])
 
     def test_overlap_then_size(self):
         self.assertEqual(numbers([change(1, "x"), change(2, "x", "y"), change(3, "z", additions=500)]), [3, 1, 2])
@@ -101,7 +131,10 @@ class Description(unittest.TestCase):
             self.assertTrue(any("Review" in p for p in check_description.problems(text)), line)
 
     def test_the_blank_template_does_not_pass(self):
-        self.assertTrue(check_description.problems((HERE / "description-template.md").read_text(encoding="utf-8")))
+        blank = (HERE / "description-template.md").read_text(encoding="utf-8")
+        self.assertEqual(len(check_description.problems(blank)), 6)
+        only_the_end = blank.replace("Review: <!--", "Review: ran, fine <!--").replace("Risk: <!--", "Risk: low <!--")
+        self.assertEqual(len(check_description.problems(only_the_end)), 4)
 
 
 if __name__ == "__main__":

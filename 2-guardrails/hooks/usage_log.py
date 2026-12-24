@@ -1,6 +1,7 @@
 """Keep a small log of which skills run and which checks step in.
 
-Claude Code hook: PostToolUse, on the Skill tool. The other hooks here also call
+Claude Code hooks: PostToolUse on the Skill tool, for skills the AI chooses, and
+UserPromptExpansion, for ones a person types with a slash. The other hooks here also call
 note() when they stop something. usage_report.py reads the log.
 
 It records the time, the kind of event and a name. It never records what was
@@ -33,9 +34,12 @@ def note(kind, name):
 def main():
     try:
         event = json.load(sys.stdin)
-        name = (event.get("tool_input") or {}).get("skill")
-        if event.get("tool_name") == "Skill" and name:
-            note("skill", name)
+        if event.get("tool_name") == "Skill":
+            name = (event.get("tool_input") or {}).get("skill")
+        else:
+            name = event.get("command_name")
+        if name:
+            note("skill", str(name).lstrip("/"))
     except Exception:
         pass
     return 0

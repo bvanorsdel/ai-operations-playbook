@@ -4,13 +4,13 @@ I design the systems that make AI agents reliable enough for real work.
 
 I'm a product manager and builder. I founded a B2B software product, and I develop it with what people call a dark software factory: AI agents write, test and review the code, and a person stays at the controls. I decide what gets built and what reaches customers.
 
-This repo holds eight pieces of that system, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
+This repo holds eight examples from that system, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
 
 ## The factory in motion
 
 [![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week](media/factory-in-motion.webp)](media/factory-in-motion.webp)
 
-This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Download the full-size video](media/factory-in-motion.mp4?raw=true), or read [how it was made and counted](notes/evidence.md#the-animation).
+This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](https://bvanorsdel.github.io/ai-operations-playbook/media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
 
 ## Two ways in
 
@@ -55,11 +55,11 @@ I've also written short notes on [connecting a product to AI assistants](notes/m
 
 ## What it builds
 
-[![Animation: a guided walk through a 3D model of a made-up pet food business, one order at a time](system-map/walkthrough.webp)](system-map/)
+[![Animation: a guided walk through a 3D model of a made-up pet food business, one order at a time](system-map/walkthrough.webp)](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html)
 
 I can't show the inside of the real product, so this is a similar example to a map we made with this dark software factory. The business here is invented: made-to-order meals for dogs with allergies. The kind of map is real. It has 85 parts: 71 on six floors, and 14 outside companies floating beyond the walls. It follows one order from the first question to the follow-up text.
 
-[See how it works, and how to walk through it yourself](system-map/), including the version where something goes wrong.
+**[Open the map and walk through it](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html)**, including the version where something goes wrong. [Here's how it works](system-map/).
 
 ## The tools behind it
 
