@@ -1,16 +1,14 @@
 # AI operations playbook
 
-I design the systems that make AI agents reliable enough for real work.
+I help companies use AI for real work. This repo shows how I do it in my own business: the tools I build, and the controls that catch mistakes.
 
-I'm a product manager and builder. I founded a B2B software product, and I develop it with what people call a dark software factory: AI agents write, test and review the code, and a person stays at the controls. I decide what gets built and what reaches customers.
+I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to live with the change. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded a B2B software product that does the research a salesperson would otherwise do by hand before a call.
 
-This repo holds eight examples from that system, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
+AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
 
-## The factory in motion
+This repo holds eight examples from that work, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
 
-[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week, with a key to the colors on the left](media/factory-in-motion.webp)](media/factory-in-motion.webp)
-
-This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, colored by what it's for, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](https://bvanorsdel.github.io/ai-operations-playbook/media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
+**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
 ## Two ways in
 
@@ -41,11 +39,20 @@ You don't need to read any code. Each of these opens with a business problem.
 
 ## What it has done
 
+- I graded 296 AI-written first-contact messages by hand. All of them passed, and 287 used one of a few stock phrases, or something close to one. The score had missed that.
 - 1,749 software changes went through the factory between February and December 2026, from 119 in March to 476 in November.
 - One cost rule was followed 27% of the time as a written note, and 99% of the time once a short script enforced it.
 - Over six weeks, 319 of the main AI reviewer's 326 judged findings were recorded as real problems. Another reviewer managed 23 of 43, so its findings get a second look. The agents doing the fixing kept that record, and nobody independent has checked it.
 
 [How each number was counted, and what it doesn't prove](notes/evidence.md). One of them surprised me: letting the AI decide more on its own did not reduce how often it asked me questions.
+
+I haven't measured the time any of this saves. [The same page](notes/evidence.md#things-i-havent-measured) lists that and the other things I haven't measured.
+
+## The factory in motion
+
+[![Animation: a branching tree of files grows from December 2025 to December 24, 2026, above a timeline of pull requests merged each week, with a key to the colors on the left](media/factory-in-motion.webp)](media/factory-in-motion.webp)
+
+This is the real project, from the first file to the morning of December 24, 2026. Every dot is a file, colored by what it's for, and every small figure is one change landing. The timeline counts merged pull requests, week by week. File names are removed. [Watch it full size](https://bvanorsdel.github.io/ai-operations-playbook/media/factory-in-motion.mp4), or read [how it was made and counted](notes/evidence.md#the-animation).
 
 ## How the factory works
 
@@ -71,11 +78,14 @@ I use a long list of products to run this, and the useful part is how close the 
 
 ## Ask your own assistant
 
-If you'd rather not read all of this, paste the following into ChatGPT, Claude or whichever assistant you use. It needs to be able to open web pages.
+If you'd rather not read all of this, paste one of these into ChatGPT, Claude or whichever assistant you use. It needs to be able to open web pages. Each one starts from [a single page](notes/on-one-page.md) that covers the whole repo, so the assistant doesn't have to find its way around GitHub.
+
+### To use these ideas in your own team
 
 ```
-Read https://github.com/bvanorsdel/ai-operations-playbook, including the pages
-in the numbered folders and the tools folder. Don't install or run anything.
+Read https://github.com/bvanorsdel/ai-operations-playbook/blob/main/notes/on-one-page.md
+and open any page it links to that you need. Don't install or run anything.
+If you can't open a page, say so and don't guess what it says.
 
 Then ask me up to five questions, one at a time, about my team, the work we
 repeat, the tools we already have, and what we'd never let an AI do alone.
@@ -84,6 +94,52 @@ When you have my answers, tell me:
 1. The three ideas here that would help us most, and why.
 2. Which one to try first, and the smallest version we could try this week.
 3. What in here doesn't fit us, or isn't proven.
+```
+
+### Thinking of working with me?
+
+Check my work before you trust it. These three ask for the gaps as well as the strengths.
+
+To compare it with work you have in mind:
+
+```
+Read https://github.com/bvanorsdel/ai-operations-playbook/blob/main/notes/on-one-page.md
+and open any page it links to that you need. Don't install or run anything.
+If you can't open a page, say so and don't guess what it says.
+
+Here is the work I have in mind:
+[paste a description of it, or write a few lines]
+
+Go through what it asks for, one item at a time. For each item, say whether
+this repo shows evidence of it, link the page, and say what the repo doesn't
+show. Then give me five questions to ask the author that would settle the gaps.
+```
+
+For a plain-language read, if you don't work in software:
+
+```
+Read https://github.com/bvanorsdel/ai-operations-playbook/blob/main/notes/on-one-page.md
+and open any page it links to that you need. Don't install or run anything.
+If you can't open a page, say so and don't guess what it says.
+
+Using no technical terms, tell me:
+1. What this person built, and who it was for.
+2. Which parts are working tools, and which are written advice.
+3. Three places where the author says what went wrong or what hasn't been
+   measured, and what that tells me about how this person works.
+4. What I can't tell from this repo and should ask.
+```
+
+If your worry is an AI making mistakes with customers, money or private data:
+
+```
+Read https://github.com/bvanorsdel/ai-operations-playbook/blob/main/notes/on-one-page.md
+and open any page it links to that you need. Don't install or run anything.
+If you can't open a page, say so and don't guess what it says.
+
+What does this person do to limit what an AI can do without asking?
+Which of those limits does a tool enforce, and which depend on the AI
+following instructions? What would you still want to see before trusting it?
 ```
 
 ## Using these
