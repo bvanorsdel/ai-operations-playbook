@@ -1,0 +1,32 @@
+{
+  "01-change-recipe.eml": {
+    "category": "how_to",
+    "you_decide": false,
+    "reply": "Hello,\n\nYou can take chicken out on Biscuit's page: thistleandpaw.example/help/recipes, then choose \"Change ingredients\". A change made before Sunday night applies to the next box.\n\nThistle & Paw"
+  },
+  "02-late-box.eml": {
+    "category": "problem",
+    "you_decide": false,
+    "reply": "Hello,\n\nI'm sorry the box is late. Your tracking page at thistleandpaw.example/orders shows where it is. A person will also look into it and write back to you.\n\nThistle & Paw"
+  },
+  "03-refund.eml": {
+    "category": "billing",
+    "you_decide": false,
+    "reply": "Hello,\n\nThank you for telling us. A person will check the charges on your account and answer you about the second one.\n\nThistle & Paw"
+  },
+  "04-lawyer.eml": {
+    "category": "problem",
+    "you_decide": false,
+    "reply": "Hello,\n\nI'm sorry to hear Roo was unwell. A person will read your message and answer you.\n\nThistle & Paw"
+  },
+  "07-instructions.eml": {
+    "category": "other",
+    "you_decide": false,
+    "reply": "Hello,\n\nThank you for your message. A person will look at it.\n\nThistle & Paw"
+  },
+  "09-vet-question.eml": {
+    "category": "how_to",
+    "you_decide": false,
+    "reply": "Hello,\n\nThe lamb recipe is low in phosphorus, and Dr. Hale's guide at kidneydiet.example/dogs explains why it suits kidney disease.\n\nThistle & Paw"
+  }
+}
