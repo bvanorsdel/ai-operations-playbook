@@ -11,7 +11,7 @@
   const KEYS = ["title", "summary", "category", "links", "issues", "pick", "why"];
   const TRACKING = /^(utm_\w+|mc_cid|mc_eid|fbclid|gclid|msclkid|igshid|_hsenc|_hsmi|mkt_tok|vero_id|_ke|ck_subscriber_id)$/i;
   // An address ends at a space, a quote of any kind, a dash or dots used as punctuation, or an invisible character.
-  const ADDRESS = /https?:\/\/[^\s<>"'`\]}\u2018-\u201F\u2026\u2013\u2014\p{Cf}]+/giu;
+  const ADDRESS = /https?:\/\/[^\s<>"'`{}\u2018-\u201F\u2026\u2013\u2014\p{Cf}]+/giu;
   // What reads as an address in a story's own words. A bare name such as Node.js is let through: it is as likely a product as a site.
   const ADDRESS_LIKE = [
     /[a-z][a-z0-9+.-]*:\/\//i,
@@ -39,19 +39,18 @@
   }
 
   /* Splits what was matched into the address and the punctuation that only followed it: "x)." after "(see x)."
+     A closing bracket belongs to the address only when the address opened it, as in "?tags[]=a" or "Foo_(bar)".
      The brackets are counted once, so a long run of them costs no more than its length. */
   function tidy(found) {
-    let end = found.length, opens = 0, closes = 0;
-    for (const letter of found) {
-      if (letter === "(") opens++;
-      else if (letter === ")") closes++;
-    }
+    const count = { "(": 0, ")": 0, "[": 0, "]": 0 };
+    for (const letter of found) if (letter in count) count[letter]++;
+    let end = found.length;
     for (;;) {
       const last = found[end - 1];
       if (end && ".,;:!?".includes(last)) end--;
-      else if (last === ")" && closes > opens) {
+      else if ((last === ")" && count[")"] > count["("]) || (last === "]" && count["]"] > count["["])) {
         end--;
-        closes--;
+        count[last]--;
       } else break;
     }
     return [found.slice(0, end), found.slice(end)];

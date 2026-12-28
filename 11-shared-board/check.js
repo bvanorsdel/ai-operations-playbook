@@ -34,11 +34,16 @@ function read(file) {
 }
 
 function readTracker(file) {
+  let tracker;
   try {
-    return JSON.parse(read(file));
+    tracker = JSON.parse(read(file));
   } catch (error) {
     fail(file + " isn't a tracker file this can read.");
   }
+  // To the check, null means no tracker was given. A file that says null was given, and can't be used.
+  const fault = tracker === null ? Board.trackerFault(0) : Board.trackerFault(tracker);
+  if (fault) fail(fault);
+  return tracker;
 }
 
 if (args.includes("--help") || args.includes("-h")) {

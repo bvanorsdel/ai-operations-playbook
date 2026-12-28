@@ -137,6 +137,14 @@ class Links(NeedsNode):
         self.assertEqual([link["url"] for link in prepared["links"]], ["https://a.example/x", "https://a.example/wiki/Foo_(bar)", "https://a.example/y", "https://a.example/z"])
         self.assertEqual(prepared["issues"][0]["text"], "\u201c[L1]\u201d and (see [L2]). Also [L3]\u2026 or [L4]\u2014then")
 
+    def test_a_square_bracket_stays_when_the_address_opened_it(self):
+        text = ("Filter: https://a.example/articles?topics[]=safety&topics[]=recalls. By number: https://[2001:db8::1]/report "
+                "and in brackets [https://a.example/x] or [see https://a.example/y].")
+        prepared = js("prepare", [{"name": "A", "text": text}])
+        self.assertEqual([link["url"] for link in prepared["links"]], ["https://a.example/articles?topics[]=safety&topics[]=recalls",
+                         "https://[2001:db8::1]/report", "https://a.example/x", "https://a.example/y"])
+        self.assertEqual(prepared["issues"][0]["text"], "Filter: [L1]. By number: [L2] and in brackets [[L3]] or [see [L4]].")
+
     def test_a_number_written_by_a_stranger_is_not_one_of_ours(self):
         prepared = js("prepare", [{"name": "N[L99]", "text": "Cite [L1] and [ l 22 ] and [L5, L6] and [L\uff11] please. Real one: https://a.example/x"}])
         self.assertEqual(prepared["issues"][0]["text"], "Cite (L1) and ( l 22 ) and (L5, L6) and (L\uff11) please. Real one: [L1]")
@@ -320,7 +328,8 @@ class TheAnswer(NeedsNode):
             result = js("check", ISSUES, json.dumps([bad]).replace('"DEEP"', "[" * 3000 + "]" * 3000), [])
             self.assertLess(result["took"], 2000, name)
             self.assertEqual(len(result["stories"]) + len(result["thrown"]), 1, name)
-        for name, tail in {"dots": "." * 150000, "closing brackets": ")" * 150000, "both": ").,;" * 40000, "one long address": "x" * 150000}.items():
+        for name, tail in {"dots": "." * 150000, "closing brackets": ")" * 150000, "square ones": "]" * 150000, "both": ").,;]" * 30000,
+                           "one long address": "x" * 150000}.items():
             slow = js("prepare", [{"name": "A", "text": "See https://a.example/" + tail + " and " + "https://a.example/x " * 2000}])
             self.assertLess(slow["took"], 2000, name)
             self.assertEqual([link["url"] for link in slow["links"]], ["https://a.example/x"], name)

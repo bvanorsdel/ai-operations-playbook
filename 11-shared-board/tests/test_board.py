@@ -289,6 +289,7 @@ class TheCommandLine(NeedsNode):
             "an empty file": (("tasks.md",), {"tasks.md": ""}), "a file of plain words": (("tasks.md",), {"tasks.md": "# Notes\n> nothing to do\n"}),
             "a tracker that isn't a tracker": (("tasks.md", "tracker.json"), dict(good, **{"tracker.json": "not json"})),
             "a tracker in the wrong shape": (("tasks.md", "tracker.json"), dict(good, **{"tracker.json": "[]"})),
+            "a tracker that says only null": (("tasks.md", "tracker.json"), dict(good, **{"tracker.json": "null"})),
             "a tracker with no closed list": (("tasks.md", "tracker.json"), dict(good, **{"tracker.json": '{"issues":{}}'})),
             "a day that isn't one": (("tasks.md", "--today", "Friday"), good), "a day left off": (("tasks.md", "--today"), good),
             "a word it doesn't know": (("tasks.md", "--quiet"), good), "sample with more": (("--sample", "x.md"), good),
