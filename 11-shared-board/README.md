@@ -92,7 +92,7 @@ Ticking a card on my own board doesn't move it to Done. Here a ticked card anywh
 
 - **It doesn't edit.** You change the text file, in any editor, or an agent does.
 - **It can't tell whether a card is true.** A card can be ticked, dated and under Done, and the work can still be broken. The rule about proof is for the people and agents who use the file.
-- **It knows the tracker only through the file you give it.** If that file is old, so is the comparison. The board says so when the file is more than two days old.
+- **It knows the tracker only through the file you give it.** If that file is old, so is the comparison. The board says so when the file is more than two days old. My own board asks Linear, my issue tracker, directly, and that needs a key. This one reads a file, so it needs no key and no connection.
 - **It remembers nothing.** Reload the page and a pasted file is gone.
 - **The promise that nothing leaves rests on two things.** The browser's rule blocks the page's scripts from connecting in the background and blocks forms. It doesn't stop a page from moving you to another address, so the rest rests on the code: a test checks that the scripts contain no ordinary way to send, save or leave. That test reads the code as text, and someone set on hiding something could get past it.
 - **No test opens a browser.** The tests cover how the file is read and checked, and the command line. How the page draws was checked by hand.
