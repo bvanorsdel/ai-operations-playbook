@@ -97,7 +97,7 @@ def sender_of(message):
     """The one address the From line gives, or nothing. A line that shows two could name the wrong person."""
     # The line as it was sent. The mail library tidies what it hands back, and not the same way in every version.
     lines = [str(value) for name, value in message.raw_items() if name.casefold() == "from"]
-    if len(lines) != 1:
+    if len(lines) != 1 or len(lines[0]) > 1000:
         return ""
     written, note = " ".join(lines[0].split()), r"\s*(?:\([^()@]*\))?\s*"
     inside = re.fullmatch(r"[^<>]*<([^<>]*)>" + note, written) or re.fullmatch(r"\s*(\S+)" + note, written)
@@ -270,8 +270,10 @@ def write_draft(mail, reply, label, decide, rules, folder):
     draft = EmailMessage()
     draft["From"] = rules["support_address"]
     draft["To"] = mail["sender"]  # Never the Reply-To line: a stranger wrote that.
-    # The subject is a stranger's words too. If it wouldn't pass as a reply, the draft gets a plain one.
-    draft["Subject"] = "Re: " + ("your message" if draft_problem(mail["subject"], True, rules) else mail["subject"])
+    # The subject is a stranger's words too. If it wouldn't pass as a reply, or still holds coded text
+    # that a mail program would unfold into something else, the draft gets a plain one.
+    coded = "=?" in mail["subject"]
+    draft["Subject"] = "Re: " + ("your message" if coded or draft_problem(mail["subject"], True, rules) else mail["subject"])
     if MESSAGE_ID.fullmatch(mail["id"]):
         draft["In-Reply-To"] = mail["id"]
         draft["References"] = mail["id"]

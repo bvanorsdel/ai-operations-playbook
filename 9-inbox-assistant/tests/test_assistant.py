@@ -311,9 +311,17 @@ class Run(unittest.TestCase):
         mail_file(self.inbox, "b", sender="b@b.example", subject="Call 555 010 2030 now")
         mail_file(self.inbox, "c", sender="c@c.example", subject="Late box")
         mail_file(self.inbox, "d", sender="d@d.example", subject="")
+        # A subject coded twice: read once it is harmless text, read again it is a link.
+        mail_file(self.inbox, "e", sender="e@e.example", subject="=?utf-8?q?=3D=3Futf-8=3Fq=3Fkidneydiet=3D2Eexample=3F=3D?=")
         self.go()
-        self.assertEqual([self.draft(name)["Subject"] for name in "abcd"],
-                         ["Re: your message", "Re: your message", "Re: Late box", "Re: your message"])
+        self.assertEqual([self.draft(name)["Subject"] for name in "abcde"],
+                         ["Re: your message", "Re: your message", "Re: Late box", "Re: your message", "Re: your message"])
+
+    def test_a_very_long_from_line_gets_no_draft_and_costs_no_time(self):
+        mail_file(self.inbox, "a", sender="a" * 200000 + " <a@x.example>")
+        mail_file(self.inbox, "b", sender="b" * 200000)
+        rows = self.go()
+        self.assertEqual({row[1:3] for row in rows.values()}, {("skipped", "no usable sender")})
 
     def test_a_message_with_no_plain_text_goes_to_a_person_unread(self):
         (self.inbox / "html.eml").write_bytes(b"From: a@x.example\nSubject: Hello\nContent-Type: text/html\n\n"
