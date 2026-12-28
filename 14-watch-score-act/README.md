@@ -26,7 +26,7 @@ I had a task like that. Checking by hand, I looked when I remembered to, read th
 
 | File | What it does |
 |---|---|
-| [watch.js](watch.js) | Sorts, scores, writes the requests, checks the answers and keeps the list. About 370 lines |
+| [watch.js](watch.js) | Sorts, scores, writes the requests, checks the answers and keeps the list. About 380 lines |
 | [index.html](index.html), [page.js](page.js), [page.css](page.css) | The page where a person rates, and a place to try your own notices |
 | [run.js](run.js) | The same steps from the command line, keeping the list in `ledger.js` |
 | [guide.md](guide.md) | Ten steps for a person and their AI assistant to build their own. [build_guide.py](build_guide.py) turns it into [guide.html](guide.html) for printing |
@@ -134,7 +134,7 @@ I'd ask each source for "everything since my last run" from the start. A filter 
 - **It doesn't fetch anything.** Getting notices out of a source, in the form the program reads, is your part. Step 4 of the guide covers it.
 - **The score is crude.** It counts wanted words, and a word also matches inside a longer one. A good notice written in unusual words is dropped. That's why every drop keeps its reason, and why the page lets you rate a dropped notice anyway.
 - **The matching is crude too.** Two different notices from one buyer with the same title are taken for one. A notice posted again with a reworded title, or by a buyer whose name is written differently, is taken for new. Every repeat is printed with the notice it was matched to, so you can check.
-- **A repeat changes one thing.** If a notice comes back with a later closing date, the later date is kept, and a notice the rules had dropped gets a second look. Any other change in a repeat is ignored.
+- **A repeat changes one thing.** If the same source posts a notice again with a later closing date, the later date is kept, and a notice the rules had dropped gets a second look. A later date from a different source is printed and not taken. Any other change in a repeat is ignored.
 - **It reads dates and values in one form.** A closing date that isn't written like 2027-02-12, or a value that isn't a plain number, is ignored, and the rules that need it don't run for that notice. The sweep says which ones.
 - **It can't tell whether a verdict is right.** It checks that a verdict is one of three words, has a short reason with no web or email address in it, and is for a notice that was waiting. A wrong verdict in the right form passes. A disguised address, such as one spelled "dot com", passes. A planted instruction is caught only if the result breaks a rule.
 - **It can't limit your own assistant.** If the assistant you use can browse or act, a stranger's notice is in front of an AI with tools. The requests tell it not to act. That is an instruction, not a control. The guide says to give a scheduled run as little as it needs.

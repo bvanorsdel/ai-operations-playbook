@@ -126,10 +126,12 @@ function sweep(ledger, folder, profile, day) {
   console.log(day + ": " + plural(count.found, "notice") + " found. " + plural(count.repeats, "repeat") + ". " + count.dropped + " dropped by the rules. " + count.fresh + " to read.");
   const label = { unread: "TO READ", waiting: "WAITING", dropped: "DROPPED" };
   for (const entry of result.ledger.entries) if (result.touched.includes(entry.n)) console.log("  " + label[entry.status] + "  " + line(entry) + ": " + safe(entry.reason));
-  for (const repeat of result.repeats.slice(0, 30)) {
+  // A repeat that says something about a closing date is always shown. Of the plain ones, the first 30.
+  const dated = result.repeats.filter(repeat => repeat.change), plainOnes = result.repeats.filter(repeat => !repeat.change);
+  for (const repeat of dated.concat(plainOnes.slice(0, 30))) {
     console.log("  REPEAT   of n" + repeat.of + ": " + safe(repeat.buyer) + ", " + safe(repeat.title) + " (" + safe(repeat.source) + ")" + (repeat.change ? ", " + repeat.change : ""));
   }
-  if (result.repeats.length > 30) console.log("  REPEAT   and " + (result.repeats.length - 30) + " more.");
+  if (plainOnes.length > 30) console.log("  REPEAT   and " + (plainOnes.length - 30) + " more.");
   for (const note of result.notes) console.log("  NOTE  " + note);
   return result.ledger;
 }

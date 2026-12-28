@@ -350,7 +350,7 @@ it could have been set aside as a repeat of another notice.
 - **The AI's answer is refused.** The usual causes: curly quotation marks in place of straight ones, one verdict with no list around it, a number written in quotation marks, or a reason longer than 240 characters. Ask for "only the JSON list, with straight quotes".
 - **The same notice is listed twice.** Its buyer or title is written differently each time. Rate one and pass the other.
 - **A good notice was missed.** Find where it stopped: never collected, set aside as a repeat, dropped by a rule, or called "no" by the AI. Each has a different fix.
-- **A notice was posted again with a later closing date.** The system takes the later date. If the rules had dropped it, they look at it again.
+- **A notice was posted again with a later closing date.** When the same source posts it again, the system takes the later date, and if the rules had dropped it they look at it again. A later date from a different source is printed beside the repeat and not taken: check it on the buyer's page.
 
 ## A plan for your first week
 

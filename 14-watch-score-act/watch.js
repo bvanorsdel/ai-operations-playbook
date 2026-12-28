@@ -161,15 +161,19 @@
     for (const entry of next.entries) for (const id of entry.ids) byId.set(id, entry);
     const count = { found: found.length, repeats: 0, skipped: 0, dropped: 0, fresh: 0, waiting: 0 };
     const notes = [], repeats = [], touched = new Set(), fresh = [], oddDates = [], oddValues = [];
+    // Everything already lined up to be read in this run, and everything this run itself dropped. A notice is lined up once.
+    const queued = new Set(), droppedNow = new Set();
 
     // What was sent to be read and hasn't been, and what waited, are judged again first: a closing date can pass in the night.
     const sent = [], waited = [];
     for (const entry of next.entries) {
       if (entry.status !== "unread" && entry.status !== "waiting") continue;
       const list = entry.status === "unread" ? sent : waited;
-      if (judge(entry, profile, day)) list.push(entry);
-      else {
-        count.dropped++;
+      if (judge(entry, profile, day)) {
+        list.push(entry);
+        queued.add(entry);
+      } else {
+        droppedNow.add(entry);
         touched.add(entry.n);
       }
     }
@@ -192,14 +196,21 @@
         count.repeats++;
         if (id && !seen.ids.includes(id) && seen.ids.length < 50) seen.ids.push(id);
         if (id) byId.set(id, seen);
+        // Only the source a notice came from can move its closing date. Another source's later date is shown, not taken.
         const later = deadline && (!seen.deadline || stamp(deadline) > stamp(seen.deadline));
-        if (later) seen.deadline = deadline;
-        // A notice the rules dropped, posted again with more time, gets a second look. Nothing a person or the AI judged does.
-        if (later && seen.status === "dropped" && seen.by === "Rules") {
+        const own = later && seen.source === source;
+        if (own) seen.deadline = deadline;
+        // A notice the rules dropped, posted again with more time, gets a second look. Nothing a person or the AI judged does,
+        // and nothing already lined up in this run is lined up again.
+        if (own && !queued.has(seen) && seen.status === "dropped" && seen.by === "Rules") {
           touched.add(seen.n);
-          if (judge(seen, profile, day)) fresh.push(seen);
+          if (judge(seen, profile, day)) {
+            fresh.push(seen);
+            queued.add(seen);
+            droppedNow.delete(seen);
+          }
         }
-        repeats.push({ of: seen.n, source, buyer, title, change: later ? "closing date now " + deadline : "" });
+        repeats.push({ of: seen.n, source, buyer, title, change: own ? "closing date now " + deadline : later ? "this source gives a later closing date, " + deadline + ", which was not taken" : "" });
         continue;
       }
       const amount = typeof notice.value === "string" && /^\d+(\.\d+)?$/.test(notice.value.trim()) ? Number(notice.value) : notice.value;
@@ -216,9 +227,12 @@
       byKey.set(key, entry);
       if (id) byId.set(id, entry);
       touched.add(entry.n);
-      if (judge(entry, profile, day)) fresh.push(entry);
-      else count.dropped++;
+      if (judge(entry, profile, day)) {
+        fresh.push(entry);
+        queued.add(entry);
+      } else droppedNow.add(entry);
     }
+    count.dropped = droppedNow.size;
     // The limit is on how many are out to be read at once. What already waited goes first, oldest first, then what is new, best first.
     // It comes after the repeats are gone, so one buyer's hundred copies can't crowd out everything else.
     waited.sort((a, b) => a.n - b.n);

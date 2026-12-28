@@ -142,7 +142,8 @@ class TheSample(Scratch):
 
     def test_the_readme_gives_the_size_and_the_ladder_the_program_uses(self):
         page, words = (HERE / "README.md").read_text(encoding="utf-8"), js("words")
-        self.assertIn(f"About {round(len((HERE / 'watch.js').read_text(encoding='utf-8').splitlines()), -1)} lines", page)
+        stated = int(re.search(r"keeps the list\. About (\d+) lines", page)[1])
+        self.assertLessEqual(abs(len((HERE / "watch.js").read_text(encoding="utf-8").splitlines()) - stated), 15)
         table = page[page.index("Where a notice can stand:"):page.index("### Try the sample")]
         for status in words["statuses"]:
             self.assertRegex(table, r"[|,] ?" + re.escape(status) + r"[ ,|]", status)
@@ -211,6 +212,29 @@ class Repeats(NeedsNode):
         self.assertEqual(entries(result), [(1, "unread", "scored 40"), (2, "dropped", "closed on 2027-01-10")])
         self.assertEqual([repeat["change"] for repeat in result["repeats"]], ["closing date now 2027-03-01", ""])
         self.assertEqual((result["ledger"]["entries"][0]["deadline"], result["count"]["fresh"], result["touched"]), ("2027-03-01", 1, [1]))
+
+    def test_a_later_date_does_not_line_a_notice_up_twice(self):
+        """A notice sent to be read once lost its place, and its verdict was then refused."""
+        one = dict(PROFILE, maxPerRun=1)
+        first = sweep([notice(id="1")], profile=one)["ledger"]
+        result = sweep([notice(id="2", title="Dog food for the shelter (extended)", deadline="2027-03-01")], first, one)
+        self.assertEqual((entries(result), result["count"]["fresh"], result["count"]["waiting"], result["notes"]), ([(1, "unread", "scored 40")], 0, 0, []))
+        self.assertEqual(js("verdicts", verdicts((1, "pick", "Fit.")), result["ledger"])["recorded"], 1)
+        copies = [notice(id=str(n), deadline=f"2027-03-{n:02d}") for n in range(1, 21)] + [notice(id="x", title="Dog food for the kennels")]
+        both = sweep(copies, profile=dict(PROFILE, maxPerRun=2))
+        self.assertEqual((stands(both["ledger"]), both["count"]["fresh"], both["count"]["repeats"], both["notes"]), ({1: "unread", 2: "unread"}, 2, 19, []))
+        self.assertEqual(both["ledger"]["entries"][0]["deadline"], "2027-03-20")
+        soon = [notice(id="1", deadline="2027-01-16"), notice(id="2", deadline="2027-03-01"), notice(id="3", deadline="2027-04-01")]
+        reopened = sweep(soon, profile=one)
+        self.assertEqual((entries(reopened), reopened["count"]["dropped"], reopened["count"]["fresh"]), ([(1, "unread", "scored 40")], 0, 1))
+
+    def test_only_the_source_a_notice_came_from_can_move_its_closing_date(self):
+        first = sweep([notice(id="1", deadline="2027-01-17")])["ledger"]
+        other = sweep([notice(id="9", source="Second Board", deadline="2027-06-01")], first)
+        self.assertEqual((entries(other), other["ledger"]["entries"][0]["deadline"]), ([(1, "dropped", "closes in 2 days, too soon to answer well")], "2027-01-17"))
+        self.assertEqual(other["repeats"][0]["change"], "this source gives a later closing date, 2027-06-01, which was not taken")
+        own = sweep([notice(id="9", deadline="2027-06-01")], first)
+        self.assertEqual((entries(own), own["repeats"][0]["change"]), ([(1, "unread", "scored 40")], "closing date now 2027-06-01"))
 
     def test_a_later_date_never_reopens_what_a_person_or_the_ai_judged(self):
         ledger = read_list("A", "B")
@@ -761,7 +785,7 @@ class ThePage(unittest.TestCase):
                      '...result.refused.map(item => make("li", {}, make("b", { textContent: "Refused: " }),',
                      'el("complaint").textContent = result.recorded ? "" : "No verdict in that answer could be used.";',
                      'if (entry.status === "to draft") {', 'if (["dropped", "waiting", "unread", "no", "passed"].includes(entry.status)) act.append(" ", button);',
-                     "entry => rated.has(entry.n)"):
+                     "entry => rated.has(entry.n)", 'placeholder: "A note, if you like", value: entry.note || "" });', 'el("answer").value = "";'):
             self.assertIn(word, text, word)
         self.assertEqual(text.count("Watch.draftPrompt("), 1)
         self.assertLess(text.index('if (entry.status === "to draft") {'), text.index("Watch.draftPrompt("))

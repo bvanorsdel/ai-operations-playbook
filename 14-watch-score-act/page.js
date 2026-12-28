@@ -28,7 +28,8 @@
 
   function rateRow(entry) {
     const row = make("div", { className: "rate" });
-    const note = make("input", { type: "text", placeholder: "A note, if you like" });
+    // A note already given stays in the box, so changing only the rating doesn't wipe it.
+    const note = make("input", { type: "text", placeholder: "A note, if you like", value: entry.note || "" });
     note.setAttribute("aria-label", "Note on notice " + entry.n);
     for (const rating of [1, 2, 3, 4, 5]) {
       const button = make("button", { type: "button", textContent: String(rating) });
@@ -148,6 +149,8 @@
         + result.count.fresh + " to read. " + result.notes.join(" ");
       el("complaint").textContent = "";
       el("refused").replaceChildren();
+      // The last batch's answer would fit this batch's numbers and be recorded against the wrong notices.
+      el("answer").value = "";
     } catch (error) {
       el("complaint").textContent = error.message;
     }
