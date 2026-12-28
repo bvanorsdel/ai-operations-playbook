@@ -1,6 +1,6 @@
 # Security
 
-This repo holds examples and templates. Nothing in it runs as a service, and every company, message and number in the samples is made up. A security problem can still matter here, because people copy these tools into their own set-up, and three of the pages run in your browser.
+This repo holds examples and templates. Nothing in it runs as a service, and every company, message and number in the samples is made up. A security problem can still matter here, because people copy these tools into their own set-up, and several of the pages run in your browser.
 
 ## Reporting a problem
 

@@ -2,6 +2,8 @@
 
 **For:** anyone with a shared mailbox, such as support, sales replies or accounts. You need Python 3.11 or later to run it, and no code to read this page.
 
+**[Watch a recorded run](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html)** in your browser, with nothing to install. Choose any of the nine sample messages and follow it through each stage.
+
 ## The problem
 
 Two kinds of mail need a quick answer from me: support questions, and replies to sales emails. I was answering them by hand from my phone, whenever I noticed them. Most of what lands in a support mailbox isn't from a customer at all. It's receipts, automatic replies, newsletters and spam.
@@ -55,9 +57,12 @@ The pieces:
 | [`prompt.md`](prompt.md) | What the AI is told |
 | [`help.md`](help.md) | The only thing the AI knows about the business. It sees no account, order or other message |
 | [`tests/test_no_send.py`](tests/test_no_send.py) | Reads the program's code. Fails if an ordinary change adds a way to send mail, reach the network, or start more than its one command |
+| [`index.html`](index.html), [`page.js`](page.js), [`page.css`](page.css) | The page that replays one run, message by message |
+| [`recorded.js`](recorded.js) | That run, written down by [`tests/record_run.py`](tests/record_run.py) from the program itself |
 
 ### Try it
 
+- **With nothing but a browser:** [open the page](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html). It replays the run shown above. For each message it shows what arrived, what the free first stage did, the answer recorded for the AI stage and what an AI would be told, what the fixed checks did, and the draft.
 - **With nothing but Python:** open a terminal in this folder, `9-inbox-assistant`, and run the command above. The answers are recorded, so no AI is asked and nothing is spent. Run it twice, and the second run does nothing.
 - **With a real AI:** delete the `drafts` folder and the `outcomes.jsonl` file that the first run left, or the program will say "Nothing new." Then run it again without `--answers`. The program runs the command named in `rules.toml` once for each message that gets past the first stage. The one in the file starts Claude Code with every tool and connection switched off, and without your own add-ons, saved instructions or connections. Any command works if it reads the instruction and prints one answer.
 - **With your own mail:** save a few messages as `.eml` files and point the program at the folder. Change `rules.toml` and `help.md` first.
@@ -72,6 +77,7 @@ I haven't counted the drafts it wrote. I haven't measured the time it saves, or 
 
 ## What this can't do
 
+- **The page replays. It doesn't run.** It shows one run of the program on the nine sample messages, with answers I wrote by hand. You can't give it a message of your own: for that, run the program. A test fails if the page's record no longer matches what the program does. No test opens a browser, so how the page draws was checked by hand.
 - **It can't connect to a mailbox.** It reads a folder of files. The one I use is about 4,500 lines of code and 11,000 lines of tests, and most of that is the connection: permissions, notices that go missing, and mail that lands in the junk folder.
 - **The lock moves when you connect it.** Here, there is nothing to lock: the program can't reach anything. Once a program holds a key to a real mailbox, the question is what that key allows. Use a permission that can write drafts and can't send, if your mail service has one. If it doesn't, put every outside call through one piece of code with a short list of what's allowed, and test that nothing else can make one.
 - **It believes the From line.** Anyone can write any address there, so a draft can be addressed to someone who never wrote. A From line that shows more than one address, or none, gets no draft and no notice. Before you connect this to a real mailbox, use your mail service's own sender checks to decide which messages get one.
