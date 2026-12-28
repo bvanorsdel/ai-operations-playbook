@@ -198,7 +198,7 @@
         if (id) byId.set(id, seen);
         // Only the source a notice came from can move its closing date. Another source's later date is shown, not taken.
         const later = deadline && (!seen.deadline || stamp(deadline) > stamp(seen.deadline));
-        const own = later && seen.source === source;
+        const own = later && norm(seen.source) === norm(source);
         if (own) seen.deadline = deadline;
         // A notice the rules dropped, posted again with more time, gets a second look. Nothing a person or the AI judged does,
         // and nothing already lined up in this run is lined up again.
@@ -388,7 +388,7 @@
     if (ledgerFault(ledger)) throw new Error(ledgerFault(ledger));
     return ledger.entries.filter(entry => [1, 2, 3, 4, 5].includes(entry.rating)).map(entry => ({
       n: entry.n, rating: entry.rating, note: oneLine(entry.note || "", LIMITS.note), verdict: entry.verdict || "", rules: oneLine(entry.rules || "", LIMITS.reason),
-      buyer: oneLine(entry.buyer, LIMITS.title), title: oneLine(entry.title, LIMITS.title),
+      buyer: oneLine(entry.buyer, LIMITS.title), title: oneLine(entry.title, LIMITS.title), outcome: BY_HAND.includes(entry.status) ? entry.status : "",
     }));
   }
 

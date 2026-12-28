@@ -99,12 +99,18 @@ def prompts(text):
     return "\n".join(out) + "\n"
 
 
+def belongs(path):
+    """Keeps out what a computer or a run leaves lying about: hidden files, half-written files, caches and a list of someone's own."""
+    parts = path.relative_to(HERE).parts
+    return path.is_file() and not any(part.startswith((".", "__")) for part in parts) and path.suffix != ".part" and path.name not in ("ledger.js", "profile.js")
+
+
 def kit_files():
     """Every file in the starter kit, by its path inside the zip. guide.pdf is left out when it hasn't been built."""
     files = {f"watch/{name}": (HERE / name).read_bytes() for name in KIT if (HERE / name).is_file()}
     for folder in ("starter", "sample"):
         for path in sorted((HERE / folder).rglob("*")):
-            if path.is_file():
+            if belongs(path):
                 inside = path.relative_to(HERE / "starter") if folder == "starter" else path.relative_to(HERE)
                 files[f"watch/{inside.as_posix()}"] = path.read_bytes()
     return {name: data.replace(b"\r\n", b"\n") if not name.endswith(".pdf") else data for name, data in sorted(files.items())}
@@ -121,8 +127,11 @@ def zipped(files):
 def in_zip(path):
     if not path.is_file():
         return {}
-    with zipfile.ZipFile(path) as kit:
-        return {name: kit.read(name) for name in sorted(kit.namelist())}
+    try:
+        with zipfile.ZipFile(path) as kit:
+            return {name: kit.read(name) for name in sorted(kit.namelist())}
+    except zipfile.BadZipFile:
+        return {}
 
 
 def print_pdf(page, out):
@@ -138,8 +147,12 @@ def print_pdf(page, out):
                         f"--print-to-pdf={out}", page.as_uri()], check=True, capture_output=True, timeout=120)
 
 
-def mark_of(page):
-    return "guide.pdf was printed from the guide.html whose fingerprint is:\n" + hashlib.sha256(page.encode("utf-8")).hexdigest() + "\n"
+def mark_of(page, pdf):
+    """What the PDF was printed from, and the PDF's own fingerprint. The check can't read the PDF's pages. It can tell that
+    the page or its styles have changed since the printing, and that the file is the one that was printed."""
+    styles = (HERE / "guide.css").read_text(encoding="utf-8").replace("\r\n", "\n")
+    return ("guide.pdf was printed from the guide.html and guide.css whose fingerprint is:\n" + hashlib.sha256((page + styles).encode("utf-8")).hexdigest()
+            + "\nThe fingerprint of guide.pdf itself is:\n" + hashlib.sha256(pdf).hexdigest() + "\n")
 
 
 if __name__ == "__main__":
@@ -149,8 +162,9 @@ if __name__ == "__main__":
     page, asked = build(guide), prompts(guide)
     read = lambda name: (HERE / name).read_text(encoding="utf-8").replace("\r\n", "\n") if (HERE / name).is_file() else ""
     if sys.argv[1:] == ["--check"]:
-        stale = [name for name, want in (("guide.html", page), ("starter/All prompts.txt", asked), ("guide.pdf.txt", mark_of(page))) if read(name) != want]
-        if not (HERE / "guide.pdf").is_file() or "guide.pdf.txt" in stale:
+        stale = [name for name, want in (("guide.html", page), ("starter/All prompts.txt", asked)) if read(name) != want]
+        printed = (HERE / "guide.pdf").read_bytes() if (HERE / "guide.pdf").is_file() else b""
+        if not printed or read("guide.pdf.txt") != mark_of(page, printed):
             stale.append("guide.pdf (run: python build_guide.py --pdf)")
         if in_zip(HERE / "watch-starter.zip") != kit_files():
             stale.append("watch-starter.zip")
@@ -159,6 +173,6 @@ if __name__ == "__main__":
     (HERE / "starter" / "All prompts.txt").write_text(asked, encoding="utf-8", newline="\n")
     if sys.argv[1:] == ["--pdf"]:
         print_pdf(HERE / "guide.html", HERE / "guide.pdf")
-        (HERE / "guide.pdf.txt").write_text(mark_of(page), encoding="utf-8", newline="\n")
+        (HERE / "guide.pdf.txt").write_text(mark_of(page, (HERE / "guide.pdf").read_bytes()), encoding="utf-8", newline="\n")
     (HERE / "watch-starter.zip").write_bytes(zipped(kit_files()))
     print("Built: guide.html, starter/All prompts.txt, watch-starter.zip" + (", guide.pdf" if sys.argv[1:] == ["--pdf"] else "") + ".")

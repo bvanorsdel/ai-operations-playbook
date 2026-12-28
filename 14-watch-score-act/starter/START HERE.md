@@ -10,6 +10,10 @@ A small system that checks a few sources for notices worth answering, sorts them
 
 (The assistant fills this in after step 2 of the guide: my business, what I offer, and where I work.)
 
+## Where we are
+
+(The assistant keeps this up to date: the last step of the guide we finished, and what comes next.)
+
 ## Rules
 
 - I'm a beginner. Use plain words and tell me exactly what to click.
@@ -22,6 +26,7 @@ A small system that checks a few sources for notices worth answering, sorts them
 - Stop and ask before anything that costs money.
 - Don't change watch.js or run.js. If something in them seems wrong, say so and stop.
 - Never run "node run.js sample" once I have a list of my own. Never delete or move ledger.js unless a step of the guide says to.
+- When we finish a step of the guide, update "Where we are" above.
 - When I correct you or decide something, add it to "Decisions" below with the date, so I never have to say it twice.
 
 ## Decisions

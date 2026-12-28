@@ -18,7 +18,7 @@ I had a task like that. Checking by hand, I looked when I remembered to, read th
 - **Repeats are set aside before the limit.** Only so many notices are out to be read at once. Repeats go first, so one sender's hundred copies can't crowd out everything else. When the limit is reached the run says so, and what waited goes first next time.
 - **An AI reads, and its answer is checked.** A verdict the check can't use is refused, and that notice stays unread. Nothing is guessed.
 - **A person rates before anything is drafted.** A 4 or a 5 is the only thing that sends a notice on to a draft. What the rules and the AI said stays beside the rating, so you can see where they were wrong.
-- **Your ratings teach it.** What you say you want and what you rate highly turn out to be different. After a batch of ratings, your assistant writes a short rubric from them, you approve it, and the AI reads later notices with it beside your profile.
+- **Your ratings teach it.** What you say you want and what you rate highly turn out to be different. After a batch of ratings, your assistant writes a short rubric from them, you approve it, and the AI reads later notices with it beside your profile. That part is in the command-line version only.
 - **A notice only moves forward.** Rules and the AI can't undo what a person decided.
 - **It never sends.** The request for a draft tells the assistant to stop at a draft.
 - **The program fetches nothing and calls no AI.** You bring the notices and the AI's answer.
@@ -31,9 +31,9 @@ I had a task like that. Checking by hand, I looked when I remembered to, read th
 | [index.html](index.html), [page.js](page.js), [page.css](page.css) | The page where a person rates, and a place to try your own notices |
 | [run.js](run.js) | The same steps from the command line, keeping the list in `ledger.js` |
 | [guide.md](guide.md) | Ten steps for a person and their AI assistant to build their own. Also as [guide.pdf](guide.pdf) and [guide.html](guide.html) |
-| [starter/](starter/) | What makes the folder set itself up: a sheet of standing instructions the assistant reads at the start of every chat, every prompt from the guide in one text file, and the instructions for a scheduled run |
-| [watch-starter.zip](watch-starter.zip) | The starter kit: all of the above in one folder to download |
-| [build_guide.py](build_guide.py) | Builds the page, the PDF, the prompts file and the starter kit from the guide, and checks that none has fallen behind |
+| [starter/](starter/) | What the assistant starts from: a sheet of standing instructions the assistant reads at the start of every chat, every prompt from the guide in one text file, and the instructions for a scheduled run |
+| [watch-starter.zip](watch-starter.zip) | The starter kit to download: the guide, the working files, the starter files and the sample in one folder |
+| [build_guide.py](build_guide.py) | Builds the page, the PDF, the prompts file and the starter kit from the guide, and checks that none has fallen behind. For the PDF it checks fingerprints, not the pages |
 | [sample/](sample/) | A profile, three made-up notice boards, a recorded AI answer and a person's ratings |
 
 Where a notice can stand:
@@ -112,7 +112,7 @@ After that, `node run.js draft sample/profile.json 7` prints the request for a d
 
 [The guide](guide.md) has ten steps. Each one says what you need, what you get, what to say to your assistant, and how to check it worked. It opens with a section addressed to the assistant: one step at a time, the answers are the person's, and a short list of things never to do.
 
-The quickest way in is the starter kit. Unzip it, give your assistant that one folder, and paste one prompt: "I'm a beginner. Read this guide, then walk me through it one step at a time." The folder holds a sheet of standing instructions that the assistant reads at the start of every chat, so a new chat knows what the last one learned.
+The quickest way in is the starter kit. Unzip it, give your assistant that one folder, and paste the first prompt in the guide. It asks the assistant to read the guide and walk you through it one step at a time. The folder holds a sheet of standing instructions that the assistant reads at the start of every chat. It records what you've decided and which step you've reached, so a new chat can pick up where the last one stopped.
 
 You can try a small version in a browser with nothing installed. For a system that remembers and runs on a schedule, you need an assistant that can run commands on your computer.
 
@@ -147,6 +147,6 @@ I'd ask each source for "everything since my last run" from the start. A filter 
 - **The page remembers nothing.** Ratings you give on the page are gone when you reload. "Copy my ratings" gives you the ones from this visit, in the form the command line reads.
 - **The promise that nothing leaves rests on two things.** The browser's rule blocks the page's scripts from connecting in the background and blocks forms. It doesn't stop a page from moving you to another address, so the rest rests on the code: a test checks that the scripts contain no ordinary way to send, save or leave, and that the only link they make is a notice's own. That test reads the code as text, and someone set on hiding something could get past it.
 - **The rubric is only as good as its writer.** An assistant writes it from your ratings and your notes, and you approve it. The program caps its length and marks it off in the request. It can't tell whether it describes you well.
-- **The standing instructions are instructions.** The starter kit's sheet tells an assistant what never to do. The program's checks don't depend on it, and what the assistant itself does still does.
-- **No test opens a browser or reads the PDF.** The tests cover the sorting, the requests, the checks and the command line. How the page draws was checked by hand. The PDF is printed by a browser from the page, and a test fails if the guide has changed since it was printed.
-- **No person has followed the guide yet.** I had an AI assistant follow it once, playing the person as well, with made-up notices. It found fifteen problems, and I fixed them. If a step doesn't work for you, that's the guide's fault, and I'd like to know.
+- **The standing instructions are instructions.** The starter kit's sheet tells an assistant what never to do. The program's own checks hold whether or not an assistant obeys it. What the assistant does outside the program depends on it obeying.
+- **No test opens a browser or reads the PDF.** The tests cover the sorting, the requests, the checks and the command line. How the page draws was checked by hand. The PDF is printed by a browser from the page, and a test fails if the guide or its styles have changed since it was printed, or if the file isn't the one that was printed.
+- **No person has followed the guide yet.** I had an AI assistant follow it twice, playing the person as well, with made-up notices: once step by step, and once starting from the starter kit. It found about thirty problems, and I fixed them. If a step doesn't work for you, that's the guide's fault, and I'd like to know.
