@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 *.tmp
+*.part
 .venv/
 .env*
 .DS_Store

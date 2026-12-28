@@ -1,0 +1,16 @@
+# The Allergy Vet Letter
+
+The Allergy Vet Letter. A fortnightly note for clinics and the people who feed their patients.
+
+1. Undeclared chicken in a duck treat
+Quillby's Larder has recalled three batches of Duck Strips because they contain chicken that isn't on the label. For a dog on an elimination diet this matters more than it sounds: one treat can undo eight weeks of careful feeding. If a client's dog has flared up this month, ask what treats it has had.
+The company's notice is here: https://quillbyslarder.example/recalls/duck-strips
+
+2. What the draft labelling rule means in the clinic
+The Standards Board's draft would put every animal protein on the front of the pack. We think that is the single most useful change for owners of allergic dogs in a decade. The weak point is treats and toppers sold loose, which the draft does not cover.
+Read the draft: https://standardsboard.example/drafts/allergen-labels
+Our comment to the Board: https://allergyvetletter.example/comments/label-draft
+
+3. A small trial of hydrolysed diets
+A university clinic followed 41 dogs with suspected food allergy for twelve weeks on a hydrolysed soy diet. Itching scores fell in 29 of them. It is a small trial with no comparison group, and the authors say so, but it is in line with what many of us see.
+The paper: https://vetjournal.example/articles/hydrolysed-soy-trial

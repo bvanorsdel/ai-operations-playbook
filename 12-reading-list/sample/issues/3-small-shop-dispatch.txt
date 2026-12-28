@@ -1,0 +1,16 @@
+# Small Shop Dispatch
+
+SMALL SHOP DISPATCH. Practical notes for shops with fewer than ten people.
+
+COURIERS: THE CHILLED SURCHARGE IS CHANGING
+From 1 March, Wrenpost Couriers will charge its chilled surcharge per parcel and no longer per kilogram. For light, frequent boxes that is a rise, and for heavy monthly boxes it is a cut. Work out your own average before you renew.
+Wrenpost's new price list: https://wrenpost.example/prices/2027?mc_cid=77aa&mc_eid=0091
+Our worked example: https://smallshopdispatch.example/chilled-surcharge
+
+CARD FEES
+Pennyloft is raising its fee on online card payments from 1.4 to 1.6 percent in February. Shops that take more than half their sales by subscription can ask for the old rate for another year, but only if they ask before the end of January.
+Pennyloft's notice: https://pennyloft.example/fees/2027
+
+ONE IDEA: TIME YOUR REORDER REMINDER BY BAG SIZE
+A reader who sells coffee beans stopped sending reminders every four weeks and started sending them when a bag of that size usually runs out. Repeat orders rose, and so did replies saying thank you. The same idea should work for anything that gets used up at a steady rate.
+How they did it: https://smallshopdispatch.example/reorder-timing

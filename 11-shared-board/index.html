@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The browser enforces this: the page may load its own two kinds of file, scripts and styles, and its scripts may not connect anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One board for people and AI agents</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header>
+  <h1>One board for people and AI agents</h1>
+  <p>This board is drawn from <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/11-shared-board/TASKS.md">one plain text file</a> that a person and an AI agent both edit. The business, Thistle &amp; Paw, is made up. <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/11-shared-board/README.md">How it works</a>.</p>
+</header>
+<!-- For a reader that runs no scripts, such as an AI assistant asked to open this page. -->
+<noscript>
+  <p>This page shows a task file as a board with one column for each heading, and it needs scripts to do that. Each card says who must act next: a person, an AI agent, or an agent with a person approving. The page marks cards that are late, cards that break the file's own rules, and cards that disagree with the issue tracker. It only reads. To read about it instead, see <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/11-shared-board/README.md">how it works</a>.</p>
+</noscript>
+<main>
+  <div id="bar">
+    <div id="filters" role="group" aria-label="Which cards to show"></div>
+    <p id="asof"></p>
+  </div>
+  <p id="summary" aria-live="polite"></p>
+  <ul id="notices"></ul>
+  <div id="columns"></div>
+  <details id="own">
+    <summary>Use your own task file</summary>
+    <p>Paste a task file below. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. Close the tab and it's gone.</p>
+    <label for="tasks">Task file</label>
+    <textarea id="tasks" rows="12" spellcheck="false"></textarea>
+    <label for="tracker">Tracker file (optional)</label>
+    <textarea id="tracker" rows="6" spellcheck="false"></textarea>
+    <label for="today">Show it as of</label>
+    <input id="today" type="date">
+    <p id="complaint" role="alert"></p>
+    <p><button id="show" type="button">Show my board</button> <button id="reset" type="button">Back to the sample</button></p>
+  </details>
+</main>
+<script src="board.js"></script>
+<script src="sample.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
