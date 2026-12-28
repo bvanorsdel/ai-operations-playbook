@@ -6,7 +6,7 @@ Written in December 2026. It's based on sessions I ran with three analysts about
 
 ## Before you build
 
-**1. Take the client out first.** Before a document goes to an AI tool, remove what identifies the client. Decide how you'll do that before you start, and do it the same way every time.
+**1. Take the client out first.** Before a document goes to an AI tool, remove what identifies the client. Follow your firm's rule for this. If there isn't one, agree one before any document goes in, and do it the same way every time.
 
 **2. Sort what came in.** Give every document one line:
 
@@ -34,4 +34,4 @@ Look at steps 2 to 4 before you look at the model. A figure from the wrong set o
 
 ## What stays with you
 
-The AI builds. You decide what the numbers mean and what goes to a client.
+You still decide what the numbers mean, and what goes to a client.

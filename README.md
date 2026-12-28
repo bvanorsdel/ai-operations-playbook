@@ -45,7 +45,7 @@ You don't need to read any code. Each of these opens with a business problem.
 - 1,749 software changes went through the factory between February and December 2026, from 119 in March to 476 in November.
 - One cost rule was followed 27% of the time as a written note, and 99% of the time once a short script enforced it.
 - Over six weeks, 319 of the main AI reviewer's 326 judged findings were recorded as real problems. Another reviewer managed 23 of 43, so its findings get a second look. The agents doing the fixing kept that record, and nobody independent has checked it.
-- A month after about nine hours of one-to-one teaching, three analysts at a client were typically building valuation models in half the time or less. [That's what the firm told me](10-teaching-a-team/).
+- A client firm told me that, a month after about nine hours of one-to-one teaching, its three analysts were typically building valuation models in half the time or less. [I didn't count that one myself](10-teaching-a-team/).
 
 [How each of my own numbers was counted, and what it doesn't prove](notes/evidence.md). One of them surprised me: letting the AI decide more on its own did not reduce how often it asked me questions.
 
