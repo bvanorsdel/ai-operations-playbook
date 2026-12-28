@@ -9,7 +9,8 @@ process.stdin.on("end", () => {
   try {
     const started = Date.now();
     if (fn === "sweep") out = Watch.sweep(args[0], args[1], args[2], args[3]);
-    else if (fn === "prompt") out = Watch.promptFor(args[0], args[1]);
+    else if (fn === "prompt") out = Watch.promptFor(args[0], args[1], args[2]);
+    else if (fn === "lessons") out = Watch.lessons(args[0]);
     else if (fn === "verdicts") out = Watch.recordVerdicts(args[0], args[1]);
     else if (fn === "rate") out = Watch.rate(args[0], args[1]);
     else if (fn === "mark") out = Watch.mark(args[0], args[1], args[2]);

@@ -1,0 +1,2 @@
+guide.pdf was printed from the guide.html whose fingerprint is:
+3dc3e20a0a993812b3db795bc64e883ef281c9eeec5e4566159fe9669512eefe

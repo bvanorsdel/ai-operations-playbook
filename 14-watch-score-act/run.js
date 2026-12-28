@@ -3,9 +3,10 @@
    It never fetches a source and never calls an AI: you bring the notices and the AI's answer, by hand or with a pipe.
 
      node run.js sweep FOLDER PROFILE.json [--today 2027-01-15]   lists what is new, sets repeats aside, scores the rest
-     node run.js prompt PROFILE.json                              prints the request for the AI that reads them
+     node run.js prompt PROFILE.json [RUBRIC.md]                  prints the request for the AI that reads them
      node run.js read ANSWER.json                                 records the AI's verdicts
      node run.js rate RATINGS.json                                records a person's ratings
+     node run.js lessons                                          prints your ratings beside what the rules and the AI said
      node run.js draft PROFILE.json NUMBER                        prints the request for a draft reply
      node run.js mark NUMBER drafted|submitted|won|lost           records what a person did
      node run.js status                                           prints the list of everything seen
@@ -16,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const Watch = require("./watch.js");
 
-const USE = "Use: node run.js sweep FOLDER PROFILE.json [--today DATE] | prompt PROFILE.json | read ANSWER.json | rate RATINGS.json | draft PROFILE.json NUMBER | mark NUMBER STATUS | status | sample";
+const USE = "Use: node run.js sweep FOLDER PROFILE.json [--today DATE] | prompt PROFILE.json [RUBRIC.md] | read ANSWER.json | rate RATINGS.json | lessons | draft PROFILE.json NUMBER | mark NUMBER STATUS | status | sample";
 const STORE = path.join(__dirname, "ledger.js");
 const args = process.argv.slice(2);
 
@@ -176,13 +177,28 @@ if (args.includes("--help") || args.includes("-h")) {
   const profile = profileFrom(second);
   save(sweep(loadLedger(false), first, profile, day));
   saveProfile(profile);
-} else if (command === "prompt" && words.length === 2) {
-  const profile = profileFrom(first), ledger = loadLedger(true);
+} else if (command === "prompt" && (words.length === 2 || words.length === 3)) {
+  const profile = profileFrom(first), ledger = loadLedger(true), rubric = second === undefined ? "" : read(second);
   if (!ledger.entries.some(entry => entry.status === "unread")) {
     console.error("Nothing is waiting to be read.");
     process.exit(1);
   }
-  process.stdout.write(Watch.promptFor(profile, ledger) + "\n");
+  try {
+    process.stdout.write(Watch.promptFor(profile, ledger, rubric) + "\n");
+  } catch (error) {
+    fail(error.message);
+  }
+} else if (command === "lessons" && words.length === 1) {
+  const rated = Watch.lessons(loadLedger(true));
+  if (!rated.length) {
+    console.error("Nothing has been rated yet.");
+    process.exit(1);
+  }
+  console.log(plural(rated.length, "notice") + " rated so far. Highest first.");
+  for (const item of rated.sort((a, b) => b.rating - a.rating || a.n - b.n)) {
+    console.log("  RATED " + item.rating + "  n" + item.n + " " + safe(item.buyer) + ", " + safe(item.title) + "." + (item.note ? " Your note: " + safe(item.note) + "." : "")
+      + (item.verdict ? " The AI said " + item.verdict + "." : " The AI hadn't read it.") + (item.rules ? " The rules: " + safe(item.rules) + "." : ""));
+  }
 } else if (command === "read" && words.length === 2) {
   const result = recordVerdicts(loadLedger(true), read(first));
   if (!result.recorded) process.exit(1);
