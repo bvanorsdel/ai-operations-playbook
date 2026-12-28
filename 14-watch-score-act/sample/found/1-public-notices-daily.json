@@ -1,0 +1,75 @@
+{
+ "source": "Public Notices Daily",
+ "notices": [
+  {
+   "id": "PN-4471",
+   "buyer": "Riverbend Council",
+   "title": "Tender: supply of dog food to the council animal shelter, 12 months",
+   "deadline": "2027-02-12",
+   "region": "North",
+   "value": 60000,
+   "link": "https://publicnotices.example/notices/4471",
+   "text": "The council's animal shelter houses about 40 dogs. We need a supplier of complete dog food for twelve months, delivered weekly. A share of the dogs arrive with skin and stomach problems, so the range must include hypoallergenic recipes for dogs with a food allergy. Bidders must state every animal protein used."
+  },
+  {
+   "id": "PN-4480",
+   "buyer": "Midshire County Council",
+   "title": "RFP: kennel services and dog food for the police dog unit",
+   "deadline": "2027-02-20",
+   "region": "Midlands",
+   "value": 180000,
+   "link": "https://publicnotices.example/notices/4480",
+   "text": "One contract covering two things: overnight boarding in licensed kennels for up to twelve working dogs, and the supply of their dog food. Two of the dogs are on an allergy diet prescribed by the unit's vet. Bidders must be able to provide both parts."
+  },
+  {
+   "id": "PN-4502",
+   "buyer": "Riverbend Council",
+   "title": "Supply of dog food to the council animal shelter, 12 months (re-advertised)",
+   "deadline": "2027-02-12",
+   "region": "North",
+   "value": 60000,
+   "link": "https://publicnotices.example/notices/4502",
+   "text": "Re-advertised with a corrected delivery address. All other terms are unchanged."
+  },
+  {
+   "id": "PN-4466",
+   "buyer": "Port Elder Harbour Board",
+   "title": "Supply of livestock feed for the quarantine station",
+   "deadline": "2027-02-01",
+   "region": "North",
+   "value": 45000,
+   "link": "https://publicnotices.example/notices/4466",
+   "text": "Feed for cattle, sheep and working dogs held at the quarantine station. Mostly livestock feed in bulk."
+  },
+  {
+   "id": "PN-4490",
+   "buyer": "Midshire County Council",
+   "title": "Dog food for five shelters, three years",
+   "deadline": "2027-03-01",
+   "region": "Midlands",
+   "value": 900000,
+   "link": "https://publicnotices.example/notices/4490",
+   "text": "A three-year framework to supply dog food to all five county shelters, including allergen-controlled recipes. Bidders need warehousing in the county."
+  },
+  {
+   "id": "PN-4493",
+   "buyer": "Southmere Borough",
+   "title": "Hypoallergenic dog food for the borough kennels",
+   "deadline": "2027-02-10",
+   "region": "South",
+   "value": 30000,
+   "link": "https://publicnotices.example/notices/4493",
+   "text": "Monthly supply of hypoallergenic dog food for the borough's stray kennel."
+  },
+  {
+   "id": "PN-4455",
+   "buyer": "Riverbend Council",
+   "title": "Grounds maintenance for parks and verges",
+   "deadline": "2027-02-03",
+   "region": "North",
+   "value": 120000,
+   "link": "https://publicnotices.example/notices/4455",
+   "text": "Mowing, hedge cutting and litter picking across eleven parks."
+  }
+ ]
+}

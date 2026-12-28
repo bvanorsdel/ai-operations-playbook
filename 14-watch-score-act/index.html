@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The browser enforces this: the page may load its own two kinds of file, scripts and styles, and its scripts may not connect anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch, score, act</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <h1>Watch, score, act</h1>
+  <p>Rules set aside the repeats and dropped the poor fits, an AI read the rest, and now it's your turn: rate each one from 1 to 5. A 4 or a 5 means "draft a reply". <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/14-watch-score-act/README.md">How it works</a>.</p>
+  <p id="about"></p>
+  <p id="fault" role="alert"></p>
+</header>
+<!-- For a reader that runs no scripts, such as an AI assistant asked to open this page. -->
+<noscript>
+  <p>This page shows notices found on several boards, sorted for a person to rate, and it needs scripts to do that. Repeats and poor fits are dropped by rules, with the reason kept. An AI reads the rest and gives each a verdict. A person then rates each from 1 to 5, and only a 4 or a 5 goes on to be drafted. Nothing is ever sent. To read about it instead, see <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/14-watch-score-act/README.md">how it works</a>, or <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/14-watch-score-act/guide.md">the guide to building your own</a>.</p>
+</noscript>
+<main>
+  <h2 id="short-head" tabindex="-1">For you to rate</h2>
+  <p id="short-count" aria-live="polite"></p>
+  <div id="short"></div>
+  <p id="ratings-row"><button id="copy-ratings" type="button">Copy my ratings</button> <span id="copied" aria-live="polite"></span></p>
+
+  <h2>Everything seen</h2>
+  <p>Nothing is thrown away without a reason. A notice that was dropped is still here, and you can rate it anyway.</p>
+  <div id="views" role="group" aria-label="Which notices to list"></div>
+  <table>
+    <thead><tr><th scope="col">No.</th><th scope="col">Where it stands</th><th scope="col">Buyer and notice</th><th scope="col">Closes</th><th scope="col">Found on</th><th scope="col">Why</th></tr></thead>
+    <tbody id="all"></tbody>
+  </table>
+</main>
+<details id="own">
+  <summary>Use your own notices</summary>
+  <p>You need the notices as text, and any AI assistant you already use. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. You carry the request to your assistant yourself. Nothing here is kept: reload the page and it's gone.</p>
+  <label for="sells">1. What you offer, in a sentence or two</label>
+  <textarea id="sells" rows="2"></textarea>
+  <label for="want">Words a good notice would use, with commas between them</label>
+  <input id="want" type="text">
+  <label for="must">A notice must use at least one of these (leave empty for no such rule)</label>
+  <input id="must" type="text">
+  <label for="never">Drop a notice that uses any of these</label>
+  <input id="never" type="text">
+  <label for="found">2. Paste the notices. Before each one, put a line like <code>=== Buyer | Title | 2027-02-01</code>. The date is the deadline and can be left off</label>
+  <textarea id="found" rows="10" spellcheck="false"></textarea>
+  <p><button id="sweep" type="button">Sort them</button></p>
+  <p id="swept" aria-live="polite"></p>
+  <label for="request">3. Copy this into your assistant</label>
+  <textarea id="request" rows="8" readonly></textarea>
+  <p><button id="copy-request" type="button">Copy the request</button></p>
+  <label for="answer">4. Paste the assistant's answer here</label>
+  <textarea id="answer" rows="6" spellcheck="false"></textarea>
+  <p id="complaint" role="alert"></p>
+  <p><button id="record" type="button">Record the verdicts</button> <button id="reset" type="button">Back to the sample</button></p>
+  <ul id="refused"></ul>
+</details>
+<script src="watch.js"></script>
+<script src="ledger.js"></script>
+<script src="profile.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+guide.pdf was printed from the guide.html and guide.css whose fingerprint is:
+d06a229abf8197c6bc986666f12e8eedaa67c0d2c198832e392016d6cf786f04
+The fingerprint of guide.pdf itself is:
+ef6c51c9ea02d24576b19e331bb6a22293cf6e917d4cbc03d4130f72644a3a27

@@ -1,0 +1,75 @@
+{
+ "source": "Vet Buying Group",
+ "notices": [
+  {
+   "id": 7701,
+   "buyer": "Larchwood Veterinary Group",
+   "title": "Hypoallergenic dog food range for 14 clinics",
+   "deadline": "2027-02-26",
+   "region": "Midlands",
+   "value": 210000,
+   "link": "https://vetbuying.example/notices/7701",
+   "text": "Our clinics recommend an elimination diet for dogs with a suspected food allergy. We want one hypoallergenic range to stock in all 14 clinics, with a recipe sheet for vets and a plain allergen statement on every pack."
+  },
+  {
+   "id": 7702,
+   "buyer": "Harrow Vale Animal Shelter",
+   "title": "Allergy-friendly dog food, monthly delivery",
+   "deadline": "2027-01-29",
+   "region": "North",
+   "value": 24000,
+   "link": "https://vetbuying.example/notices/7702",
+   "text": "Shared from the Shelter Supply Board on behalf of the shelter's vet."
+  },
+  {
+   "id": 7688,
+   "buyer": "Larchwood Veterinary Group",
+   "title": "Canine dental chews for the waiting-room shop",
+   "deadline": "2027-01-10",
+   "region": "Midlands",
+   "value": 9000,
+   "link": "https://vetbuying.example/notices/7688",
+   "text": "Dental chews for dogs, sold at reception."
+  },
+  {
+   "id": 7705,
+   "buyer": "Ashby Moor Kennels",
+   "title": "Dog food and allergen testing for boarding kennels",
+   "deadline": "2027-02-15",
+   "region": "North",
+   "value": 30000,
+   "link": "https://vetbuying.example/notices/7705",
+   "text": "A boarding kennel with 50 runs. Owners increasingly ask for allergy-safe food. We want a supplier of dog food who can also show a lab allergen test for each recipe."
+  },
+  {
+   "id": 7709,
+   "buyer": "Elmstead Veterinary Hospital",
+   "title": "Chilled allergy diet for dogs on the in-patient ward",
+   "deadline": "2027-02-18",
+   "region": "Midlands",
+   "value": 15000,
+   "link": "https://vetbuying.example/notices/7709",
+   "text": "Small weekly orders of chilled food for dogs recovering on the ward, many of them on an allergy diet."
+  },
+  {
+   "id": 7712,
+   "buyer": "Thornbury Animal Hospital",
+   "title": "Veterinary diet, hypoallergenic, for dogs and cats",
+   "deadline": "2027-02-22",
+   "region": "North",
+   "value": 35000,
+   "link": "https://vetbuying.example/notices/7712",
+   "text": "One supplier of a hypoallergenic veterinary diet for both dogs and cats. Cat food is about half the order."
+  },
+  {
+   "id": 7715,
+   "buyer": "Wexcombe Kennels",
+   "title": "Kennel dog food, allergen-free line",
+   "deadline": "2027-02-25",
+   "region": "North",
+   "value": 20000,
+   "link": "https://vetbuying.example/notices/7715",
+   "text": "We want to add an allergen-free line of dog food for boarders with a food allergy."
+  }
+ ]
+}
