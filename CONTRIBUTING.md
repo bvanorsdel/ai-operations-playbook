@@ -19,7 +19,7 @@ You need Python 3.11 or later. The tools use only Python's standard library, so 
 python run_tests.py
 ```
 
-The board and the reading list also have tests that need [Node](https://nodejs.org). Without it those are skipped, and the run says how many.
+The browser examples also have tests that need [Node](https://nodejs.org). Without it those are skipped, and the run says how many.
 
 ## How a change lands
 

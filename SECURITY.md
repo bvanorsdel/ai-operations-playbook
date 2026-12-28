@@ -1,6 +1,6 @@
 # Security
 
-This repo holds examples and templates. Nothing in it runs as a service, and every company, message and number in the samples is made up. A security problem can still matter here, because people copy these tools into their own set-up, and two of the pages run in your browser.
+This repo holds examples and templates. Nothing in it runs as a service, and every company, message and number in the samples is made up. A security problem can still matter here, because people copy these tools into their own set-up, and three of the pages run in your browser.
 
 ## Reporting a problem
 
@@ -12,7 +12,7 @@ Tell me what you found, how I can see it happen, and what you think it puts at r
 
 - A guardrail in [2-guardrails](2-guardrails/) that lets through something its page says it stops.
 - A way to make [the inbox assistant](9-inbox-assistant/) send mail, reach the network, or act on instructions written inside a message.
-- A way to make [the board](11-shared-board/) or [the reading list](12-reading-list/) send what you paste somewhere else, or run something from pasted text.
+- A way to make one of the browser pages ([the board](11-shared-board/), [the reading list](12-reading-list/) or [watch, score, act](14-watch-score-act/)) send what you paste somewhere else, or run something from pasted text.
 - A real secret or a real person's details committed by mistake.
 
 Several pages already say where a control stops working. The inbox assistant's page, for example, says its test wouldn't catch someone who set out to hide a connection. A limit a page already states isn't a vulnerability, though I'd still like to hear of a better way to close it.
