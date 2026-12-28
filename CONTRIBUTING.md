@@ -36,6 +36,10 @@ The browser examples also have tests that need [Node](https://nodejs.org). Witho
 - **Say where it stops working.** Each example says what it doesn't do. A change that adds a control should say what the control doesn't catch.
 - **Plain words.** Many readers here lead teams and don't write code.
 
+## Three files for search engines
+
+`sitemap.xml` lists every page of [the site](https://bvanorsdel.github.io/ai-operations-playbook/), so a search engine can find them. A test fails when the list is out of date, and says how to rebuild it. `google9953a09a52bd555b.html` and `BingSiteAuth.xml` prove to Google and Bing that the site is mine. Please leave those two alone. If one goes missing, the site drops out of that search engine.
+
 ## License
 
 This repo is under the [MIT license](LICENSE). By sending a change you agree that it's offered under the same license.
