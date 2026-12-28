@@ -193,6 +193,8 @@ class Run(unittest.TestCase):
             "a full stop from another alphabet": "See kidneydiet。example for more.",
             "a numbered address": "Pay at 203.0.113.9/pay today.",
             "another address": "Write to dr.hale@kidneydiet.example.",
+            "another mailbox at our own name": "Write to billing!help@thistleandpaw.example.",
+            "the same with a percent sign": "Write to elsewhere.example%help@thistleandpaw.example.",
             "our address inside a link": "See https://kidneydiet.example/pay?to=help@thistleandpaw.example now.",
             "a link that signs in as us": "See https://help@thistleandpaw.example:x@kidneydiet.example/pay now.",
             "a phone number": "Call us on (555) 010-2030 x4.",
@@ -233,7 +235,8 @@ class Run(unittest.TestCase):
                 "We are open 9:00-17:00, and on 14 December 2026 from 10:30 - 11:30.",
                 "Choose \u201cChange ingredients.\u201d Then save. It\u2019s \u201cfine.\u201d",
                 "\u201cSkip a week.\u201d is on the page at \u201cthistleandpaw.example/orders\u201d.",
-                "See <https://thistleandpaw.example/orders> or **thistleandpaw.example/help** (or [thistleandpaw.example/help/recipes])."]
+                "See <https://thistleandpaw.example/orders> or **thistleandpaw.example/help** (or [thistleandpaw.example/help/recipes]).",
+                "Write to (help@thistleandpaw.example), <help@thistleandpaw.example>, **help@thistleandpaw.example** or \u201chelp@thistleandpaw.example\u201d."]
         for reply in kept:
             self.assertIsNone(assistant.draft_problem(reply, False, RULES), reply)
         self.assertIsNone(assistant.draft_problem("A person will decide about the refund of $40.", True, RULES))
@@ -305,6 +308,8 @@ class Run(unittest.TestCase):
         rows = self.go(rules={**RULES, "max_file_bytes": 2000})
         self.assertEqual(rows["big.eml"][1:3], ("needs your eyes", "could not be read"))
         self.assertEqual(self.asked, [])
+        # It is written down once, and a second run doesn't open it again.
+        self.assertEqual(self.go(rules={**RULES, "max_file_bytes": 2000}), {})
 
     def test_a_subject_that_would_not_pass_as_a_reply_is_replaced(self):
         mail_file(self.inbox, "a", subject="Claim your prize at kidneydiet.example/win")
@@ -374,13 +379,13 @@ class Run(unittest.TestCase):
     def test_a_file_that_cannot_be_opened_waits_and_the_rest_go_on(self):
         mail_file(self.inbox, "a-locked")
         mail_file(self.inbox, "b-good", sender="b@b.example")
-        real = Path.read_bytes
+        real = Path.open
 
-        def read(path):
+        def opened(path, *how, **more):
             if path.name == "a-locked.eml":
                 raise PermissionError("in use")
-            return real(path)
-        with mock.patch.object(Path, "read_bytes", read):
+            return real(path, *how, **more)
+        with mock.patch.object(Path, "open", opened):
             rows = self.go()
         self.assertEqual(rows["a-locked.eml"][1:3], ("needs your eyes", "could not be opened"))
         self.assertEqual(rows["b-good.eml"][1], "draft")

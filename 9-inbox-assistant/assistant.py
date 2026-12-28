@@ -38,7 +38,8 @@ CATEGORIES = {
     "automated": None,
 }
 ADDRESS = re.compile(r"[^@\s<>()\[\],;:\"]+@[^@\s<>()\[\],;:\"]+\.[^@\s<>()\[\],;:\"]+")
-EMAIL_IN_TEXT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# The whole of the part before the @, so that billing!help@ is never taken for help@.
+EMAIL_IN_TEXT = re.compile(r"[^\s@<>()\[\]{},;:\"'*]+@[\w-]+(?:\.[\w-]+)+")
 # A web address of any kind, a bare name such as shop.example, or four numbers with dots.
 LINK_IN_TEXT = re.compile(r"(?:[a-z][a-z0-9+.-]*:/{2}|www\.)\S+|\blocalhost\b\S*|[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}\b(?:/\S*)?"
                           r"|\b\d{1,3}(?:\.\d{1,3}){3}\b(?:/\S*)?")
@@ -351,7 +352,7 @@ def run(inbox, rules, ask, drafts, log):
         out = log.open("a", encoding="utf-8")
     except OSError:
         raise SystemExit("setup: the inbox folder, the drafts folder or the record can't be used")
-    budget, seen_senders, rows = {"left": rules["max_model_calls"]}, {}, []
+    budget, seen_senders, rows, limit = {"left": rules["max_model_calls"]}, {}, [], rules.get("max_file_bytes", 2000000)
     with out:
         if cut_short:
             out.write("\n")
@@ -359,7 +360,8 @@ def run(inbox, rules, ask, drafts, log):
             if not path.is_file():
                 continue
             try:
-                raw = path.read_bytes()
+                with path.open("rb") as file:
+                    raw = file.read(limit + 1)  # Never more than the limit, however big the file is.
             except OSError:  # Locked, or not ours to read. Nothing is written down, so it gets another turn.
                 rows.append((path.name, "needs your eyes", "could not be opened", notice("message", NO_DRAFT)))
                 continue
@@ -367,7 +369,7 @@ def run(inbox, rules, ask, drafts, log):
             if name in done:
                 continue
             try:
-                if len(raw) > rules.get("max_file_bytes", 2000000):
+                if len(raw) > limit:
                     raise ValueError  # Too big to be worth reading. It goes to a person like any other that can't be read.
                 outcome, category, reason, words = handle(read_message(path, raw), rules, ask, drafts, budget, seen_senders)
             except OSError:  # The message is in hand, so this is the setup: a file or folder the program needs.
