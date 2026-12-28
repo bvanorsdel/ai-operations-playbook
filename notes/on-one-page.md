@@ -10,12 +10,13 @@ AI agents write, test and review that product's code. I decide what gets built a
 
 ## What's here
 
-Nine examples and a map. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
+Ten examples and a map. Nine come from my own business and one from teaching a client's team. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
 
 For people who lead a team. None of these needs any code to read.
 
 | Example | The problem | What's in it |
 |---|---|---|
+| [Teaching a team](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/10-teaching-a-team) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts at a business valuation firm, one at a time, in about nine hours over three weeks. Most of the time went into cleaning up what clients sent in before any model was built. Includes [a one-page sheet](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/leave-behind.md) to hand to a team. The firm said its analysts' productivity doubled a month later |
 | [The inbox assistant](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/9-inbox-assistant) | Support questions and sales replies waited until I noticed them | A program that drops machine mail for free, has an AI sort the rest and write replies, and saves them as drafts for a person to send. A billing question, or a message that uses a listed word such as lawyer or refund, is marked for a person to decide. The program has no code that can send mail or reach the network, and a test fails if an ordinary change adds some |
 | [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) | Work stopped while an AI waited for answers it didn't need | Templates that split decisions into "AI decides", "AI asks" and "never", filled in for expense review and new-hire setup |
 | [Human grading](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/5-human-grading) | 296 AI-written first-contact messages all passed review and still weren't good enough | A grading page that runs on your own computer, and a check for messages that all sound the same |
@@ -54,13 +55,13 @@ Other pages:
 Read these before drawing a conclusion.
 
 - **Time or money saved.** I haven't measured time saved per change or per week, or cost per change.
-- **Anyone else's results.** All of this was built for one business, my own, and tested on my own work. The examples were published on December 23 and 24, 2026, so there are no outside users to point to yet.
+- **Anyone else's results.** All but one of these examples was built for one business, my own, and tested on my own work. The first examples were published on December 23 and 24, 2026, so there are no outside users to point to yet. The exception is [Teaching a team](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/10-teaching-a-team). Its result is what the client told me, written down about a year later.
 - **Independent checking.** The real system is private. The numbers are my own counts, and the review records were kept by the AI agents doing the fixing.
 - **The real code.** These are new versions of the ideas, written for this repo. AI agents wrote the code under my direction. All companies, messages and numbers in the samples are made up.
-- **My earlier work.** The CRM programs and the training of client teams are described on LinkedIn, and nothing here documents them.
+- **My earlier work.** The CRM programs and most of the client training are described on LinkedIn. One piece of client training is written up here. Nothing else documents them.
 
 ## What you can try
 
-- **With nothing installed:** open the [3D map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html), or copy any template from [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) or [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/7-checking-yourself). They're plain text.
+- **With nothing installed:** open the [3D map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html), hand [the one-page sheet](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/leave-behind.md) to an analyst, or copy any template from [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) or [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/7-checking-yourself). They're plain text.
 - **With Claude:** copy a skill folder into your project. [Check the request](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/6-factory-line/skills/check-the-request/SKILL.md) is one page and needs nothing else.
 - **With Python 3.11 or later:** the inbox assistant runs on nine sample messages with recorded answers, so no AI is asked and nothing is spent. The grading page and the weekly report also run on your own computer. The guardrail scripts also need Claude Code. The program that runs agents side by side and the planner need Git, the planner needs GitHub's `gh` tool, and starting real agents costs real money. Every test runs with `python run_tests.py`, and they all run again on GitHub after every change.
