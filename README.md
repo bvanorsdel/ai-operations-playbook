@@ -6,7 +6,7 @@ I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how s
 
 AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
 
-This repo holds nine examples from that work, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
+This repo holds ten examples and a map. Nine examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
 **Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
@@ -18,6 +18,7 @@ You don't need to read any code. Each of these opens with a business problem.
 
 | Start here | The problem | What you can use |
 |---|---|---|
+| [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
 | [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one |
 | [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
 | [Checking yourself](7-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
@@ -44,8 +45,9 @@ You don't need to read any code. Each of these opens with a business problem.
 - 1,749 software changes went through the factory between February and December 2026, from 119 in March to 476 in November.
 - One cost rule was followed 27% of the time as a written note, and 99% of the time once a short script enforced it.
 - Over six weeks, 319 of the main AI reviewer's 326 judged findings were recorded as real problems. Another reviewer managed 23 of 43, so its findings get a second look. The agents doing the fixing kept that record, and nobody independent has checked it.
+- A client firm told me that, a month after about nine hours of one-to-one teaching, its three analysts were typically building valuation models in half the time or less. [I didn't count that one myself](10-teaching-a-team/).
 
-[How each number was counted, and what it doesn't prove](notes/evidence.md). One of them surprised me: letting the AI decide more on its own did not reduce how often it asked me questions.
+[How each of my own numbers was counted, and what it doesn't prove](notes/evidence.md). One of them surprised me: letting the AI decide more on its own did not reduce how often it asked me questions.
 
 I haven't measured the time any of this saves. [The same page](notes/evidence.md#things-i-havent-measured) lists that and the other things I haven't measured.
 
@@ -153,6 +155,6 @@ The tools need Python 3.11 or later. The merge planner and the orchestrator also
 python run_tests.py
 ```
 
-AI agents wrote the code here under my direction. All companies, messages and numbers in the samples are made up. The real system is private, so these are new versions of its ideas, not copies of its files.
+AI agents wrote the code here under my direction. All companies, messages and numbers in the samples are made up. The client in [Teaching a team](10-teaching-a-team/) is real and isn't named. The real system is private, so these are new versions of its ideas, not copies of its files.
 
 [MIT license](LICENSE).

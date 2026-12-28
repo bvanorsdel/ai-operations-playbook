@@ -10,27 +10,28 @@ AI agents write, test and review that product's code. I decide what gets built a
 
 ## What's here
 
-Nine examples and a map. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
+Ten examples and a map. Nine come from my own business and one from teaching a client's team. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
 
 For people who lead a team. None of these needs any code to read.
 
 | Example | The problem | What's in it |
 |---|---|---|
-| [The inbox assistant](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/9-inbox-assistant) | Support questions and sales replies waited until I noticed them | A program that drops machine mail for free, has an AI sort the rest and write replies, and saves them as drafts for a person to send. A billing question, or a message that uses a listed word such as lawyer or refund, is marked for a person to decide. The program has no code that can send mail or reach the network, and a test fails if an ordinary change adds some |
-| [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) | Work stopped while an AI waited for answers it didn't need | Templates that split decisions into "AI decides", "AI asks" and "never", filled in for expense review and new-hire setup |
-| [Human grading](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/5-human-grading) | 296 AI-written first-contact messages all passed review and still weren't good enough | A grading page that runs on your own computer, and a check for messages that all sound the same |
-| [Weekly numbers](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/4-weekly-numbers) | Marketing results sat in three tools, and it was easy to give a favorite channel one more week | A one-page weekly report. An AI gathers the counts, a fixed script applies stop rules agreed in advance, and a person decides |
-| [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/7-checking-yourself) | Nobody was checking the set-up itself, or promises to follow up | A scorecard, a list of promises with dates, and a log to fill in before any rule is loosened |
-| [Everyday work](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/8-everyday-work) | AI's writing didn't sound like me, and my mail hid what mattered | A kit for teaching an AI your own voice, and a morning mail briefing that reads and sorts, and is told never to act |
+| [Teaching a team](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/README.md) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts at a business valuation firm, one at a time, in about nine hours over three weeks. Most of the time went into cleaning up what clients sent in before any model was built. Includes [a one-page sheet](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/leave-behind.md) to hand to a team. The firm said its analysts' productivity doubled a month later |
+| [The inbox assistant](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/9-inbox-assistant/README.md) | Support questions and sales replies waited until I noticed them | A program that drops machine mail for free, has an AI sort the rest and write replies, and saves them as drafts for a person to send. A billing question, or a message that uses a listed word such as lawyer or refund, is marked for a person to decide. The program has no code that can send mail or reach the network, and a test fails if an ordinary change adds some |
+| [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/1-when-ai-should-ask/README.md) | Work stopped while an AI waited for answers it didn't need | Templates that split decisions into "AI decides", "AI asks" and "never", filled in for expense review and new-hire setup |
+| [Human grading](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/5-human-grading/README.md) | 296 AI-written first-contact messages all passed review and still weren't good enough | A grading page that runs on your own computer, and a check for messages that all sound the same |
+| [Weekly numbers](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/4-weekly-numbers/README.md) | Marketing results sat in three tools, and it was easy to give a favorite channel one more week | A one-page weekly report. An AI gathers the counts, a fixed script applies stop rules agreed in advance, and a person decides |
+| [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/7-checking-yourself/README.md) | Nobody was checking the set-up itself, or promises to follow up | A scorecard, a list of promises with dates, and a log to fill in before any rule is loosened |
+| [Everyday work](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/8-everyday-work/README.md) | AI's writing didn't sound like me, and my mail hid what mattered | A kit for teaching an AI your own voice, and a morning mail briefing that reads and sorts, and is told never to act |
 
 For people who build with AI agents.
 
 | Example | The problem | What's in it |
 |---|---|---|
-| [The factory line](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/6-factory-line) | Several agents finish at once, and "finished" often isn't | Five skills, a small program that runs agents side by side and re-runs their tests itself, and a planner for the order in which changes go in |
-| [Guardrails](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/2-guardrails) | Written rules get forgotten, by people and by AI | Seven small scripts. Three can stop an action before it happens. The others send work back, keep a log or show open work. A register says why each exists and when to retire it |
-| [AI reviewing AI](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/3-ai-reviewing-ai) | The author of the work shouldn't be the only one checking it | A contract for reviewers from different AI companies, and a record of how often each one is right |
-| [System map](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/system-map) | A system with 85 parts doesn't fit in anyone's head | A 3D map of a made-up business that follows one order from the first question to the follow-up text. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html) in a browser. An assistant will see only its text |
+| [The factory line](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/6-factory-line/README.md) | Several agents finish at once, and "finished" often isn't | Five skills, a small program that runs agents side by side and re-runs their tests itself, and a planner for the order in which changes go in |
+| [Guardrails](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/2-guardrails/README.md) | Written rules get forgotten, by people and by AI | Seven small scripts. Three can stop an action before it happens. The others send work back, keep a log or show open work. A register says why each exists and when to retire it |
+| [AI reviewing AI](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/3-ai-reviewing-ai/README.md) | The author of the work shouldn't be the only one checking it | A contract for reviewers from different AI companies, and a record of how often each one is right |
+| [System map](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/system-map/README.md) | A system with 85 parts doesn't fit in anyone's head | A 3D map of a made-up business that follows one order from the first question to the follow-up text. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html) in a browser. An assistant will see only its text |
 
 Other pages:
 
@@ -53,14 +54,14 @@ Other pages:
 
 Read these before drawing a conclusion.
 
-- **Time or money saved.** I haven't measured time saved per change or per week, or cost per change.
-- **Anyone else's results.** All of this was built for one business, my own, and tested on my own work. The examples were published on December 23 and 24, 2026, so there are no outside users to point to yet.
+- **Time or money saved.** I haven't measured time saved per change or per week, or cost per change. I also haven't measured whether fewer problems reached customers.
+- **Anyone else's results.** All but one of these examples was built for one business, my own, and tested on my own work. The first examples were published on December 23 and 24, 2026, so there are no outside users to point to yet. The exception is [Teaching a team](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/README.md). Its result is what the client told me, written down about a year later.
 - **Independent checking.** The real system is private. The numbers are my own counts, and the review records were kept by the AI agents doing the fixing.
 - **The real code.** These are new versions of the ideas, written for this repo. AI agents wrote the code under my direction. All companies, messages and numbers in the samples are made up.
-- **My earlier work.** The CRM programs and the training of client teams are described on LinkedIn, and nothing here documents them.
+- **My earlier work.** The CRM programs and most of the client training are described on LinkedIn. One piece of client training is written up here. Nothing else documents them.
 
 ## What you can try
 
-- **With nothing installed:** open the [3D map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html), or copy any template from [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) or [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/7-checking-yourself). They're plain text.
-- **With Claude:** copy a skill folder into your project. [Check the request](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/6-factory-line/skills/check-the-request/SKILL.md) is one page and needs nothing else.
-- **With Python 3.11 or later:** the inbox assistant runs on nine sample messages with recorded answers, so no AI is asked and nothing is spent. The grading page and the weekly report also run on your own computer. The guardrail scripts also need Claude Code. The program that runs agents side by side and the planner need Git, the planner needs GitHub's `gh` tool, and starting real agents costs real money. Every test runs with `python run_tests.py`, and they all run again on GitHub after every change.
+- **With nothing installed:** open the [3D map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html), hand [the one-page sheet](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/leave-behind.md) to an analyst, or copy any template from [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/1-when-ai-should-ask/README.md) or [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/7-checking-yourself/README.md). They're plain text.
+- **With Claude:** copy a skill folder into `.claude/skills/` in your project. [Check the request](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/6-factory-line/skills/check-the-request/SKILL.md) is one page and needs nothing else.
+- **With Python 3.11 or later:** the inbox assistant runs on nine sample messages with recorded answers, so no AI is asked and nothing is spent. The grading page and the weekly report also run on your own computer. The guardrail hooks also need Claude Code. The program that runs agents side by side and the planner need Git, the planner needs GitHub's `gh` tool, and starting real agents costs real money. Every test runs with `python run_tests.py`, and they all run again on GitHub after every change.
