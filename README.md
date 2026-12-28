@@ -162,6 +162,10 @@ python run_tests.py
 
 Without Node, the tests of those three examples' own logic are skipped, and the run says how many.
 
+The same tests run on every change, on Linux and Windows, and nothing reaches `main` until they pass: [![Tests](https://github.com/bvanorsdel/ai-operations-playbook/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bvanorsdel/ai-operations-playbook/actions/workflows/tests.yml)
+
 AI agents wrote the code here under my direction. All companies, messages and numbers in the samples are made up. The client in [Teaching a team](10-teaching-a-team/) is real and isn't named. The real system is private, so these are new versions of its ideas, not copies of its files.
+
+Found a mistake? [Here's how to tell me](CONTRIBUTING.md). For a security problem, please [report it privately](SECURITY.md).
 
 [MIT license](LICENSE).
