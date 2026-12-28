@@ -20,7 +20,7 @@ Read START HERE.md first. Its rules apply here too. Where the two differ, this f
    - how many notices were found, dropped and read, how many are still unread, and how many are waiting
 6. Only if the sweep worked, bring last-run.txt up to date, one source at a time:
    - a source that worked and was taken in full: write the start time on its line
-   - a source cut off at the number under "The most a run may take": write the time the last notice taken was posted, so that the next run carries on from there. If the source doesn't give that time, leave its line as it is.
+   - a source cut off at the number under "The most a run may take": write the time the last notice taken was posted, so that the next run carries on from there. The next run takes that exact time again as well: asking twice is safe. If the source doesn't give that time, or every notice taken was posted at the same time, leave its line as it is and say in the first line of the shortlist that the number is too small to get past them.
    - a source that failed: leave its line as it is
    If the sweep failed, change nothing in last-run.txt. The next run then asks again for what this one missed. Asking twice is safe: a notice already on the list is set aside as a repeat.
 

@@ -8,7 +8,7 @@
   // A notice only ever moves up this ladder. Rules and the AI can't undo what a person decided.
   const RANK = { dropped: 0, waiting: 0, unread: 0, no: 1, maybe: 1, pick: 1, passed: 2, "to draft": 2, drafted: 3, submitted: 4, won: 5, lost: 5 };
   const BY_HAND = ["drafted", "submitted", "won", "lost"];
-  const LIMITS = { text: 4000, title: 200, id: 300, reason: 240, note: 300, answer: 200000, found: 5000, rubric: 3000 };
+  const LIMITS = { text: 4000, title: 200, id: 300, reason: 240, note: 300, answer: 200000, found: 5000, rubric: 3000, match: 2000 };
   // A label in front of a title, and a status after it, say nothing about which notice it is.
   const LABEL = /^(tender|rfp|rfq|itt|notice|invitation to tender|request for (proposals?|quotations?))\s*[:\-]\s*/;
   const TAIL = /[\s,(\-]*\(?\s*(deadline )?(re-?advertised|re-?issued|extended|amended|updated)( notice)?\s*\)?\s*$/;
@@ -188,7 +188,8 @@
       const source = typeof notice.source === "string" && oneLine(notice.source, 80) ? oneLine(notice.source, 80) : "Unnamed source";
       const number = ["string", "number"].includes(typeof notice.id) ? oneLine(notice.id, LIMITS.id + 1) : "";
       const id = number && number.length <= LIMITS.id ? source + ":" + number : "";
-      const key = matchKey(buyer, title), deadline = dateOf(notice.deadline);
+      // Two notices are compared on far more of the buyer and title than is shown, so a long shared opening doesn't make them one.
+      const key = matchKey(oneLine(notice.buyer, LIMITS.match), oneLine(notice.title, LIMITS.match)), deadline = dateOf(notice.deadline);
       // A source's number counts only with the same buyer. A source may number each day's notices from 1.
       const numbered = id && byId.get(id);
       const seen = byKey.get(key) || (numbered && buyerKey(numbered.buyer) === buyerKey(buyer) ? numbered : null);
