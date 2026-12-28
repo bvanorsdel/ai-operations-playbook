@@ -1,0 +1,38 @@
+# The settings a business changes. The program reads nothing else about you.
+
+support_address = "help@thistleandpaw.example"
+
+# Mail from these domains is ours, and is never answered.
+our_domains = ["thistleandpaw.example"]
+
+# The only places a draft may point to, as plain pages with no question mark. A draft
+# with any other link, any other email address, or seven or more digits in a row
+# (with or without spaces, commas or dashes, which is how a phone number looks) is thrown
+# away, never trimmed.
+allowed_links = ["thistleandpaw.example/help", "thistleandpaw.example/orders"]
+
+# The page of public help text the AI may draw on. It sees nothing else about a customer.
+help_file = "help.md"
+
+# Spending. Strangers decide how much mail arrives, so they mustn't decide the bill.
+max_model_calls = 20        # in one run. The rest wait for the next run.
+max_per_sender = 5          # in one run. The rest wait for the next run.
+max_message_chars = 12000   # a longer message goes to a person unread by the AI
+max_file_bytes = 2000000    # a bigger file goes to a person unopened
+max_reply_chars = 1500
+
+# A message that uses one of these, or a money word or sign from the list below, is marked
+# "you decide", whatever the AI said. If the AI called it junk, a person looks at it.
+decide_words = ["lawyer", "attorney", "lawsuit", "legal action", "regulator", "delete my data",
+                "delete my account", "data breach", "vulnerabilit", "hacked", "chargeback"]
+
+# A draft that uses one of these, or the sign of any currency, without being marked
+# "you decide" is thrown away. They are the starts of words: "waiv" covers waive and waiving.
+money_words = ["refund", "reimburs", "repay", "repaid", "compensat", "waiv", "money back", "moneyback", "credit"]
+
+# The command that asks the AI. It gets the prompt on standard input and must print one
+# JSON object. Give it a model with no tools: this one starts Claude Code with every
+# tool and every connection switched off, and without your own add-ons, saved
+# instructions or connections. Your choice of model still applies.
+model_command = ["claude", "-p", "--safe-mode", "--tools", "", "--strict-mcp-config"]
+model_timeout_seconds = 120

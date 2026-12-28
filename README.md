@@ -6,7 +6,7 @@ I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how s
 
 AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
 
-This repo holds eight examples from that work, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
+This repo holds nine examples from that work, and a map, rewritten so other teams can use them. Each one starts with a problem and ends with what I would do differently.
 
 **Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
@@ -18,6 +18,7 @@ You don't need to read any code. Each of these opens with a business problem.
 
 | Start here | The problem | What you can use |
 |---|---|---|
+| [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one |
 | [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
 | [Checking yourself](7-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
 | [Human grading](5-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, and the check I was missing |

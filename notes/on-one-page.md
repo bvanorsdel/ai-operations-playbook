@@ -10,12 +10,13 @@ AI agents write, test and review that product's code. I decide what gets built a
 
 ## What's here
 
-Eight examples and a map. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
+Nine examples and a map. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
 
 For people who lead a team. None of these needs any code to read.
 
 | Example | The problem | What's in it |
 |---|---|---|
+| [The inbox assistant](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/9-inbox-assistant) | Support questions and sales replies waited until I noticed them | A program that drops machine mail for free, has an AI sort the rest and write replies, and saves them as drafts for a person to send. A billing question, or a message that uses a listed word such as lawyer or refund, is marked for a person to decide. The program has no code that can send mail or reach the network, and a test fails if an ordinary change adds some |
 | [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) | Work stopped while an AI waited for answers it didn't need | Templates that split decisions into "AI decides", "AI asks" and "never", filled in for expense review and new-hire setup |
 | [Human grading](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/5-human-grading) | 296 AI-written first-contact messages all passed review and still weren't good enough | A grading page that runs on your own computer, and a check for messages that all sound the same |
 | [Weekly numbers](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/4-weekly-numbers) | Marketing results sat in three tools, and it was easy to give a favorite channel one more week | A one-page weekly report. An AI gathers the counts, a fixed script applies stop rules agreed in advance, and a person decides |
@@ -62,4 +63,4 @@ Read these before drawing a conclusion.
 
 - **With nothing installed:** open the [3D map](https://bvanorsdel.github.io/ai-operations-playbook/system-map/index.html), or copy any template from [When AI should ask](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/1-when-ai-should-ask) or [Checking yourself](https://github.com/bvanorsdel/ai-operations-playbook/tree/main/7-checking-yourself). They're plain text.
 - **With Claude:** copy a skill folder into your project. [Check the request](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/6-factory-line/skills/check-the-request/SKILL.md) is one page and needs nothing else.
-- **With Python 3.11 or later:** the grading page and the weekly report run on your own computer. The guardrail scripts also need Claude Code. The program that runs agents side by side and the planner need Git, the planner needs GitHub's `gh` tool, and starting real agents costs real money. Every test runs with `python run_tests.py`, and they all run again on GitHub after every change.
+- **With Python 3.11 or later:** the inbox assistant runs on nine sample messages with recorded answers, so no AI is asked and nothing is spent. The grading page and the weekly report also run on your own computer. The guardrail scripts also need Claude Code. The program that runs agents side by side and the planner need Git, the planner needs GitHub's `gh` tool, and starting real agents costs real money. Every test runs with `python run_tests.py`, and they all run again on GitHub after every change.
