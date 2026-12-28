@@ -14,7 +14,7 @@ Rules for the reply:
 
 - Use only what the help text below says. If it doesn't cover the question, say a person will follow up. Don't guess.
 - Promise nothing about money, dates or outcomes. When "you_decide" is true, acknowledge the message and say a person will answer.
-- Include no links except pages under thistleandpaw.example/help or thistleandpaw.example/orders, no email address except {support_address}, and no phone numbers.
+- Include no links except plain pages under {links}, no email address except {support_address}, and no phone numbers.
 - Write dates in words, such as 14 December. Leave out order numbers and account numbers.
 - Don't repeat personal details from the message.
 

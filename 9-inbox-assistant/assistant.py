@@ -95,25 +95,34 @@ def key(raw):
 
 def sender_of(message):
     """The one address the From line gives, or nothing. A line that shows two could name the wrong person."""
-    lines = message.get_all("From") or []
-    if len(lines) != 1 or len(lines[0].addresses) != 1:
+    # The line as it was sent. The mail library tidies what it hands back, and not the same way in every version.
+    lines = [str(value) for name, value in message.raw_items() if name.casefold() == "from"]
+    if len(lines) != 1:
         return ""
-    # The line as it was sent, since the mail library tidies what it hands back.
-    found, written = lines[0].addresses[0].addr_spec, [value for name, value in message.raw_items() if name.casefold() == "from"][0]
-    shown = {address.casefold() for address in ADDRESS.findall(written + " " + str(lines[0]))}
-    inside = re.fullmatch(r"[^<>]*<([^<>]*)>\s*", written) or re.fullmatch(r"\s*(\S+)\s*(?:\([^()@]*\))?\s*", written)
-    if ADDRESS.fullmatch(found) and inside and inside[1].strip().casefold() == found.casefold() and shown == {found.casefold()}:
-        return found
-    return ""
+    written, note = " ".join(lines[0].split()), r"\s*(?:\([^()@]*\))?\s*"
+    inside = re.fullmatch(r"[^<>]*<([^<>]*)>" + note, written) or re.fullmatch(r"\s*(\S+)" + note, written)
+    found = inside[1].strip() if inside else ""
+    # The library's reading is added so that an address hidden in a coded name counts as a second one.
+    shown = {address.casefold() for address in ADDRESS.findall(written + " " + str(message["From"]))}
+    return found if ADDRESS.fullmatch(found) and shown == {found.casefold()} else ""
+
+
+def text_parts(part):
+    """Every part that is text, leaving out attachments and anything inside an attached message."""
+    if part.get_content_disposition() == "attachment" or part.get_content_maintype() == "message":
+        return
+    if part.is_multipart():
+        for inner in part.iter_parts():
+            yield from text_parts(inner)
+    elif part.get_content_maintype() == "text":
+        yield part
 
 
 def read_message(path, raw=None):
     raw = Path(path).read_bytes() if raw is None else raw
     message = message_from_bytes(raw, policy=policy.default)
     sender, readable, every = sender_of(message), [], []
-    for part in message.walk():
-        if part.get_content_maintype() != "text" or part.get_content_disposition() == "attachment":
-            continue
+    for part in text_parts(message):
         words = part.get_content()
         if not isinstance(words, str):
             continue
@@ -122,7 +131,7 @@ def read_message(path, raw=None):
             readable.append(words)
             every.append(words)
         else:  # A web page: read it with its formatting taken out, once as gaps and once as nothing.
-            every += [html.unescape(re.sub(r"<[^>]*>", gap, words)) for gap in (" ", "")]
+            every += [html.unescape(re.sub(r"<[^<>]*>", gap, words)) for gap in (" ", "")]
     subject = storable(" ".join(str(message.get("Subject", "")).split()))
     return {
         "file": Path(path).name,
@@ -160,12 +169,12 @@ def build_prompt(mail, rules):
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     template = (HERE / "prompt.md").read_text(encoding="utf-8")
-    help_text = (HERE / rules.get("help_file", "help.md")).read_text(encoding="utf-8")
-    return (template.replace("{support_address}", rules["support_address"])
-            .replace("{categories}", ", ".join(CATEGORIES))
-            .replace("{help}", help_text)
-            .replace("{subject}", safe(mail["subject"]))
-            .replace("{message}", safe(mail["text"])))
+    values = {"support_address": rules["support_address"], "categories": ", ".join(CATEGORIES),
+              "links": " or ".join(rules["allowed_links"]) or "none at all",
+              "help": (HERE / rules.get("help_file", "help.md")).read_text(encoding="utf-8"),
+              "subject": safe(mail["subject"]), "message": safe(mail["text"])}
+    # One pass, so a name in curly brackets inside the message is never filled in a second time.
+    return re.sub(r"\{(" + "|".join(values) + r")\}", lambda name: values[name[1]], template)
 
 
 def ask_command(prompt, rules):
@@ -235,6 +244,8 @@ def draft_problem(reply, you_decide, rules):
     for address in EMAIL_IN_TEXT.findall(text):
         if address != plain(rules["support_address"]):
             return "an email address that isn't ours"
+    if re.search(r"(?:[a-z][a-z0-9+.-]*:/{2}|www\.)\S*@", text):
+        return "a link that isn't on the list"  # An address inside a link can hide where the link goes.
     for link in LINK_IN_TEXT.findall(EMAIL_IN_TEXT.sub(" ", text)):
         if not allowed_link(link, rules):
             return "a link that isn't on the list"
@@ -259,7 +270,8 @@ def write_draft(mail, reply, label, decide, rules, folder):
     draft = EmailMessage()
     draft["From"] = rules["support_address"]
     draft["To"] = mail["sender"]  # Never the Reply-To line: a stranger wrote that.
-    draft["Subject"] = "Re: " + (mail["subject"] or "your message")
+    # The subject is a stranger's words too. If it wouldn't pass as a reply, the draft gets a plain one.
+    draft["Subject"] = "Re: " + ("your message" if draft_problem(mail["subject"], True, rules) else mail["subject"])
     if MESSAGE_ID.fullmatch(mail["id"]):
         draft["In-Reply-To"] = mail["id"]
         draft["References"] = mail["id"]
@@ -353,6 +365,8 @@ def run(inbox, rules, ask, drafts, log):
             if name in done:
                 continue
             try:
+                if len(raw) > rules.get("max_file_bytes", 2000000):
+                    raise ValueError  # Too big to be worth reading. It goes to a person like any other that can't be read.
                 outcome, category, reason, words = handle(read_message(path, raw), rules, ask, drafts, budget, seen_senders)
             except OSError:  # The message is in hand, so this is the setup: a file or folder the program needs.
                 raise SystemExit("setup: the prompt, the help text or the drafts folder can't be used")

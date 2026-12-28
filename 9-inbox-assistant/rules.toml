@@ -18,6 +18,7 @@ help_file = "help.md"
 max_model_calls = 20        # in one run. The rest wait for the next run.
 max_per_sender = 5          # in one run. The rest wait for the next run.
 max_message_chars = 12000   # a longer message goes to a person unread by the AI
+max_file_bytes = 2000000    # a bigger file goes to a person unopened
 max_reply_chars = 1500
 
 # A message that uses one of these, or a money word or sign from the list below, is marked
