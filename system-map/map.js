@@ -332,6 +332,6 @@
   /* The 3D library arrives after the page. Until then, and if it never comes, the panel does the job. */
   addEventListener("load", () => {
     try { scene3d = start3d(); if (litParts) scene3d.look([...litParts]); }
-    catch (error) { console.error(error); el("view").hidden = true; el("help").hidden = true; el("broken").hidden = false; }
+    catch (error) { console.error(error); el("view").hidden = true; el("help").hidden = true; el("broken").textContent = "The 3D model couldn't start in this browser. The guided walks and the list of parts still work."; el("broken").hidden = false; }
   });
 })();

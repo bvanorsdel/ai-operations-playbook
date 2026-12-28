@@ -78,6 +78,19 @@ class MapData(unittest.TestCase):
         front = (HERE.parent / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"{len(self.floor_of)} parts: {len(self.floor_of) - outside} on six floors, and {outside} outside", front)
 
+    def test_a_reader_without_scripts_gets_the_same_counts(self):
+        outside = len(self.map["outside"])
+        page = (HERE / "index.html").read_text(encoding="utf-8")
+        plain = re.search(r"<noscript>(.*?)</noscript>", page, re.S)[1]
+        self.assertIn(f"{len(self.floor_of)} parts: {len(self.floor_of) - outside} on six floors, and {outside} outside", plain)
+
+    def test_the_page_only_says_it_failed_when_it_has(self):
+        """A reader that ignores `hidden`, such as an AI assistant, would take the message as true."""
+        page = (HERE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="broken" hidden></p>', page)
+        self.assertNotIn("couldn't", page)
+        self.assertIn("The 3D model couldn't start in this browser.", (HERE / "map.js").read_text(encoding="utf-8"))
+
     def test_front_page_counts_are_true(self):
         readme = (HERE / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"{len(self.floor_of)} parts and {len(self.links)} connections", readme)
