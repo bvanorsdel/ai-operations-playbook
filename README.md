@@ -2,11 +2,11 @@
 
 I help companies use AI for real work. This repo shows how I do it in my own business: the tools I build, and the controls that catch mistakes.
 
-I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to live with the change. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded a B2B software product that does the research a salesperson would otherwise do by hand before a call.
+I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to live with the change. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded [SalesBriefAI](https://salesbriefai.com), a B2B software product that does the research a salesperson would otherwise do by hand before a call.
 
 AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
 
-This repo holds twelve examples and a map. Eleven examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
+This repo holds thirteen examples and a map. Twelve examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
 **Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Two of the tools run in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
@@ -18,6 +18,7 @@ You don't need to read any code. Each of these opens with a business problem.
 
 | Start here | The problem | What you can use |
 |---|---|---|
+| [One process, start to finish](13-process-to-product/) | Research before a sales call was slow, and on a full day it got skipped | How that job became a product, step by step: what an AI does, what plain code checks, and where a person decides |
 | [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
 | [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one |
 | [One board for people and AI](11-shared-board/) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and paste in your own |
@@ -47,6 +48,7 @@ You don't need to read any code. Each of these opens with a business problem.
 - 1,749 software changes went through the factory between February and December 2026, from 119 in March to 476 in November.
 - One cost rule was followed 27% of the time as a written note, and 99% of the time once a short script enforced it.
 - Over six weeks, 319 of the main AI reviewer's 326 judged findings were recorded as real problems. Another reviewer managed 23 of 43, so its findings get a second look. The agents doing the fixing kept that record, and nobody independent has checked it.
+- I had the product's briefings scored, found that fewer than half of their facts were backed by a source, and rebuilt the research. Run the same day for the same twelve prospects, the old version scored 35% and the rebuilt one 86%. It's now 96%, partly thanks to a newer AI model. AI models did the scoring. [The whole process is here](13-process-to-product/).
 - A client firm told me that, a month after about nine hours of one-to-one teaching, its three analysts were typically building valuation models in half the time or less. [I didn't count that one myself](10-teaching-a-team/).
 
 [How each of my own numbers was counted, and what it doesn't prove](notes/evidence.md). One of them surprised me: letting the AI decide more on its own did not reduce how often it asked me questions.
