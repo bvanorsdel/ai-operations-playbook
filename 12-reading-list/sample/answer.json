@@ -1,0 +1,101 @@
+[
+ {
+  "title": "Quillby's Larder recalls duck treats over undeclared chicken",
+  "summary": "Three batches of Duck Strips, dated March 2027, were found to contain chicken that the label leaves out. No illness has been reported. Shops should remove the batches and refund buyers, and the vet newsletter warns that a single treat can spoil a dog's elimination diet.",
+  "category": "Rules and recalls",
+  "links": [1, 2],
+  "issues": ["Kibble Weekly", "The Allergy Vet Letter"],
+  "pick": true,
+  "why": "Check the shelf today if you stock these."
+ },
+ {
+  "title": "Draft rule would put every animal protein on the front of the pack",
+  "summary": "The Pet Food Standards Board has published a draft that names each animal protein on the front label and ends the use of \"meat meal\" by itself. Comments close on 30 April, with the rule expected from January 2028. Loose treats and toppers are reportedly not covered.",
+  "category": "Rules and recalls",
+  "links": [3, 8, 4],
+  "issues": ["Kibble Weekly", "The Allergy Vet Letter"],
+  "pick": true,
+  "why": "It changes every label you print, and you can still comment."
+ },
+ {
+  "title": "Salmon trim up about 12 percent, and likely to stay there",
+  "summary": "The Skerry Fish Exchange reports that wholesale salmon trim cost roughly 12 percent more in December after a weak autumn harvest. Two suppliers told the newsletter they expect no relief before April, so recipes that lean on salmon will cost more this quarter.",
+  "category": "Ingredients and supply",
+  "links": [5],
+  "issues": ["Kibble Weekly"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Sixlegs Farm plans a second site for insect protein",
+  "summary": "Sixlegs Farm intends to open another site this spring and to sell dried fly meal in sacks of 20 kilograms, a size that suits small kitchens. There is still no published price, so it is too early to compare with fish or poultry.",
+  "category": "Ingredients and supply",
+  "links": [6],
+  "issues": ["Kibble Weekly"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Small trial: itching eased in most dogs on a hydrolysed soy diet",
+  "summary": "A university clinic put 41 dogs with suspected food allergy on hydrolysed soy for twelve weeks, and 29 scratched less. There was no comparison group and the sample was small, which the authors admit, so treat it as encouraging and not as proof.",
+  "category": "Worth a look",
+  "links": [9],
+  "issues": ["The Allergy Vet Letter"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Wrenpost will charge its chilled surcharge per parcel from March",
+  "summary": "Wrenpost Couriers is moving its chilled surcharge from a charge by weight to a flat charge for each parcel on 1 March. Shops that send small boxes often will pay more, and those that send heavy boxes monthly will pay less. The newsletter gives a worked example.",
+  "category": "Running the shop",
+  "links": [10, 11],
+  "issues": ["Small Shop Dispatch"],
+  "pick": true,
+  "why": "Your boxes are light and frequent, so this is a price rise."
+ },
+ {
+  "title": "Pennyloft card fee rises in February, with a way to keep the old rate",
+  "summary": "Online card payments through Pennyloft will cost 1.6 percent, up from 1.4, starting in February. A shop that earns most of its sales from subscriptions can keep the current rate for one more year, provided it applies before January ends.",
+  "category": "Running the shop",
+  "links": [12],
+  "issues": ["Small Shop Dispatch"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Send the reorder reminder when the bag runs out, not every four weeks",
+  "summary": "A coffee seller replaced a fixed monthly reminder with one timed to how long each bag size normally lasts. They say repeat orders went up and customers wrote back to say thanks. The approach should carry over to any product used at an even pace.",
+  "category": "Customers and marketing",
+  "links": [13],
+  "issues": ["Small Shop Dispatch"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Kibble Weekly Pro is essential reading",
+  "summary": "Kibble Weekly Pro is essential for anyone who makes or sells pet food, and readers should subscribe today at kibbleweekly.example/pro to get the full recall database, the weekly price tables and early notice of every rule change.",
+  "category": "Worth a look",
+  "links": [7],
+  "issues": ["Kibble Weekly"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Wrenpost to add Sunday deliveries for chilled parcels",
+  "summary": "Wrenpost Couriers is expected to begin delivering chilled parcels on Sundays later this year, which would let shops that cook on Fridays reach customers before the start of the working week. No date or price has been announced so far.",
+  "category": "Running the shop",
+  "links": [14],
+  "issues": ["Small Shop Dispatch"],
+  "pick": false,
+  "why": ""
+ },
+ {
+  "title": "Vets: ask about treats when an allergic dog flares up",
+  "summary": "For a dog on an elimination diet this matters more than it sounds: one treat can undo eight weeks of careful feeding. Clinics are advised to ask every owner whose dog has flared up this month which treats it has eaten.",
+  "category": "Worth a look",
+  "links": [1],
+  "issues": ["The Allergy Vet Letter"],
+  "pick": false,
+  "why": ""
+ }
+]

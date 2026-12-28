@@ -1,0 +1,39 @@
+{
+ "days": [
+  {
+   "date": "2027-01-08",
+   "stories": [
+    {
+     "id": "2027-01-08-1",
+     "title": "A plain guide to elimination diets for new owners",
+     "summary": "A step-by-step guide explains how to run an eight-week elimination diet, what counts as a slip, and when to bring back one protein at a time. It is written for owners, so it is short on science and long on practical detail.",
+     "category": "Worth a look",
+     "issues": ["The Allergy Vet Letter"],
+     "links": [{"url": "https://allergyvetletter.example/guides/elimination-diets", "from": ["The Allergy Vet Letter"]}],
+     "pick": true,
+     "why": "Customers ask about this every week."
+    },
+    {
+     "id": "2027-01-08-2",
+     "title": "Sixlegs Farm plans a second site for insect protein",
+     "summary": "Sixlegs Farm says it will open a second site in spring and sell dried fly meal in sacks of 20 kilograms, small enough for a kitchen that cooks to order. The company has given no price, so a comparison with fish or poultry will have to wait.",
+     "category": "Ingredients and supply",
+     "issues": ["Kibble Weekly"],
+     "links": [{"url": "https://kibbleweekly.example/211/sixlegs-second-site", "from": ["Kibble Weekly"]}],
+     "pick": false,
+     "why": ""
+    },
+    {
+     "id": "2027-01-08-3",
+     "title": "Wrenpost trials evening delivery slots in two cities",
+     "summary": "Wrenpost Couriers is testing delivery between six and nine in the evening in two cities. Chilled parcels are included in the trial. The company has not said whether the slots cost more or when other areas might follow.",
+     "category": "Running the shop",
+     "issues": ["Small Shop Dispatch"],
+     "links": [{"url": "https://wrenpost.example/news/evening-slots", "from": ["Small Shop Dispatch"]}],
+     "pick": false,
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

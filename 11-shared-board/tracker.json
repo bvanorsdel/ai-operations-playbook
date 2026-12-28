@@ -1,0 +1,15 @@
+{
+  "exported": "2027-01-14",
+  "closed": ["Done", "Canceled", "Duplicate"],
+  "issues": {
+    "TP-31": "Done",
+    "TP-33": "In progress",
+    "TP-35": "In review",
+    "TP-36": "In progress",
+    "TP-38": "In progress",
+    "TP-39": "Todo",
+    "TP-40": "Done",
+    "TP-41": "In review",
+    "TP-44": "Todo"
+  }
+}
