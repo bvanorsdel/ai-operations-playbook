@@ -4,18 +4,19 @@ This page is for people short on time, and for AI assistants asked to read the r
 
 ## Who wrote it
 
-I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to use the result. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded a B2B software product that does a salesperson's research before a call.
+I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to use the result. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded SalesBriefAI (https://salesbriefai.com), a B2B software product that does a salesperson's research before a call.
 
 AI agents write, test and review that product's code. I decide what gets built and what reaches customers. I don't read code line by line, so I built ways to trust the work without doing so. More about me: https://www.linkedin.com/in/billvanorsdel
 
 ## What's here
 
-Twelve examples and a map. Eleven come from my own business and one from teaching a client's team. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
+Thirteen examples and a map. Twelve come from my own business and one from teaching a client's team. Each example is a short page that gives the problem, the decision, how it works, what changed, and what I'd do differently.
 
 For people who lead a team. None of these needs any code to read.
 
 | Example | The problem | What's in it |
 |---|---|---|
+| [One process, start to finish](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/13-process-to-product/README.md) | Research before a sales call was slow, and on a full day it got skipped | How that job became the product, SalesBriefAI, step by step. An AI researches and writes with two abilities only, searching and reading. Plain code checks each fact against the page it came from, a second AI reads the result against its sources, and a person decides the ones the checks hold back. The product writes a first-contact message and never sends one |
 | [Teaching a team](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/README.md) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts at a business valuation firm, one at a time, in about nine hours over three weeks. Most of the time went into cleaning up what clients sent in before any model was built. Includes [a one-page sheet](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/10-teaching-a-team/leave-behind.md) to hand to a team. The firm said its analysts' productivity doubled a month later |
 | [The inbox assistant](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/9-inbox-assistant/README.md) | Support questions and sales replies waited until I noticed them | A program that drops machine mail for free, has an AI sort the rest and write replies, and saves them as drafts for a person to send. A billing question, or a message that uses a listed word such as lawyer or refund, is marked for a person to decide. The program has no code that can send mail or reach the network, and a test fails if an ordinary change adds some |
 | [One board for people and AI](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/11-shared-board/README.md) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file that a person and an AI agent both edit. Each card says who must act: a person, an agent, or an agent with a person approving. It flags cards that break the file's rules or disagree with the issue tracker, reports any line it doesn't understand, and never ticks a card itself. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) in a browser and paste in your own file. The page only reads, and it has no code that sends what you paste |
@@ -48,6 +49,7 @@ Other pages:
 - One cost rule was followed 27% of the time as a written note, and 99% of the time once a short script enforced it.
 - Over six weeks, 319 of the main AI reviewer's 326 judged findings were recorded as real problems. Another reviewer managed 23 of 43, so its findings get a second look.
 - In September I found I had accepted the AI's recommendation 91% of the time in review sessions, so decisions that are cheap to undo stopped waiting for me. A wider recount gave 775 of 871 (89%). The change did not reduce how often the AI asks me questions.
+- The product's briefings were scored, and fewer than half of their facts were backed by a source, so the research was rebuilt. Run the same day for the same twelve prospects, the old version scored 35% and the rebuilt one 86%. It's now 96%, partly thanks to a newer AI model. AI models did the scoring, on test orders. [The whole process](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/13-process-to-product/README.md).
 - 296 AI-written first-contact messages were graded by hand. All passed, and 287 used one of a few stock phrases, or something close to one. The score had missed that.
 
 [How each number was counted, and what it doesn't prove](https://github.com/bvanorsdel/ai-operations-playbook/blob/main/notes/evidence.md).
