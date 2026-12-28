@@ -1,4 +1,7 @@
-"""The one-page summary is what an assistant reads first, so it mustn't point at pages that are gone or leave an example out."""
+"""The one-page summary is what an assistant reads first, so it mustn't point at pages that are gone or leave an example out.
+
+Every example is linked by its page (/blob/), never its folder (/tree/). GitHub asks AI assistants not to open folder addresses.
+"""
 import re
 import unittest
 from pathlib import Path
@@ -23,16 +26,16 @@ class OnePage(unittest.TestCase):
                 path = address[len(SITE):]
             else:
                 kind, _, path = address[len(REPO):].lstrip("/").partition("/main")
-                self.assertIn(kind, ("blob", "tree"), address)
+                self.assertEqual(kind, "blob", address)
             target = ROOT / path.lstrip("/")
-            self.assertTrue(target.is_dir() if "/tree/" in address else target.is_file(), address)
+            self.assertTrue(target.is_file(), address)
 
     def test_no_link_depends_on_where_the_page_is_read(self):
         relative = [link for link in re.findall(r"\]\(([^)]+)\)", PAGE) if not link.startswith("https://")]
         self.assertEqual(relative, [])
 
     def test_every_example_and_page_is_named(self):
-        wanted = [f"{REPO}/tree/main/{folder.name}" for folder in ROOT.iterdir()
+        wanted = [f"{REPO}/blob/main/{folder.name}/README.md" for folder in ROOT.iterdir()
                   if folder.is_dir() and (folder.name[0].isdigit() or folder.name == "system-map")]
         wanted += [f"{REPO}/blob/main/{page.relative_to(ROOT).as_posix()}"
                    for folder in ("notes", "tools") for page in sorted((ROOT / folder).glob("*.md"))
