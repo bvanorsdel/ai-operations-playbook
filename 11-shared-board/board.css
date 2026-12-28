@@ -20,15 +20,16 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--ground); bord
 button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--agent); outline-offset: 2px; }
 #asof { margin: 0; }
 #summary { font-weight: 600; margin: 12px 0 4px; }
-#notices { margin: 0 0 8px; padding-left: 20px; color: var(--warn); }
+#notices { margin: 0 0 8px; padding-left: 20px; color: var(--warn); overflow-wrap: anywhere; }
+#notices .problem { color: var(--bad); }
 #columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 12px; align-items: start; }
 .column h2 { font-size: 1rem; margin: 6px 0 8px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.card { overflow-wrap: anywhere; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
 .card.ticked h3 { text-decoration: line-through; color: var(--soft); }
 .card h3 { margin: 0 0 6px; font-size: 1rem; }
 .card p { margin: 6px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.chip { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.chip { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; }
 .chip.owner-person { color: var(--person); border-color: var(--person); }
 .chip.owner-agent { color: var(--agent); border-color: var(--agent); }
 .chip.owner-joint { color: var(--joint); border-color: var(--joint); }

@@ -1,5 +1,6 @@
 "use strict";
-/* Draws what board.js found. It reads the two boxes on the page and nothing else, and it never saves or sends anything. */
+/* Draws what board.js found. It reads the boxes on the page and nothing else, and it never saves or sends anything.
+   What counts as "needs a person" or "an agent can run" is decided in board.js, where it is tested. */
 (() => {
   const el = id => document.getElementById(id);
   const make = (tag, props = {}, ...kids) => {
@@ -7,13 +8,6 @@
     node.append(...kids);
     return node;
   };
-  const FILTERS = [
-    ["all", "All open work", card => !card.ticked],
-    ["person", "Needs a person", card => card.needsPerson],
-    ["agent", "An agent can run", card => card.agentCanRun],
-    ["flag", "Has a flag", card => card.flags.length > 0],
-    ["done", "Done", card => card.ticked],
-  ];
   const OWNER = { person: "A person", agent: "An agent", joint: "An agent, then a person" };
   const FLAG = { problem: "Fix", tracker: "Check", late: "Late", soon: "Soon" };
   let shown = "all", result = null, sections = [];
@@ -46,7 +40,7 @@
       for (const flag of card.flags) list.append(make("li", { className: flag.kind }, make("b", { textContent: FLAG[flag.kind] + ": " }), flag.text));
       box.append(list);
     }
-    if (!card.ticked && (f.owner === "agent" || f.owner === "joint")) {
+    if (card.promptable) {
       const button = make("button", { type: "button", textContent: "Copy a prompt for an agent" });
       button.addEventListener("click", () => {
         const done = () => { button.textContent = "Copied"; setTimeout(() => (button.textContent = "Copy a prompt for an agent"), 1500); };
@@ -59,12 +53,15 @@
     return box;
   }
 
-  function draw() {
-    const keep = FILTERS.find(filter => filter[0] === shown)[2];
-    el("filters").replaceChildren(...FILTERS.map(([id, label, test]) => {
-      const button = make("button", { type: "button", textContent: label + " (" + result.cards.filter(test).length + ")" });
+  function draw(focus) {
+    const count = Board.counts(result.cards);
+    const keep = Board.VIEWS.find(view => view[0] === shown)[2];
+    el("filters").replaceChildren(...Board.VIEWS.map(([id, label]) => {
+      const button = make("button", { type: "button", textContent: label + " (" + count[id] + ")" });
       button.setAttribute("aria-pressed", String(id === shown));
-      button.addEventListener("click", () => { shown = id; draw(); });
+      button.addEventListener("click", () => { shown = id; draw(id); });
+      // Redrawing replaces the button that was pressed. Give the keyboard its place back.
+      if (id === focus) setTimeout(() => button.focus());
       return button;
     }));
     el("columns").replaceChildren(...sections.map(section => {
@@ -75,40 +72,47 @@
       return column;
     }));
     el("summary").textContent = result.problems + " to fix in the file, " + result.mismatches + " to check against the tracker.";
-    el("notices").replaceChildren(...result.notices.map(text => make("li", { textContent: text })));
+    el("notices").replaceChildren(
+      ...result.loose.map(line => make("li", { className: "problem" }, make("b", { textContent: "Fix: " }), "line " + line.line + ", " + line.text)),
+      ...result.notices.map(text => make("li", { textContent: text })));
   }
 
-  function load(tasks, tracker, today, label) {
+  /* Returns "" when the board was drawn, or what to tell the person when it couldn't be. */
+  function load(tasks, tracker, day, label) {
     const board = Board.parse(tasks);
-    result = Board.check(board, tracker, today);
+    if (!board.sections.length) return "The task file needs at least one heading that starts with ##.";
+    try {
+      result = Board.check(board, tracker, day);
+    } catch (error) {
+      return error.message;
+    }
     sections = board.sections;
-    el("asof").textContent = label + ", as of " + today + ".";
+    shown = "all";
+    el("asof").textContent = label + ", as of " + day + ".";
     draw();
+    return "";
   }
 
   function sample() {
     el("tasks").value = SAMPLE.tasks;
     el("tracker").value = JSON.stringify(SAMPLE.tracker, null, 1);
     el("today").value = SAMPLE.today;
-    el("complaint").textContent = "";
-    load(SAMPLE.tasks, SAMPLE.tracker, SAMPLE.today, "The sample file");
+    el("complaint").textContent = load(SAMPLE.tasks, SAMPLE.tracker, SAMPLE.today, "The sample file");
   }
 
   el("show").addEventListener("click", () => {
     let tracker = null;
-    const text = el("tracker").value.trim(), today = el("today").value || new Date().toISOString().slice(0, 10);
+    const text = el("tracker").value.trim();
     try {
       if (text) tracker = JSON.parse(text);
     } catch (error) {
       return void (el("complaint").textContent = "The tracker box isn't in the format this page reads. Empty it to see the board without it.");
     }
-    if (!Board.parse(el("tasks").value).sections.length)
-      return void (el("complaint").textContent = "The task file needs at least one heading that starts with ##.");
-    el("complaint").textContent = "";
-    shown = "all";
-    load(el("tasks").value, tracker, today, "Your file");
-    el("columns").scrollIntoView({ behavior: "smooth" });
+    if (text && tracker === null) return void (el("complaint").textContent = Board.trackerFault(0));
+    const complaint = load(el("tasks").value, tracker, el("today").value || Board.today(), "Your file");
+    el("complaint").textContent = complaint;
+    if (!complaint) el("columns").scrollIntoView({ behavior: "smooth" });
   });
-  el("reset").addEventListener("click", () => { shown = "all"; sample(); });
+  el("reset").addEventListener("click", sample);
   sample();
 })();

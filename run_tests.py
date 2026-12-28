@@ -1,5 +1,6 @@
 """Run every example's tests, then check that the control register is complete."""
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ for name in SUITES:
         failed.append(name)
 if run("2-guardrails", "check_register.py").returncode:
     failed.append("control register")
-passed = f"All {total} tests passed." if not skipped else f"{total - skipped} tests passed. {skipped} were skipped: they need Node, and it isn't installed."
+why = "they need Node, and it isn't installed" if not shutil.which("node") else "run that suite with -v to see why"
+passed = f"All {total} tests passed." if not skipped else f"{total - skipped} tests passed. {skipped} were skipped: {why}."
 print(f"\nFailed: {', '.join(failed)}" if failed else f"\n{passed}")
 sys.exit(bool(failed))

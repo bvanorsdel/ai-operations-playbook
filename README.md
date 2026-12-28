@@ -21,7 +21,7 @@ You don't need to read any code. Each of these opens with a business problem.
 | [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
 | [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one |
 | [One board for people and AI](11-shared-board/) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and paste in your own |
-| [One reading list](12-reading-list/) | The same story arrived in several newsletters, and I missed the one that mattered | An AI merges and summarises, and a program checks every story. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html) and run your own |
+| [One reading list](12-reading-list/) | The same story arrived in several newsletters, and I missed the one that mattered | An AI merges and summarizes, and a program checks every story. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html) and run your own |
 | [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
 | [Checking yourself](7-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
 | [Human grading](5-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, and the check I was missing |
@@ -157,7 +157,7 @@ The tools need Python 3.11 or later. The merge planner and the orchestrator also
 python run_tests.py
 ```
 
-Without Node, the tests of the board's and the reading list's own logic are skipped, and the run says so.
+Without Node, the tests of the board's and the reading list's own logic are skipped, and the run says how many.
 
 AI agents wrote the code here under my direction. All companies, messages and numbers in the samples are made up. The client in [Teaching a team](10-teaching-a-team/) is real and isn't named. The real system is private, so these are new versions of its ideas, not copies of its files.
 

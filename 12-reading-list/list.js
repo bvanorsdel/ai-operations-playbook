@@ -11,10 +11,9 @@
   const sample = (window.STORIES && Array.isArray(window.STORIES.days)) ? window.STORIES : { days: [] };
   let mine = null, prepared = null, day = null, category = "", hiddenView = false, dismissed = {};
   try {
-    dismissed = JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch (error) {
-    dismissed = {};
-  }
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) dismissed = saved;
+  } catch (error) { /* Nothing saved, or something this page didn't write. Start with nothing dismissed. */ }
   const remember = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(dismissed).filter(([id]) => !id.startsWith("mine-")))));
@@ -47,6 +46,8 @@
         else delete dismissed[story.id];
         remember();
         draw();
+        // The card that held this button is gone. Put the keyboard on the count of what is left.
+        el("count").focus();
       });
       buttons.append(button, " ");
     };
@@ -59,7 +60,8 @@
     return box;
   }
 
-  function draw() {
+  /* focus names the button that was just pressed. Redrawing replaces it, so the keyboard is given its place back. */
+  function draw(focus) {
     const all = days();
     if (!all.length) {
       el("stories").replaceChildren(make("p", { textContent: "No stories yet." }));
@@ -67,14 +69,16 @@
     }
     if (!all.includes(day)) day = all[0];
     const count = list => list.filter(story => Boolean(dismissed[story.id]) === hiddenView).length;
-    el("days").replaceChildren(...all.map(one => {
+    el("days").replaceChildren(...all.map((one, index) => {
       const button = make("button", { type: "button", textContent: (one.label || one.date) + " (" + count(one.stories) + ")" });
       button.setAttribute("aria-pressed", String(one === day));
-      button.addEventListener("click", () => { day = one; category = ""; draw(); });
+      button.addEventListener("click", () => { day = one; category = ""; draw("day" + index); });
+      if (focus === "day" + index) setTimeout(() => button.focus());
       return button;
     }));
     const toggle = make("button", { type: "button", id: "hidden", textContent: hiddenView ? "Back to the list" : "Dismissed stories" });
-    toggle.addEventListener("click", () => { hiddenView = !hiddenView; draw(); });
+    toggle.addEventListener("click", () => { hiddenView = !hiddenView; draw("hidden"); });
+    if (focus === "hidden") setTimeout(() => toggle.focus());
     el("days").append(toggle);
 
     const words = el("find").value.trim().toLowerCase();
@@ -85,7 +89,8 @@
     el("cats").replaceChildren(...[""].concat(names).map(name => {
       const button = make("button", { type: "button", textContent: (name || "Everything") + " (" + (name ? live.filter(story => story.category === name).length : live.length) + ")" });
       button.setAttribute("aria-pressed", String(name === category));
-      button.addEventListener("click", () => { category = name; draw(); });
+      button.addEventListener("click", () => { category = name; draw("cat" + name); });
+      if (focus === "cat" + name) setTimeout(() => button.focus());
       return button;
     }));
     const shown = live.filter(story => !category || story.category === category);
@@ -101,28 +106,17 @@
     el("stories").replaceChildren(...out);
   }
 
-  /* "=== Name" starts a newsletter. Text before the first such line is one newsletter with no name of its own. */
-  function split(text) {
-    const issues = [];
-    let current = null;
-    for (const line of text.replace(/\r\n?/g, "\n").split("\n")) {
-      const found = /^===+\s*(.*?)\s*=*$/.exec(line);
-      if (found || (!current && line.trim())) {
-        current = { name: (found && found[1]) || "Newsletter " + (issues.length + 1), text: found ? "" : line + "\n" };
-        issues.push(current);
-      } else if (current) current.text += line + "\n";
-    }
-    return issues.filter(issue => issue.text.trim());
-  }
-
   el("make").addEventListener("click", () => {
     try {
-      prepared = Reader.prepare(split(el("issues").value));
+      prepared = Reader.prepare(Reader.split(el("issues").value));
       el("request").value = Reader.promptFor(prepared);
       el("complaint").textContent = "";
+      // Shown so you can see how the page divided what you pasted before you send it anywhere.
+      el("found").textContent = "Newsletters found: " + prepared.issues.map(issue => issue.name).join(", ") + ".";
     } catch (error) {
       prepared = null;
       el("request").value = "";
+      el("found").textContent = "";
       el("complaint").textContent = error.message;
     }
   });
@@ -155,8 +149,9 @@
     for (const id of ["issues", "request", "answer"]) el(id).value = "";
     el("thrown").replaceChildren();
     el("complaint").textContent = "";
+    el("found").textContent = "";
     draw();
   });
-  el("find").addEventListener("input", draw);
+  el("find").addEventListener("input", () => draw());
   draw();
 })();

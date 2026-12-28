@@ -14,7 +14,7 @@ My work was spread across departments. Some of it I did. Some an AI agent did, a
 - **Every card says who must act.** A person, an agent, or "joint", which means an agent does the work and a person approves it. That one line is what lets me ask for "what needs me" and "what an agent can run".
 - **The tracker informs, and never decides.** When the tracker says an issue is finished and the card is still open, the board flags it. It never ticks the box. A person closes a card, with proof that the thing works.
 - **The page only reads.** It can't change your file, so it can't damage it.
-- **Nothing you paste leaves the page.** The page carries a rule, which the browser enforces, that forbids it from connecting to anything.
+- **Nothing you paste leaves the page.** The page has no code that sends or saves anything, and it carries a rule, which the browser enforces, that blocks its scripts from connecting anywhere.
 
 ## How it works
 
@@ -22,8 +22,8 @@ My work was spread across departments. Some of it I did. Some an AI agent did, a
 |---|---|
 | [TASKS.md](TASKS.md) | The sample task file. Its opening lines are the rules for anyone who edits it, person or AI |
 | [tracker.json](tracker.json) | What the issue tracker says: a date, the states that mean closed, and one state for each issue |
-| [board.js](board.js) | Reads the file into cards and says what's wrong. About 130 lines |
-| [index.html](index.html) | The page. It runs in a browser and needs nothing else |
+| [board.js](board.js) | Reads the file into cards and says what's wrong. About 170 lines |
+| [index.html](index.html), [page.js](page.js), [board.css](board.css) | The page. It needs a browser and nothing else. [sample.js](sample.js) is the two sample files in a form the page can load |
 | [check.js](check.js) | The same check from the command line, for an agent to run before it says it has finished |
 
 A card looks like this:
@@ -37,17 +37,18 @@ A card looks like this:
   - issue: TP-40
 ```
 
-Every open card needs `owner`, `status`, `goal` and `next`. `goal` says what the work is for, in words a customer would recognise. `next` is one sentence.
+Every open card needs `owner`, `status`, `goal` and `next`. `goal` says what the work is for, in words a customer would recognize. `next` is one sentence.
 
 ### What the board flags
 
 | Flag | Means |
 |---|---|
-| Fix | The card breaks the file's own rules: a missing line, a word that isn't allowed, a ticked card that isn't under Done |
+| Fix | The card breaks the file's own rules: a missing line, a word that isn't allowed, a ticked card that isn't under Done, two open cards on one issue. Or a line belongs to no card, such as a card typed as `- []` |
 | Check | The card and the tracker disagree, or the card names an issue the tracker file doesn't have |
 | Late, Soon | The due date has passed, or is today or tomorrow |
+| Note | Something about the comparison itself: no tracker file, or one that is old or undated |
 
-A line the board doesn't understand is never dropped. It's kept, and listed under Fix.
+A line the board doesn't understand is never dropped. It's kept, and listed under Fix. That includes a card typed wrongly, which would otherwise disappear and leave the file looking clean.
 
 ### Run the check
 
@@ -64,12 +65,12 @@ node check.js TASKS.md tracker.json --today 2027-01-15
   SOON  line 29, Answer the vet clinic's wholesale question: due today
   CHECK line 45, Draft replies to this week's delivery complaints: the tracker says Done, and this is still open
   CHECK line 52, Compare three courier quotes for chilled delivery: TP-47 isn't in the tracker file
-  FIX   line 78, Add salmon and sweet potato to the menu: line 84 isn't a field this board knows: - priority: high
+  FIX   line 78, Add salmon and sweet potato to the menu: line 84 isn't a line this board knows: - priority: high
   CHECK line 92, Publish the holiday delivery dates: ticked here, and the tracker still says In review
 1 to fix in the file, 3 to check against the tracker.
 ```
 
-The sample has one of each kind of flag on purpose. The check ends with status 1 when there is anything to fix or check, so you can tell an agent to run it and settle what it finds before it reports.
+The sample has at least one of each kind of flag on purpose. The check ends with status 0 when the file is clean, 1 when there is anything to fix or check, and 2 when it couldn't check at all, such as a file with no cards in it. So you can tell an agent to run it and settle what it finds before it reports.
 
 Leave out `--today` to use today's date, and leave out the tracker file to check the task file by itself.
 
@@ -93,5 +94,6 @@ Ticking a card on my own board doesn't move it to Done. Here a ticked card anywh
 - **It can't tell whether a card is true.** A card can be ticked, dated and under Done, and the work can still be broken. The rule about proof is for the people and agents who use the file.
 - **It knows the tracker only through the file you give it.** If that file is old, so is the comparison. The board says so when the file is more than two days old.
 - **It remembers nothing.** Reload the page and a pasted file is gone.
-- **The rule against connecting is the browser's to enforce.** A test checks that the rule is on the page, that the page loads only its own files, and that its scripts contain no ordinary way to send or store anything. It doesn't test a browser.
-- **The prompt it copies is a start.** It carries the card's goal and next step and a rule to stop before anything that can't be undone. Whether an agent obeys is up to the agent and to whatever limits you've set around it.
+- **The promise that nothing leaves rests on two things.** The browser's rule blocks the page's scripts from connecting in the background and blocks forms. It doesn't stop a page from moving you to another address, so the rest rests on the code: a test checks that the scripts contain no ordinary way to send, save or leave. That test reads the code as text, and someone set on hiding something could get past it.
+- **No test opens a browser.** The tests cover how the file is read and checked, and the command line. How the page draws was checked by hand.
+- **The prompt it copies is a start.** It carries the card's goal and next step and a rule to stop before anything that can't be undone. Whether an agent obeys is up to the agent and to whatever limits you've set around it. The card's words go into the prompt as they are, so read it before you use one from a file you didn't write. A blocked card gets no prompt.

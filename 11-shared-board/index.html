@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- The browser enforces this: the page may load its own files and nothing else, and may not connect anywhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- The browser enforces this: the page may load its own two kinds of file, scripts and styles, and its scripts may not connect anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One board for people and AI agents</title>
 <link rel="stylesheet" href="board.css">
@@ -27,7 +27,7 @@
   <div id="columns"></div>
   <details id="own">
     <summary>Use your own task file</summary>
-    <p>Paste a task file below. Nothing you paste leaves this page: it isn't allowed to connect to anything, and your browser enforces that. Close the tab and it's gone.</p>
+    <p>Paste a task file below. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. Close the tab and it's gone.</p>
     <label for="tasks">Task file</label>
     <textarea id="tasks" rows="12" spellcheck="false"></textarea>
     <label for="tracker">Tracker file (optional)</label>

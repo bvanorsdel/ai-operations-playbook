@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- The browser enforces this: the page may load its own files and nothing else, and may not connect anywhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- The browser enforces this: the page may load its own two kinds of file, scripts and styles, and its scripts may not connect anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One reading list from many newsletters</title>
@@ -26,16 +26,17 @@
       <label for="find">Search this day</label>
       <input id="find" type="search">
     </div>
-    <p id="count" aria-live="polite"></p>
+    <p id="count" aria-live="polite" tabindex="-1"></p>
     <div id="stories"></div>
   </section>
 </main>
 <details id="own">
   <summary>Use your own newsletters</summary>
-  <p>You need the newsletters as text, and any AI assistant you already use. Nothing you paste leaves this page: it isn't allowed to connect to anything, and your browser enforces that. You carry the request to your assistant yourself.</p>
-  <label for="issues">1. Paste your newsletters. Start each one with a line like <code>=== Name of the newsletter</code></label>
+  <p>You need the newsletters as text, and any AI assistant you already use. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. You carry the request to your assistant yourself.</p>
+  <label for="issues">1. Paste your newsletters. Before each one, put a line of three equals signs, a space and its name: <code>=== Name of the newsletter</code></label>
   <textarea id="issues" rows="10" spellcheck="false"></textarea>
   <p><button id="make" type="button">Make the request</button></p>
+  <p id="found" aria-live="polite"></p>
   <label for="request">2. Copy this into your assistant. Every web address has been swapped for a number.</label>
   <textarea id="request" rows="8" readonly></textarea>
   <p><button id="copy" type="button">Copy the request</button></p>
