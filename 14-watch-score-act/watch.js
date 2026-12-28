@@ -387,7 +387,8 @@
   function lessons(ledger) {
     if (ledgerFault(ledger)) throw new Error(ledgerFault(ledger));
     return ledger.entries.filter(entry => [1, 2, 3, 4, 5].includes(entry.rating)).map(entry => ({
-      n: entry.n, rating: entry.rating, note: oneLine(entry.note || "", LIMITS.note), verdict: entry.verdict || "", rules: oneLine(entry.rules || "", LIMITS.reason),
+      // The region in a rule's reason is the notice's own word for it, so it is left out here: only the rule is given.
+      n: entry.n, rating: entry.rating, note: oneLine(entry.note || "", LIMITS.note), verdict: entry.verdict || "", rules: oneLine(entry.rules || "", LIMITS.reason).replace(/^(outside our regions):.*$/, "$1"),
       buyer: oneLine(entry.buyer, LIMITS.title), title: oneLine(entry.title, LIMITS.title), outcome: BY_HAND.includes(entry.status) ? entry.status : "",
     }));
   }

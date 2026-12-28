@@ -120,7 +120,9 @@ def zipped(files):
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as kit:
         for name, data in files.items():
-            kit.writestr(zipfile.ZipInfo(name, STAMP), data, zipfile.ZIP_DEFLATED)
+            info = zipfile.ZipInfo(name, STAMP)
+            info.create_system, info.external_attr = 0, 0  # the same on every kind of computer
+            kit.writestr(info, data, zipfile.ZIP_DEFLATED)
     return out.getvalue()
 
 
