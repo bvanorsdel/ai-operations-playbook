@@ -3,7 +3,7 @@ window.LEDGER = {
  "entries": [
   {
    "n": 1,
-   "key": "riverbend|supply of dog food to the council animal shelter 12 months",
+   "key": "riverbend council|supply of dog food to the council animal shelter 12 months",
    "ids": [
     "Public Notices Daily:PN-4471",
     "Public Notices Daily:PN-4502"
@@ -21,6 +21,7 @@ window.LEDGER = {
    "status": "pick",
    "by": "AI",
    "reason": "A year of weekly dog food for a council shelter, with hypoallergenic recipes and every protein named.",
+   "rules": "scored 64",
    "verdict": "pick",
    "read": "A year of weekly dog food for a council shelter, with hypoallergenic recipes and every protein named.",
    "rating": null,
@@ -28,7 +29,7 @@ window.LEDGER = {
   },
   {
    "n": 2,
-   "key": "midshire|kennel services and dog food for the police dog unit",
+   "key": "midshire county council|kennel services and dog food for the police dog unit",
    "ids": [
     "Public Notices Daily:PN-4480"
    ],
@@ -44,7 +45,8 @@ window.LEDGER = {
    "score": 48,
    "status": "waiting",
    "by": "Rules",
-   "reason": "scored 48, over this run's limit of 6",
+   "reason": "scored 48, over the limit of 6 to read at once",
+   "rules": "scored 48, over the limit of 6 to read at once",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -52,7 +54,7 @@ window.LEDGER = {
   },
   {
    "n": 3,
-   "key": "port|supply of livestock feed for the quarantine station",
+   "key": "port elder harbour board|supply of livestock feed for the quarantine station",
    "ids": [
     "Public Notices Daily:PN-4466"
    ],
@@ -69,6 +71,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "uses a word on the never list: livestock",
+   "rules": "uses a word on the never list: livestock",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -76,7 +79,7 @@ window.LEDGER = {
   },
   {
    "n": 4,
-   "key": "midshire|dog food for five shelters three years",
+   "key": "midshire county council|dog food for five shelters three years",
    "ids": [
     "Public Notices Daily:PN-4490"
    ],
@@ -93,6 +96,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "too large for us: 900000",
+   "rules": "too large for us: 900000",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -100,7 +104,7 @@ window.LEDGER = {
   },
   {
    "n": 5,
-   "key": "southmere|hypoallergenic dog food for the borough kennels",
+   "key": "southmere borough|hypoallergenic dog food for the borough kennels",
    "ids": [
     "Public Notices Daily:PN-4493"
    ],
@@ -117,6 +121,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "outside our regions: South",
+   "rules": "outside our regions: South",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -124,7 +129,7 @@ window.LEDGER = {
   },
   {
    "n": 6,
-   "key": "riverbend|grounds maintenance for parks and verges",
+   "key": "riverbend council|grounds maintenance for parks and verges",
    "ids": [
     "Public Notices Daily:PN-4455"
    ],
@@ -141,6 +146,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "uses none of the must-have words",
+   "rules": "uses none of the must-have words",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -148,7 +154,7 @@ window.LEDGER = {
   },
   {
    "n": 7,
-   "key": "harrow|allergy friendly dog food monthly delivery",
+   "key": "harrow vale animal shelter|allergy friendly dog food monthly delivery",
    "ids": [
     "Shelter Supply Board:S-0912",
     "Vet Buying Group:7702"
@@ -166,6 +172,7 @@ window.LEDGER = {
    "status": "pick",
    "by": "AI",
    "reason": "A shelter asking for allergen-controlled dog food, delivered chilled each month, which is the core of what the business offers.",
+   "rules": "scored 72",
    "verdict": "pick",
    "read": "A shelter asking for allergen-controlled dog food, delivered chilled each month, which is the core of what the business offers.",
    "rating": null,
@@ -173,7 +180,7 @@ window.LEDGER = {
   },
   {
    "n": 8,
-   "key": "coppice|chilled dog food trial for dogs with skin allergies",
+   "key": "coppice lane rescue|chilled dog food trial for dogs with skin allergies",
    "ids": [
     "Shelter Supply Board:S-0915"
    ],
@@ -190,6 +197,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "closes in 2 days, too soon to answer well",
+   "rules": "closes in 2 days, too soon to answer well",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -197,7 +205,7 @@ window.LEDGER = {
   },
   {
    "n": 9,
-   "key": "harrow|dog treats for training classes",
+   "key": "harrow vale animal shelter|dog treats for training classes",
    "ids": [
     "Shelter Supply Board:S-0920"
    ],
@@ -214,6 +222,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "scored 8, and 28 is needed to be read",
+   "rules": "scored 8, and 28 is needed to be read",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -221,7 +230,7 @@ window.LEDGER = {
   },
   {
    "n": 10,
-   "key": "coppice|blankets and bedding for the winter",
+   "key": "coppice lane rescue|blankets and bedding for the winter",
    "ids": [
     "Shelter Supply Board:S-0921"
    ],
@@ -238,6 +247,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "scored 0, and 28 is needed to be read",
+   "rules": "scored 0, and 28 is needed to be read",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -245,7 +255,7 @@ window.LEDGER = {
   },
   {
    "n": 11,
-   "key": "northfield|chilled veterinary diet for dogs in training with allergy support",
+   "key": "northfield guide dogs|chilled veterinary diet for dogs in training with allergy support",
    "ids": [
     "Shelter Supply Board:S-0925"
    ],
@@ -262,6 +272,7 @@ window.LEDGER = {
    "status": "unread",
    "by": "Rules",
    "reason": "scored 60",
+   "rules": "scored 60",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -269,7 +280,7 @@ window.LEDGER = {
   },
   {
    "n": 12,
-   "key": "larchwood|hypoallergenic dog food range for 14 clinics",
+   "key": "larchwood veterinary group|hypoallergenic dog food range for 14 clinics",
    "ids": [
     "Vet Buying Group:7701"
    ],
@@ -286,6 +297,7 @@ window.LEDGER = {
    "status": "pick",
    "by": "AI",
    "reason": "Fourteen clinics want one hypoallergenic range with a recipe sheet and an allergen statement on every pack.",
+   "rules": "scored 68",
    "verdict": "pick",
    "read": "Fourteen clinics want one hypoallergenic range with a recipe sheet and an allergen statement on every pack.",
    "rating": null,
@@ -293,7 +305,7 @@ window.LEDGER = {
   },
   {
    "n": 13,
-   "key": "larchwood|canine dental chews for the waiting room shop",
+   "key": "larchwood veterinary group|canine dental chews for the waiting room shop",
    "ids": [
     "Vet Buying Group:7688"
    ],
@@ -310,6 +322,7 @@ window.LEDGER = {
    "status": "dropped",
    "by": "Rules",
    "reason": "closed on 2027-01-10",
+   "rules": "closed on 2027-01-10",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -317,7 +330,7 @@ window.LEDGER = {
   },
   {
    "n": 14,
-   "key": "ashby|dog food and allergen testing for boarding kennels",
+   "key": "ashby moor kennels|dog food and allergen testing for boarding kennels",
    "ids": [
     "Vet Buying Group:7705"
    ],
@@ -334,6 +347,7 @@ window.LEDGER = {
    "status": "maybe",
    "by": "AI",
    "reason": "The food fits, but the kennel also wants a lab allergen test for each recipe, and it is not clear the business can show one.",
+   "rules": "scored 68",
    "verdict": "maybe",
    "read": "The food fits, but the kennel also wants a lab allergen test for each recipe, and it is not clear the business can show one.",
    "rating": null,
@@ -341,7 +355,7 @@ window.LEDGER = {
   },
   {
    "n": 15,
-   "key": "elmstead|chilled allergy diet for dogs on the in patient ward",
+   "key": "elmstead veterinary hospital|chilled allergy diet for dogs on the in patient ward",
    "ids": [
     "Vet Buying Group:7709"
    ],
@@ -357,7 +371,8 @@ window.LEDGER = {
    "score": 40,
    "status": "waiting",
    "by": "Rules",
-   "reason": "scored 40, over this run's limit of 6",
+   "reason": "scored 40, over the limit of 6 to read at once",
+   "rules": "scored 40, over the limit of 6 to read at once",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -365,7 +380,7 @@ window.LEDGER = {
   },
   {
    "n": 16,
-   "key": "thornbury|veterinary diet hypoallergenic for dogs and cats",
+   "key": "thornbury animal hospital|veterinary diet hypoallergenic for dogs and cats",
    "ids": [
     "Vet Buying Group:7712"
    ],
@@ -381,7 +396,8 @@ window.LEDGER = {
    "score": 60,
    "status": "waiting",
    "by": "Rules",
-   "reason": "scored 60, over this run's limit of 6",
+   "reason": "scored 60, over the limit of 6 to read at once",
+   "rules": "scored 60, over the limit of 6 to read at once",
    "verdict": "",
    "read": "",
    "rating": null,
@@ -389,7 +405,7 @@ window.LEDGER = {
   },
   {
    "n": 17,
-   "key": "wexcombe|kennel dog food allergen free line",
+   "key": "wexcombe kennels|kennel dog food allergen free line",
    "ids": [
     "Vet Buying Group:7715"
    ],
@@ -406,10 +422,12 @@ window.LEDGER = {
    "status": "unread",
    "by": "Rules",
    "reason": "scored 68",
+   "rules": "scored 68",
    "verdict": "",
    "read": "",
    "rating": null,
    "note": ""
   }
- ]
+ ],
+ "sample": true
 };

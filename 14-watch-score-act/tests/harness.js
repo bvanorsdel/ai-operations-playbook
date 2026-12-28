@@ -19,7 +19,16 @@ process.stdin.on("end", () => {
     else if (fn === "faults") out = [Watch.profileFault(args[0]), Watch.ledgerFault(args[1])];
     else if (fn === "counts") out = Watch.counts(args[0]);
     else if (fn === "today") out = Watch.today(new Date(args[0]));
-    else if (fn === "words") out = { statuses: Watch.STATUSES, verdicts: Watch.VERDICTS, byHand: Watch.BY_HAND, limits: Watch.LIMITS };
+    else if (fn === "pure") {
+      // Runs each step on a frozen copy of the list. Anything that tried to change what it was given would throw here.
+      const freeze = thing => { if (thing && typeof thing === "object") { Object.values(thing).forEach(freeze); Object.freeze(thing); } return thing; };
+      const ledger = freeze(JSON.parse(JSON.stringify(args[0]))), before = JSON.stringify(ledger);
+      Watch.sweep(args[1], ledger, args[2], args[3]);
+      Watch.recordVerdicts(args[4], ledger);
+      Watch.rate(ledger, args[5]);
+      try { Watch.mark(ledger, args[6], "drafted"); } catch (error) { if (error instanceof TypeError) throw error; }
+      out = { same: JSON.stringify(ledger) === before };
+    } else if (fn === "words") out = { statuses: Watch.STATUSES, verdicts: Watch.VERDICTS, byHand: Watch.BY_HAND, limits: Watch.LIMITS };
     else throw new Error("unknown request " + fn);
     if (out && typeof out === "object" && !Array.isArray(out)) out.took = Date.now() - started;
   } catch (error) {

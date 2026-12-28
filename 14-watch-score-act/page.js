@@ -23,7 +23,8 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => window.prompt("Copy this:", text));
     else window.prompt("Copy this:", text);
   };
-  let ledger = null, profile = null, shown = "all";
+  const SAMPLE = "This is the sample: three notice boards checked for a small business. The business, the boards and the buyers are made up, so the links lead nowhere.";
+  let ledger = null, profile = null, shown = "all", mine = false, rated = new Set();
 
   function rateRow(entry) {
     const row = make("div", { className: "rate" });
@@ -34,6 +35,7 @@
       button.setAttribute("aria-label", "Rate notice " + entry.n + " " + rating + " out of 5");
       button.addEventListener("click", () => {
         ledger = Watch.rate(ledger, [{ n: entry.n, rating, note: note.value }]).ledger;
+        rated.add(entry.n);
         draw();
         // The card that held this button has moved. Put the keyboard on the heading above the list.
         el("short-head").focus();
@@ -54,8 +56,15 @@
     if (entry.status === "to draft") {
       box.append(make("p", {}, make("b", { textContent: "You rated it " + entry.rating + ". " }), entry.note));
       const button = make("button", { type: "button", textContent: "Copy a request for a draft reply" });
-      button.addEventListener("click", () => copyText(Watch.draftPrompt(profile, entry), button, "Copy a request for a draft reply"));
-      box.append(button);
+      button.addEventListener("click", () => {
+        try {
+          copyText(Watch.draftPrompt(profile, entry), button, "Copy a request for a draft reply");
+        } catch (error) {
+          el("fault").textContent = error.message;
+        }
+      });
+      // The rating row stays, so a slip of the finger can be put right.
+      box.append(button, make("p", { className: "meta", textContent: "Change your rating:" }), rateRow(entry));
     } else box.append(rateRow(entry));
     return box;
   }
@@ -88,41 +97,57 @@
         if (["dropped", "waiting", "unread", "no", "passed"].includes(entry.status)) act.append(" ", button);
       }
       return make("tr", {}, make("td", { textContent: String(entry.n) }), act, make("td", {}, make("b", { textContent: entry.buyer }), ". " + entry.title),
-        make("td", { textContent: entry.deadline || "" }), make("td", { textContent: entry.source }), make("td", { textContent: entry.reason }));
+        make("td", { textContent: entry.deadline || "" }), make("td", { textContent: entry.source }),
+        make("td", { textContent: entry.reason + (entry.by === "Person" ? "." + (entry.verdict ? " The AI said " + entry.verdict + "." : "") + (entry.rules ? " The rules: " + entry.rules + "." : "") : "") }));
     }));
   }
 
-  function sample() {
-    ledger = window.LEDGER;
-    profile = window.PROFILE;
+  /* Shows a list, or says plainly why it can't. A page that goes blank teaches nobody anything. */
+  function show(list, own) {
+    const fault = Watch.ledgerFault(list);
+    el("fault").textContent = fault ? fault + " If you are in your own folder, run a sweep first. You can still use your own notices below." : "";
+    ledger = fault ? { next: 1, entries: [] } : list;
+    mine = own;
+    rated = new Set();
     shown = "all";
-    for (const id of ["sells", "want", "must", "never", "found", "request", "answer"]) el(id).value = "";
-    for (const id of ["swept", "complaint"]) el(id).textContent = "";
-    el("refused").replaceChildren();
+    el("about").textContent = own ? "These are the notices you pasted. Nothing here is kept: reload the page and they're gone."
+      : list && list.sample === true ? SAMPLE : fault ? "" : "This is your own list, as the last sweep left it. Ratings you give here aren't saved until you copy them.";
+    el("ratings-row").hidden = own;
+    el("copied").textContent = "";
     draw();
   }
 
+  function sample() {
+    profile = window.PROFILE;
+    for (const id of ["sells", "want", "must", "never", "found", "request", "answer"]) el(id).value = "";
+    for (const id of ["swept", "complaint"]) el(id).textContent = "";
+    el("refused").replaceChildren();
+    show(window.LEDGER, false);
+  }
+
   el("copy-ratings").addEventListener("click", () => {
-    const ratings = ledger.entries.filter(entry => entry.rating).map(entry => ({ n: entry.n, rating: entry.rating, note: entry.note }));
+    // Only what was rated on this page, this time. Earlier ratings are already in the list.
+    const ratings = ledger.entries.filter(entry => rated.has(entry.n)).map(entry => ({ n: entry.n, rating: entry.rating, note: entry.note }));
     if (!ratings.length) return void (el("copied").textContent = "You haven't rated anything yet.");
     el("copied").textContent = ratings.length + (ratings.length === 1 ? " rating" : " ratings") + ", in the form the command line reads.";
     copyText(JSON.stringify(ratings, null, 1), el("copy-ratings"), "Copy my ratings");
   });
   el("sweep").addEventListener("click", () => {
-    const mine = { sells: el("sells").value, want: list(el("want").value), must: list(el("must").value), never: list(el("never").value),
-      regions: [], maxValue: null, minDays: 0, readAbove: 8, maxPerRun: 40 };
+    const own = { sells: el("sells").value, want: list(el("want").value), must: list(el("must").value), never: list(el("never").value),
+      regions: [], maxValue: null, minDays: 0, readAbove: 8, maxPerRun: 5000 };
     try {
-      const result = Watch.sweep(Watch.parsePasted(el("found").value, "Pasted"), null, mine, Watch.today());
+      const pasted = Watch.parsePasted(el("found").value, "Pasted");
+      const result = Watch.sweep(pasted.found, null, own, Watch.today());
       if (!result.ledger.entries.length) throw new Error("No notice was found. Each one starts with a line like === Buyer | Title | 2027-02-01");
-      ledger = result.ledger;
-      profile = mine;
-      shown = "all";
+      profile = own;
+      show(result.ledger, true);
       el("request").value = result.count.fresh ? Watch.promptFor(profile, ledger) : "";
+      if (pasted.unread.length) result.notes.push(pasted.unread.length + (pasted.unread.length === 1 ? " line" : " lines") + " starting with === couldn't be read as the start of a notice: " + pasted.unread.slice(0, 5).join(" / "));
+      if (result.repeats.length) result.notes.push("Repeats: " + result.repeats.slice(0, 10).map(repeat => repeat.buyer + ", " + repeat.title + " (same as notice " + repeat.of + ")").join("; ") + ".");
       el("swept").textContent = result.count.found + " found, " + result.count.repeats + (result.count.repeats === 1 ? " repeat, " : " repeats, ") + result.count.dropped + " dropped by your rules, "
         + result.count.fresh + " to read. " + result.notes.join(" ");
       el("complaint").textContent = "";
       el("refused").replaceChildren();
-      draw();
     } catch (error) {
       el("complaint").textContent = error.message;
     }

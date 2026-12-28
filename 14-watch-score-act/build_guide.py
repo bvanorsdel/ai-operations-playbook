@@ -41,6 +41,8 @@ def build(text):
         if not line.strip():
             i += 1
         elif line.startswith("```"):
+            if "```" not in lines[i + 1:]:
+                sys.exit(f"guide.md line {i + 1}: a block that starts with three backticks never ends.")
             end = lines.index("```", i + 1)
             out.append("<pre>" + html.escape("\n".join(lines[i + 1:end]), quote=False) + "</pre>")
             i = end + 1
@@ -69,6 +71,8 @@ def build(text):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] not in ([], ["--check"]):
+        sys.exit("Use: python build_guide.py [--check]")
     page = build((HERE / "guide.md").read_text(encoding="utf-8"))
     if sys.argv[1:] == ["--check"]:
         sys.exit(0 if (HERE / "guide.html").read_text(encoding="utf-8").replace("\r\n", "\n") == page else "guide.html is out of date. Run: python build_guide.py")

@@ -12,7 +12,9 @@
 <body>
 <header>
   <h1>Watch, score, act</h1>
-  <p>Three notice boards were checked for work a small business could bid for. Rules dropped the repeats and the poor fits, an AI read the rest, and now it's your turn: rate each one from 1 to 5. A 4 or a 5 means "draft a reply". The business, the boards and the buyers are made up, so the links lead nowhere. <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/14-watch-score-act/README.md">How it works</a>.</p>
+  <p>Rules set aside the repeats and dropped the poor fits, an AI read the rest, and now it's your turn: rate each one from 1 to 5. A 4 or a 5 means "draft a reply". <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/14-watch-score-act/README.md">How it works</a>.</p>
+  <p id="about"></p>
+  <p id="fault" role="alert"></p>
 </header>
 <!-- For a reader that runs no scripts, such as an AI assistant asked to open this page. -->
 <noscript>
@@ -22,7 +24,7 @@
   <h2 id="short-head" tabindex="-1">For you to rate</h2>
   <p id="short-count" aria-live="polite"></p>
   <div id="short"></div>
-  <p><button id="copy-ratings" type="button">Copy my ratings</button> <span id="copied" aria-live="polite"></span></p>
+  <p id="ratings-row"><button id="copy-ratings" type="button">Copy my ratings</button> <span id="copied" aria-live="polite"></span></p>
 
   <h2>Everything seen</h2>
   <p>Nothing is thrown away without a reason. A notice that was dropped is still here, and you can rate it anyway.</p>
@@ -34,7 +36,7 @@
 </main>
 <details id="own">
   <summary>Use your own notices</summary>
-  <p>You need the notices as text, and any AI assistant you already use. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. You carry the request to your assistant yourself.</p>
+  <p>You need the notices as text, and any AI assistant you already use. This page has no code that sends or saves what you paste, and your browser blocks its scripts from connecting to anything. You carry the request to your assistant yourself. Nothing here is kept: reload the page and it's gone.</p>
   <label for="sells">1. What you offer, in a sentence or two</label>
   <textarea id="sells" rows="2"></textarea>
   <label for="want">Words a good notice would use, with commas between them</label>
