@@ -8,7 +8,7 @@ AI agents write, test and review that product's code, and a person stays at the 
 
 This repo holds fourteen examples and a map. Thirteen examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
-**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Four of the tools open in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html), [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html), [a shortlist of tenders to rate](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html) and [a support inbox, replayed one message at a time](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
+**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Four of the tools open in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html), [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html), [a shortlist of tenders to rate](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html) and [a support inbox, replayed one message at a time](https://bvanorsdel.github.io/ai-operations-playbook/09-inbox-assistant/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
 ## Two ways in
 
@@ -20,28 +20,28 @@ You don't need to read any code. Each of these opens with a business problem.
 |---|---|---|
 | [One process, start to finish](13-process-to-product/) | Research before a sales call was slow, and on a full day it got skipped | How that job became a product, step by step: what an AI does, what plain code checks, and where a person decides |
 | [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
-| [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one. [Watch a recorded run](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html) |
+| [The inbox assistant](09-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one. [Watch a recorded run](https://bvanorsdel.github.io/ai-operations-playbook/09-inbox-assistant/index.html) |
 | [Watch, score, act](14-watch-score-act/) | Work worth answering was posted in several places, among hundreds of things that didn't fit | A system that sorts what's found, has an AI read the close ones, and waits for a person's rating before anything is drafted. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html). It comes with [a guide](14-watch-score-act/guide.md) for building your own with your AI assistant, and [a starter kit](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/watch-starter.zip) to download |
 | [One board for people and AI](11-shared-board/) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and paste in your own |
 | [One reading list](12-reading-list/) | The same story arrived in several newsletters, and I missed the one that mattered | An AI merges and summarizes, and a program checks every story. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html) and run your own |
-| [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
-| [Checking yourself](7-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
-| [Human grading](5-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, and the check I was missing |
-| [Weekly numbers](4-weekly-numbers/) | It's hard to stop a marketing channel once you're fond of it | A one-page report with the stop rules agreed in advance |
-| [Everyday work](8-everyday-work/) | AI's writing doesn't sound like you, and your mail hides what matters | A kit for your own voice, and a morning mail briefing |
+| [When AI should ask](01-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
+| [Checking yourself](07-checking-yourself/) | Nobody was checking my own set-up, or our promises to follow up | A scorecard to fill in, and a watch list |
+| [Human grading](05-human-grading/) | 296 AI-written messages all passed review, and they still weren't good enough | A grading page, and the check I was missing |
+| [Weekly numbers](04-weekly-numbers/) | It's hard to stop a marketing channel once you're fond of it | A one-page report with the stop rules agreed in advance |
+| [Everyday work](08-everyday-work/) | AI's writing doesn't sound like you, and your mail hides what matters | A kit for your own voice, and a morning mail briefing |
 
-**Only have two minutes?** Read [human grading](5-human-grading/).
+**Only have two minutes?** Read [human grading](05-human-grading/).
 
 ### If you build with AI agents
 
 | Start here | The problem | What you can use |
 |---|---|---|
-| [The factory line](6-factory-line/) | Several agents finish at once, and "finished" often isn't | Five skills, a small orchestrator and a merge planner |
-| [Guardrails](2-guardrails/) | Written rules get forgotten, by people and by AI | Seven hooks, four checks and reports, and a register that says when to retire each hook |
-| [AI reviewing AI](3-ai-reviewing-ai/) | The author of the work shouldn't be the only one checking it | A contract for reviewers, and a record of how often each one is right |
+| [The factory line](06-factory-line/) | Several agents finish at once, and "finished" often isn't | Five skills, a small orchestrator and a merge planner |
+| [Guardrails](02-guardrails/) | Written rules get forgotten, by people and by AI | Seven hooks, four checks and reports, and a register that says when to retire each hook |
+| [AI reviewing AI](03-ai-reviewing-ai/) | The author of the work shouldn't be the only one checking it | A contract for reviewers, and a record of how often each one is right |
 | [System map](system-map/) | A system with 85 parts doesn't fit in anyone's head | A 3D map you can fill in with your own business |
 
-**Only want one thing?** Copy [check-the-request](6-factory-line/skills/check-the-request/SKILL.md). It's one page and needs nothing else.
+**Only want one thing?** Copy [check-the-request](06-factory-line/skills/check-the-request/SKILL.md). It's one page and needs nothing else.
 
 ## What it has done
 
@@ -64,7 +64,7 @@ This is the real project, from the first file to the morning of December 24, 202
 
 ## How the factory works
 
-A change passes through several AI agents and three points where a person decides. [The full path is here](notes/how-a-change-ships.md), with a diagram. [The tools for each step are here](6-factory-line/).
+A change passes through several AI agents and three points where a person decides. [The full path is here](notes/how-a-change-ships.md), with a diagram. [The tools for each step are here](06-factory-line/).
 
 I've also written short notes on [connecting a product to AI assistants](notes/mcp-server.md) and on [what an AI should remember](notes/memory-and-instructions.md).
 

@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 # Named one by one, so that a suite that goes missing is a failure.
-SUITES = ("2-guardrails", "3-ai-reviewing-ai", "4-weekly-numbers", "5-human-grading", "6-factory-line",
-          "7-checking-yourself", "9-inbox-assistant", "11-shared-board", "12-reading-list", "14-watch-score-act", "notes", "system-map")
+SUITES = ("02-guardrails", "03-ai-reviewing-ai", "04-weekly-numbers", "05-human-grading", "06-factory-line",
+          "07-checking-yourself", "09-inbox-assistant", "11-shared-board", "12-reading-list", "14-watch-score-act", "notes", "system-map")
 
 
 def run(folder, *arguments):
@@ -29,7 +29,7 @@ for name in SUITES:
     skipped += int((re.search(r"skipped=(\d+)", result.stderr) or [0, 0])[1])
     if result.returncode or not count:
         failed.append(name)
-if run("2-guardrails", "check_register.py").returncode:
+if run("02-guardrails", "check_register.py").returncode:
     failed.append("control register")
 why = "they need Node, and it isn't installed" if not shutil.which("node") else "run that suite with -v to see why"
 passed = f"All {total} tests passed." if not skipped else f"{total - skipped} tests passed. {skipped} were skipped: {why}."

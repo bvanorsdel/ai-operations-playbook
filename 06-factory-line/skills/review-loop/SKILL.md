@@ -10,7 +10,7 @@ Claude Code can already watch a change and answer comments. Start with that. Thi
 ## Each round
 
 1. **Read the checks first, then the comments.** Read all of them before changing anything.
-2. **Sort every finding** into one of [six results](../../../3-ai-reviewing-ai/finding-dispositions.md). Look at the file yourself before you call a finding real or false.
+2. **Sort every finding** into one of [six results](../../../03-ai-reviewing-ai/finding-dispositions.md). Look at the file yourself before you call a finding real or false.
 3. **Fix the real ones together.** If a finding is one case of a pattern, look for the other cases now.
 4. **Prove each fix.** Undo it, see a test fail, then put it back.
 5. **Have someone else check the fixes.** For a security fix, ask them to break it, not to review it.
@@ -47,7 +47,7 @@ Read the first list back to the person before they approve the change.
 
 ## When to ask
 
-Follow your [decision rights](../../../1-when-ai-should-ask/decision-rights-template.md). Always ask before accepting a real problem, putting off a serious one, spending money, touching a live system or approving the change itself.
+Follow your [decision rights](../../../01-when-ai-should-ask/decision-rights-template.md). Always ask before accepting a real problem, putting off a serious one, spending money, touching a live system or approving the change itself.
 
 ## Finished means
 

@@ -10,8 +10,8 @@ Tell me what you found, how I can see it happen, and what you think it puts at r
 
 ## What I'd most like to hear about
 
-- A guardrail in [2-guardrails](2-guardrails/) that lets through something its page says it stops.
-- A way to make [the inbox assistant](9-inbox-assistant/) send mail, reach the network, or act on instructions written inside a message.
+- A guardrail in [02-guardrails](02-guardrails/) that lets through something its page says it stops.
+- A way to make [the inbox assistant](09-inbox-assistant/) send mail, reach the network, or act on instructions written inside a message.
 - A way to make one of the browser pages ([the board](11-shared-board/), [the reading list](12-reading-list/) or [watch, score, act](14-watch-score-act/)) send what you paste somewhere else, or run something from pasted text.
 - A real secret or a real person's details committed by mistake.
 

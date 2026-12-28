@@ -15,8 +15,8 @@ These tools do the work, check it and tell me when I'm needed. None of them depe
 
 [Claude Code](https://code.claude.com/docs) is the AI agent that writes the software. Out of the box it's a capable assistant. Three features turned it into something I could rely on:
 
-- **Skills** are written procedures it follows for a kind of job, such as answering review comments. [Here's one you can copy](../1-when-ai-should-ask/skill/decision-rights/SKILL.md), and [five more for building](../6-factory-line/).
-- **Hooks** are small scripts that run every time it tries to do something. They enforce the rules that matter most. [Seven examples are here](../2-guardrails/).
+- **Skills** are written procedures it follows for a kind of job, such as answering review comments. [Here's one you can copy](../01-when-ai-should-ask/skill/decision-rights/SKILL.md), and [five more for building](../06-factory-line/).
+- **Hooks** are small scripts that run every time it tries to do something. They enforce the rules that matter most. [Seven examples are here](../02-guardrails/).
 - **Parallel sessions** let several agents work at once, each on its own copy, so they can't overwrite each other.
 
 **Worth it when** the work repeats often enough to be worth writing down.
@@ -47,7 +47,7 @@ I don't review code line by line, so the checking has to come from something oth
 - **gitleaks** looks for passwords and keys that shouldn't be there.
 - **Playwright** opens the product in a real browser and clicks through it the way a customer would.
 
-The two AI reviewers follow [the same written contract](../3-ai-reviewing-ai/reviewer-contract.md), and the outcome of each finding is recorded. [The results are in example 3](../3-ai-reviewing-ai/). They reflect how I set up each reviewer, for one product, so please don't read them as a ranking.
+The two AI reviewers follow [the same written contract](../03-ai-reviewing-ai/reviewer-contract.md), and the outcome of each finding is recorded. [The results are in example 3](../03-ai-reviewing-ai/). They reflect how I set up each reviewer, for one product, so please don't read them as a ranking.
 
 **Worth it when** you can't check the work yourself. If you only add one, choose a reviewer made by a different company from the one that did the work.
 

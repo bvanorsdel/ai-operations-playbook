@@ -38,7 +38,7 @@ class Risk(unittest.TestCase):
         self.assertEqual(change_risk.rate(["Billing\\Tax.py"], RULES)[0], "high")
 
     def test_the_risk_list_protects_itself(self):
-        self.assertEqual(change_risk.rate(["6-factory-line/change-risk.toml"], RULES)[0], "high")
+        self.assertEqual(change_risk.rate(["06-factory-line/change-risk.toml"], RULES)[0], "high")
 
     def test_forgotten_and_nested_files_are_high_risk(self):
         for name in ("package.json", "apps/web/auth/login.ts", "./billing/x.py", "src/billing/x.py", "Dockerfile", "db/migrations/1.sql"):
