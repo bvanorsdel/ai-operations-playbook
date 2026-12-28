@@ -10,8 +10,9 @@ process.stdin.on("end", () => {
     if (fn === "clean") out = args.map(Reader.clean);
     else if (fn === "split") out = Reader.split(args[0]);
     else if (fn === "prepare") {
+      const started = Date.now();
       const prepared = Reader.prepare(args[0]);
-      out = { links: prepared.links, issues: prepared.issues.map(issue => ({ name: issue.name, text: issue.text })) };
+      out = { links: prepared.links, issues: prepared.issues.map(issue => ({ name: issue.name, text: issue.text })), took: Date.now() - started };
     } else if (fn === "prompt") out = Reader.promptFor(Reader.prepare(args[0]), args[1] || []);
     else if (fn === "check") {
       const started = Date.now();

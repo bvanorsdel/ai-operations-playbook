@@ -38,23 +38,29 @@
     return now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
   }
 
-  /* Splits what was matched into the address and the punctuation that only followed it: "x)." after "(see x)." */
+  /* Splits what was matched into the address and the punctuation that only followed it: "x)." after "(see x)."
+     The brackets are counted once, so a long run of them costs no more than its length. */
   function tidy(found) {
-    let end = found.length;
+    let end = found.length, opens = 0, closes = 0;
+    for (const letter of found) {
+      if (letter === "(") opens++;
+      else if (letter === ")") closes++;
+    }
     for (;;) {
       const last = found[end - 1];
-      const body = found.slice(0, end);
       if (end && ".,;:!?".includes(last)) end--;
-      else if (last === ")" && body.split(")").length > body.split("(").length) end--;
-      else break;
+      else if (last === ")" && closes > opens) {
+        end--;
+        closes--;
+      } else break;
     }
     return [found.slice(0, end), found.slice(end)];
   }
 
   /* A web address with the common tracking parts taken off, or null when it isn't an ordinary web link. */
   function clean(address) {
+    if (String(address).length > RULES.maxAddress) return null;
     const text = tidy(String(address))[0].replace(/&amp;/gi, "&");
-    if (text.length > RULES.maxAddress) return null;
     let url;
     try {
       url = new URL(text);
@@ -95,6 +101,7 @@
       if (names.has(name)) throw new Error("Two newsletters are called " + name + ".");
       names.add(name);
       const text = unnumber(String((issue && issue.text) || "").replace(/\r\n?/g, "\n")).replace(ADDRESS, found => {
+        if (found.length > RULES.maxAddress) return "[link removed]";
         const [address, after] = tidy(found);
         const url = clean(address);
         if (!url) return "[link removed]" + after;

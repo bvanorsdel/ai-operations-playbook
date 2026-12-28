@@ -121,6 +121,7 @@ class Links(NeedsNode):
 
     def test_every_http_address_becomes_a_number_and_the_same_address_the_same_number(self):
         prepared = js("prepare", ISSUES)
+        prepared.pop("took")
         self.assertEqual(prepared["links"], [
             {"n": 1, "url": "https://towncrier.example/market?id=7", "issues": ["Town Crier", "Shop Talk"]},
             {"n": 2, "url": "https://shoptalk.example/fees", "issues": ["Shop Talk"]}])
@@ -319,8 +320,14 @@ class TheAnswer(NeedsNode):
             result = js("check", ISSUES, json.dumps([bad]).replace('"DEEP"', "[" * 3000 + "]" * 3000), [])
             self.assertLess(result["took"], 2000, name)
             self.assertEqual(len(result["stories"]) + len(result["thrown"]), 1, name)
-        slow = js("prepare", [{"name": "A", "text": "See https://a.example/" + "." * 40000 + " and " + "https://a.example/x " * 2000}])
-        self.assertEqual(len(slow["links"]), 2)
+        for name, tail in {"dots": "." * 150000, "closing brackets": ")" * 150000, "both": ").,;" * 40000, "one long address": "x" * 150000}.items():
+            slow = js("prepare", [{"name": "A", "text": "See https://a.example/" + tail + " and " + "https://a.example/x " * 2000}])
+            self.assertLess(slow["took"], 2000, name)
+            self.assertEqual([link["url"] for link in slow["links"]], ["https://a.example/x"], name)
+            self.assertTrue(slow["issues"][0]["text"].startswith("See [link removed] and [L1] [L1]"), name)
+        short = js("prepare", [{"name": "A", "text": "(see https://a.example/a(b)c)))). Then https://a.example/d?!"}])
+        self.assertEqual(([link["url"] for link in short["links"]], short["issues"][0]["text"]),
+                         (["https://a.example/a(b)c", "https://a.example/d"], "(see [L1])))). Then [L2]?!"))
 
 
 class TheList(NeedsNode):

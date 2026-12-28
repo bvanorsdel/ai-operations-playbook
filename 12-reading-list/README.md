@@ -21,7 +21,7 @@ I read several newsletters about AI, and they overlap. The same story arrives se
 
 | File | What it does |
 |---|---|
-| [reader.js](reader.js) | Numbers the links, writes the request, and checks the answer. About 250 lines |
+| [reader.js](reader.js) | Numbers the links, writes the request, and checks the answer. About 260 lines |
 | [index.html](index.html), [list.js](list.js), [list.css](list.css) | The page: days, categories, search, "Start here", and a place to run your own |
 | [build.js](build.js) | The same steps from the command line, writing the list to `stories.js` |
 | [sample/](sample/) | Three made-up newsletters, last week's list, and a recorded answer |
