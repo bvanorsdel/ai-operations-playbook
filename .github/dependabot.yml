@@ -1,0 +1,15 @@
+# The workflows pin each outside step to an exact commit. This keeps those pins current.
+# The tools themselves use only Python's standard library, so there is nothing else to watch.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait a week before taking a new release, in case it turns out to be a bad one.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
