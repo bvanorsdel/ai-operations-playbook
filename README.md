@@ -6,9 +6,9 @@ I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how s
 
 AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
 
-This repo holds thirteen examples and a map. Twelve examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
+This repo holds fourteen examples and a map. Thirteen examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
-**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Two of the tools run in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
+**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Three of the tools run in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html), [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html) and [a shortlist of tenders to rate](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
 ## Two ways in
 
@@ -21,6 +21,7 @@ You don't need to read any code. Each of these opens with a business problem.
 | [One process, start to finish](13-process-to-product/) | Research before a sales call was slow, and on a full day it got skipped | How that job became a product, step by step: what an AI does, what plain code checks, and where a person decides |
 | [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
 | [The inbox assistant](9-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one |
+| [Watch, score, act](14-watch-score-act/) | Work worth answering was posted in several places, among hundreds of things that didn't fit | A system that sorts what's found, has an AI read the close ones, and waits for a person's rating before anything is drafted. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html). It comes with [a guide](14-watch-score-act/guide.md) for building your own with your AI assistant, and [a starter kit](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/watch-starter.zip) to download |
 | [One board for people and AI](11-shared-board/) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and paste in your own |
 | [One reading list](12-reading-list/) | The same story arrived in several newsletters, and I missed the one that mattered | An AI merges and summarizes, and a program checks every story. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html) and run your own |
 | [When AI should ask](1-when-ai-should-ask/) | Work kept stopping while an AI waited for my answer | Templates that say what AI may decide alone |
@@ -153,13 +154,13 @@ following instructions? What would you still want to see before trusting it?
 
 The templates are plain text. Copy them and change whatever you like.
 
-The tools need Python 3.11 or later. The merge planner and the orchestrator also need Git, and the planner needs GitHub's `gh`. The board and the reading list are different: their pages need only a browser, and their command-line checks need [Node](https://nodejs.org). To run every test:
+The tools need Python 3.11 or later. The merge planner and the orchestrator also need Git, and the planner needs GitHub's `gh`. Three examples are different: the board, the reading list and watch, score, act. Their pages need only a browser, and their command-line versions need [Node](https://nodejs.org). To run every test:
 
 ```
 python run_tests.py
 ```
 
-Without Node, the tests of the board's and the reading list's own logic are skipped, and the run says how many.
+Without Node, the tests of those three examples' own logic are skipped, and the run says how many.
 
 AI agents wrote the code here under my direction. All companies, messages and numbers in the samples are made up. The client in [Teaching a team](10-teaching-a-team/) is real and isn't named. The real system is private, so these are new versions of its ideas, not copies of its files.
 

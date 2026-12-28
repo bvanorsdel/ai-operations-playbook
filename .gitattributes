@@ -3,3 +3,6 @@
 *.png binary
 *.webp binary
 *.mp4 binary
+# Never touch the line endings inside these.
+*.pdf binary
+*.zip binary

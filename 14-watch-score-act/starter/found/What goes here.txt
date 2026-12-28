@@ -1,0 +1,2 @@
+One file for each source goes in this folder, in the same form as the files in sample/found.
+Your assistant makes them. See step 4 of the guide.
