@@ -62,7 +62,7 @@ The pieces:
 
 ### Try it
 
-- **With nothing but a browser:** [open the page](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html). It replays the run shown above. For each message it shows what arrived, what the free first stage did, what the AI answered and was told, what the fixed checks did, and the draft.
+- **With nothing but a browser:** [open the page](https://bvanorsdel.github.io/ai-operations-playbook/9-inbox-assistant/index.html). It replays the run shown above. For each message it shows what arrived, what the free first stage did, the answer recorded for the AI stage and what an AI would be told, what the fixed checks did, and the draft.
 - **With nothing but Python:** open a terminal in this folder, `9-inbox-assistant`, and run the command above. The answers are recorded, so no AI is asked and nothing is spent. Run it twice, and the second run does nothing.
 - **With a real AI:** delete the `drafts` folder and the `outcomes.jsonl` file that the first run left, or the program will say "Nothing new." Then run it again without `--answers`. The program runs the command named in `rules.toml` once for each message that gets past the first stage. The one in the file starts Claude Code with every tool and connection switched off, and without your own add-ons, saved instructions or connections. Any command works if it reads the instruction and prints one answer.
 - **With your own mail:** save a few messages as `.eml` files and point the program at the folder. Change `rules.toml` and `help.md` first.

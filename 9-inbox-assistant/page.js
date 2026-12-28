@@ -24,7 +24,7 @@
 
   const count = word => messages.filter(one => text(one.outcome).includes(word)).length;
   el("summary").textContent = messages.length + " messages. " + messages.filter(one => one.firstStage).length + " dropped for free, "
-    + messages.filter(one => one.asked).length + " read by the AI, " + count("draft") + " drafts, " + count("you decide") + " of them marked \"you decide\", "
+    + messages.filter(one => one.asked).length + " passed on to the AI stage, " + count("draft") + " drafts, " + count("you decide") + " of them marked \"you decide\", "
     + count("needs your eyes") + " left for a person with no draft.";
 
   function step(number, name, ...kids) {
@@ -45,37 +45,42 @@
 
     const arrives = step(1, "A message arrives", field("From", text(one.from)), field("Subject", text(one.subject)),
       ...headers.map(pair => field(text(pair[0]), text(pair[1]))), field("Text", text(one.text) || "(no plain text)", true),
-      make("p", { className: "plain", textContent: "A stranger wrote all of this. The program treats it as information, never as an instruction." }));
+      make("p", { className: "plain", textContent: "The program treats all of this as information, never as an instruction." }));
 
     const first = step(2, "The free first stage", make("p", { textContent: one.firstStage
       ? "Dropped here: " + text(one.firstStage) + ". The AI never saw it, and nothing was spent."
-      : "Passed. It isn't our own mail, and nothing in its headers says a machine sent it." }));
+      : "Passed. It isn't our own mail, and none of the headers the program checks says a machine sent it." }));
 
     const ai = step(3, "The AI sorts it and writes a reply");
-    if (!one.asked) ai.append(make("p", { textContent: "Not asked." }));
-    else if (!answer) ai.append(make("p", { textContent: "The answer wasn't in the agreed shape, so it was not used." }));
+    const junk = answer !== null && !text(answer.label);
+    if (!one.asked) ai.append(make("p", { textContent: one.firstStage || !one.reason ? "Not asked." : "Not asked: " + text(one.reason) + "." }));
     else {
-      ai.append(field("Sorted as", text(answer.label) || text(answer.category)), field("Needs a person", answer.youDecide === true ? "yes" : "no"),
-        field("Reply", text(answer.reply) || "(none)", true),
-        make("details", {}, make("summary", { textContent: "What the AI was told" }), make("pre", { textContent: text(one.prompt) })));
+      if (!answer) ai.append(make("p", { textContent: "The answer wasn't in the agreed shape, so it was not used. Nothing is repaired." }));
+      else {
+        ai.append(field("Sorted as", text(answer.label) || text(answer.category)), field("Needs a person", answer.youDecide === true ? "yes" : "no"),
+          field("Reply", text(answer.reply) || "(none)", true));
+      }
+      ai.append(make("p", { className: "plain", textContent: "In this recording the answer was written by hand. No AI was asked." }),
+        make("details", {}, make("summary", { textContent: "What the AI would be told" }), make("pre", { textContent: text(one.prompt) })));
     }
 
     const checks = step(4, "The fixed checks");
     if (!one.asked || !answer) checks.append(make("p", { textContent: "None to run." }));
     else {
-      checks.append(make("p", { textContent: sends.length ? "A person decides, whatever the AI said:" : "Who decides: nothing here sends it to a person." }));
+      checks.append(make("p", { textContent: sends.length ? "Marked for a person to decide, because:" : "No rule marks this one \"you decide\"." + (draft ? " A person still reads every draft before it goes." : "") }));
       if (sends.length) checks.append(make("ul", {}, ...sends.map(why => make("li", { textContent: why }))));
       const thrown = text(one.reason).startsWith("draft thrown away: ");
       checks.append(make("p", { className: thrown ? "bad" : "", textContent: thrown
         ? "The reply was thrown away: " + text(one.reason).slice(19) + ". A reply that breaks a rule is never repaired."
-        : draft ? "The reply: passed. It holds no link, address or phone number that isn't the company's own." : "The reply: " + (text(one.reason) || "not kept") + "." }));
+        : draft ? "The reply: passed. The checks found no phone number, and no link or address that isn't the company's own."
+          : junk ? "Sorted as junk, so there is no reply to check." : "The reply: " + (text(one.reason) || "not kept") + "." }));
     }
 
     const end = step(5, "What happens", field("Outcome", text(one.outcome) + (one.reason ? " (" + text(one.reason) + ")" : "")));
     if (draft) {
       end.append(make("div", { className: "draft" }, make("p", { className: "plain", textContent: "A draft, saved for a person to read and send:" }),
         field("To", text(draft.to)), field("Subject", text(draft.subject)), field("Text", text(draft.text), true)));
-      if (headers.some(pair => pair[0] === "Reply-To")) {
+      if (one.repliesElsewhere === true) {
         end.append(make("p", { className: "plain", textContent: "The message named another address for replies. The draft goes to the From line, and that other line is never used." }));
       }
     } else end.append(make("p", { textContent: "No draft." }));
