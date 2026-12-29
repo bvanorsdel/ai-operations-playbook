@@ -38,7 +38,7 @@ Go through the review record and your own notes. Everything unfinished gets exac
 
 - **Do it now:** it's small, and it belongs to this change.
 - **A new task:** written so a stranger could do it.
-- **Watch it:** on the [watch list](../../../7-checking-yourself/watch-list.md), with a check and a date.
+- **Watch it:** on the [watch list](../../../07-checking-yourself/watch-list.md), with a check and a date.
 - **Drop it:** with a reason.
 
 "We'll keep an eye on it" isn't on the list.
@@ -49,4 +49,4 @@ Remove the separate copies and branches that belong to this change. Look inside 
 
 ## 6. Report
 
-Use the [five-line report](../../../1-when-ai-should-ask/end-of-work-report.md). Lead with whether customers will notice anything.
+Use the [five-line report](../../../01-when-ai-should-ask/end-of-work-report.md). Lead with whether customers will notice anything.

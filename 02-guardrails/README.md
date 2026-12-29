@@ -31,7 +31,7 @@ Four more, added later:
 
 | Hook | What it does | If it breaks |
 |---|---|---|
-| [`check_report.py`](hooks/check_report.py) | Sends back an [end-of-work report](../1-when-ai-should-ask/end-of-work-report.md) that's out of shape or says "you" without saying who. It does this once, then lets it through. | Work continues. |
+| [`check_report.py`](hooks/check_report.py) | Sends back an [end-of-work report](../01-when-ai-should-ask/end-of-work-report.md) that's out of shape or says "you" without saying who. It does this once, then lets it through. | Work continues. |
 | [`safe_push.py`](hooks/safe_push.py) | Refuses to send work in three ways that hide a problem: forced, with the checks skipped, or with the result cut off. | Work continues. The real lock belongs in GitHub. |
 | [`usage_log.py`](hooks/usage_log.py) | Notes which skills run. The other hooks tell it when they step in, except the production check, which I kept as simple as possible. | Work continues. |
 | [`show_board.py`](hooks/show_board.py) | Shows the top of your list of open work when a session starts. | Work continues. |

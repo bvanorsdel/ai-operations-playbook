@@ -196,7 +196,7 @@ class ThePage(unittest.TestCase):
         sheet = (HERE / "page.css").read_text(encoding="utf-8")
         self.assertNotIn("url(", sheet)
         self.assertNotIn("@import", sheet)
-        self.assertEqual(re.findall(r'href="(https?://[^"]+)"', page), ["https://github.com/bvanorsdel/ai-operations-playbook/blob/main/9-inbox-assistant/README.md"] * 2)
+        self.assertEqual(re.findall(r'href="(https?://[^"]+)"', page), ["https://github.com/bvanorsdel/ai-operations-playbook/blob/main/09-inbox-assistant/README.md"] * 2)
 
     def test_the_page_has_only_the_tags_it_should(self):
         """Read the way a browser reads it, so a rule tucked inside a comment, or a tag in capitals, doesn't pass."""

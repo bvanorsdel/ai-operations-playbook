@@ -30,8 +30,9 @@ LIST = ROOT / "sitemap.xml"
 SCHEMA = "http://www.sitemaps.org/schemas/sitemap/0.9"
 GOOGLE = "google9953a09a52bd555b.html"
 BING = "BingSiteAuth.xml"
-# The site doesn't publish this page, and the proof file isn't a page for readers.
-LEFT_OUT = {"CONTRIBUTING.md", GOOGLE}
+# The site doesn't publish the first, and the proof file isn't a page for readers. The
+# last only says where an example moved to, and it's due to be removed in February 2027.
+LEFT_OUT = {"CONTRIBUTING.md", GOOGLE, "1-when-ai-should-ask/README.md"}
 SKIP = {"node_modules", "__pycache__", "venv"}
 
 

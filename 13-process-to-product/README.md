@@ -45,7 +45,7 @@ I wrote the job down as steps first, and for each step asked who should do it: p
 
 A briefing shows its sources beside its facts. What the research couldn't confirm isn't hidden. It's labeled, and open questions can go on a short list to ask on the call.
 
-The rule in step 8 about stock closing lines came from [reading 296 messages by hand](../5-human-grading/).
+The rule in step 8 about stock closing lines came from [reading 296 messages by hand](../05-human-grading/).
 
 ## What it changed
 
@@ -89,8 +89,8 @@ I'd start with the simple shape. The first version had a step for everything. On
 
 | Part of the product | Example |
 |---|---|
-| How its code gets written and checked | [The factory line](../6-factory-line/), [Guardrails](../2-guardrails/), [AI reviewing AI](../3-ai-reviewing-ai/) |
-| How I found the stock phrases in its messages | [Human grading](../5-human-grading/) |
-| How its support mail gets a first answer | [The inbox assistant](../9-inbox-assistant/) |
-| How its marketing channels are judged | [Weekly numbers](../4-weekly-numbers/) |
+| How its code gets written and checked | [The factory line](../06-factory-line/), [Guardrails](../02-guardrails/), [AI reviewing AI](../03-ai-reviewing-ai/) |
+| How I found the stock phrases in its messages | [Human grading](../05-human-grading/) |
+| How its support mail gets a first answer | [The inbox assistant](../09-inbox-assistant/) |
+| How its marketing channels are judged | [Weekly numbers](../04-weekly-numbers/) |
 | What a system like it looks like in one picture | [The map](../system-map/) |

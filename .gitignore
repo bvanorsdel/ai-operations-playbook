@@ -6,5 +6,5 @@ __pycache__/
 .env*
 .DS_Store
 # What the inbox assistant writes when you try it
-9-inbox-assistant/drafts/
-9-inbox-assistant/outcomes.jsonl
+09-inbox-assistant/drafts/
+09-inbox-assistant/outcomes.jsonl

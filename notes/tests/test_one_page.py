@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 REPO = "https://github.com/bvanorsdel/ai-operations-playbook"
 SITE = "https://bvanorsdel.github.io/ai-operations-playbook"
+# Not an example. Its one page says where an example went, so that older links
+# still lead somewhere. Due to be removed in February 2027, with the test below.
+MOVED = "1-when-ai-should-ask"
 PAGE = (ROOT / "notes" / "on-one-page.md").read_text(encoding="utf-8")
 FRONT = (ROOT / "README.md").read_text(encoding="utf-8")
 
@@ -36,7 +39,8 @@ class OnePage(unittest.TestCase):
 
     def test_every_example_and_page_is_named(self):
         wanted = [f"{REPO}/blob/main/{folder.name}/README.md" for folder in ROOT.iterdir()
-                  if folder.is_dir() and (folder.name[0].isdigit() or folder.name == "system-map")]
+                  if (folder / "README.md").is_file() and folder.name != MOVED
+                  and (folder.name[0].isdigit() or folder.name == "system-map")]
         wanted += [f"{REPO}/blob/main/{page.relative_to(ROOT).as_posix()}"
                    for folder in ("notes", "tools") for page in sorted((ROOT / folder).glob("*.md"))
                    if page.name != "on-one-page.md"]
@@ -44,13 +48,19 @@ class OnePage(unittest.TestCase):
         for address in wanted:
             self.assertIn(f"]({address})", PAGE)
 
+    def test_the_old_folder_only_points_at_the_new_one(self):
+        pages = [path.name for path in (ROOT / MOVED).iterdir() if not path.name.startswith((".", "__"))]
+        self.assertEqual(pages, ["README.md"])
+        self.assertIn("](../01-when-ai-should-ask/)", (ROOT / MOVED / "README.md").read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "01-when-ai-should-ask" / "README.md").is_file())
+
     def test_the_counts_match_their_sources(self):
         map_page = (ROOT / "system-map" / "README.md").read_text(encoding="utf-8")
         parts = re.search(r"(\d+) parts and \d+ connections", map_page)[1]
         self.assertIn(f"A system with {parts} parts", PAGE)
-        skills = len(list((ROOT / "6-factory-line" / "skills").glob("*/SKILL.md")))
+        skills = len(list((ROOT / "06-factory-line" / "skills").glob("*/SKILL.md")))
         self.assertIn(f"{('Zero One Two Three Four Five Six Seven Eight Nine'.split())[skills]} skills", PAGE)
-        hooks = len(list((ROOT / "2-guardrails" / "hooks").glob("*.py")))
+        hooks = len(list((ROOT / "02-guardrails" / "hooks").glob("*.py")))
         self.assertIn(f"{('Zero One Two Three Four Five Six Seven Eight Nine'.split())[hooks]} small scripts", PAGE)
 
     def test_front_page_prompts_start_from_this_page(self):

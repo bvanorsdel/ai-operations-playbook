@@ -16,7 +16,7 @@ I use AI to do the reading, the research and the first drafts. Anything that rea
 
 Each audience gets its own group in [lemlist](https://www.lemlist.com), so I can tell which kind of buyer responds. The links in each group carry a tag, and [PostHog](https://posthog.com) reads the tag when somebody visits. That's how a sign-up gets traced back to the email that caused it.
 
-Every Monday the AI collects the counts, and a script applies stop rules we agreed on in advance. [Example 4](../4-weekly-numbers/) is a version you can copy. That job can only read. It can't change a campaign, and it never looks up a customer in an outside tool.
+Every Monday the AI collects the counts, and a script applies stop rules we agreed on in advance. [Example 4](../04-weekly-numbers/) is a version you can copy. That job can only read. It can't change a campaign, and it never looks up a customer in an outside tool.
 
 **Watch for:** some sign-ups can't be traced, such as people who sign in with Google. Those are reported as unknown, because guessing would flatter whichever channel I like best.
 
@@ -43,6 +43,6 @@ The tool did its job. In eight weeks it sent about 700 alerts. In the last five 
 
 We had set a stop rule the day it started: fewer than three useful conversations across two weeks in a row, and it ends. The rule was met by mid-October. I ended it in mid-November, about a month late.
 
-That drift is what a stop rule is meant to prevent. A rule also needs a date, and something that says out loud when it's been met. [The weekly page](../4-weekly-numbers/) does that.
+That drift is what a stop rule is meant to prevent. A rule also needs a date, and something that says out loud when it's been met. [The weekly page](../04-weekly-numbers/) does that.
 
 What worked better was asking. One honest question, posted once, got replies from four salespeople. It was the most useful information the whole experiment produced.
