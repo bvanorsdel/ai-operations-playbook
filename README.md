@@ -4,7 +4,7 @@ I help companies use AI for real work. This repo shows how I do it in my own bus
 
 I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how sales, marketing and operations teams work, mostly through CRM programs, and trained the people who had to live with the change. Since 2022 I've done the same with AI. I trained client teams to use it, and then founded [SalesBriefAI](https://salesbriefai.com), a B2B software product that does the research a salesperson would otherwise do by hand before a call.
 
-AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory.
+AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory, after factories so automated that they run with the lights off. Mine keeps the lights on in [three places where a person decides](notes/how-a-change-ships.md).
 
 This repo holds fourteen examples and a map. Thirteen examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
