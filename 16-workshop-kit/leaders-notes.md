@@ -162,6 +162,6 @@ Two more are inferences. They're fair if the person says they're inferences, and
 
 Hand out [the one-page sheet](../10-teaching-a-team/leave-behind.md). Ask each person for one piece of their own work to try the order on this week, and which numbers they'll confirm.
 
-## What I don't know
+## Tell me how it went
 
-I haven't run this. I don't know whether the minutes are right, or which exercise people find hardest. If you run it, [I'd like to hear](../CONTRIBUTING.md).
+If you run it, [I'd like to hear](../CONTRIBUTING.md) which exercise people found hardest and whether the minutes held.

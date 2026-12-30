@@ -111,11 +111,12 @@
     drawResults();
   }
 
-  const mayReplace = () => !edited || window.confirm("This replaces what's in the form. Go on?");
+  /* Asked before anything typed is thrown away: edits in the form, or text in the box that the form hasn't read. */
+  const mayReplace = keepsText => !(edited || (waiting && !keepsText)) || window.confirm("This replaces what you've typed. Go on?");
 
   el("starts").replaceChildren(...STARTS.map(([key, label]) => {
     const button = make("button", { type: "button", textContent: label });
-    button.addEventListener("click", () => { if (mayReplace()) show(key ? EXAMPLES[key] : "", label + "."); });
+    button.addEventListener("click", () => { if (mayReplace(false)) show(key ? EXAMPLES[key] : "", label + "."); });
     return button;
   }));
   el("title").addEventListener("input", () => { sheet.title = el("title").value; changed(); });
@@ -136,11 +137,12 @@
   el("read").addEventListener("click", () => {
     const text = el("text").value;
     if (!text.trim()) return void say("There's no text in the box to read.");
-    if (!mayReplace()) return;
+    if (!mayReplace(true)) return;
     show(text, "Your worksheet.");
     edited = true;
   });
   el("fresh").addEventListener("click", () => {
+    if (waiting && !window.confirm("This replaces the text in the box with the form's text. Go on?")) return;
     waiting = false;
     say("");
     drawResults();

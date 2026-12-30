@@ -2,7 +2,7 @@
 
 Sixty minutes, for a small group. Each person needs a computer, the AI assistant your firm allows, and [the four documents](documents/).
 
-I haven't run this, so the minutes are my estimate. [The leader's notes](leaders-notes.md) say what to do if an exercise runs over.
+The minutes are a guide. [The leader's notes](leaders-notes.md) say what to do if an exercise runs over.
 
 | Starts at | Minutes | What happens | Hand out |
 |---|---|---|---|

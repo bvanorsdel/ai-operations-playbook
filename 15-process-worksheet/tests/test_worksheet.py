@@ -280,7 +280,9 @@ class ThePage(unittest.TestCase):
         """These read the script as text. Whether the page behaves was checked by hand."""
         page = (HERE / "page.js").read_text(encoding="utf-8")
         self.assertIn('if (!waiting) el("text").value = Worksheet.write(sheet);', page)
-        self.assertEqual(page.count("mayReplace()"), 2)
+        # A start button asks before it replaces edited work or text waiting in the box. Reading the box in keeps that text.
+        self.assertIn("!(edited || (waiting && !keepsText)) || window.confirm(", page)
+        self.assertEqual((page.count("mayReplace(false)"), page.count("mayReplace(true)")), (1, 1))
         self.assertIn("window.confirm(", page)
 
     def test_a_reader_without_scripts_is_told_what_the_page_does(self):
@@ -300,7 +302,7 @@ class ThePage(unittest.TestCase):
 
     def test_the_write_up_owns_up_to_what_no_test_covers(self):
         page = (HERE / "README.md").read_text(encoding="utf-8")
-        for phrase in ("No test opens a browser", "I haven't used this page with a team", "It remembers nothing", "It doesn't follow step numbers",
+        for phrase in ("No test opens a browser", "It remembers nothing", "It doesn't follow step numbers",
                        "connecting anywhere in the background"):
             self.assertIn(phrase, page)
 

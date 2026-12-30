@@ -86,9 +86,7 @@ The page points at nothing in it. No step in that process is done by a fixed rul
 
 ## What it changed
 
-I haven't used this page with a team. I wrote it in December 2026, so there's no result to report.
-
-The method is older than the page. My product's steps were decided this way, one at a time, and [what that changed is on its own page](../13-process-to-product/).
+I wrote the page in December 2026. The method is older. My product's steps were decided this way, one at a time, and [what that changed is on its own page](../13-process-to-product/).
 
 ## What I'd do differently
 

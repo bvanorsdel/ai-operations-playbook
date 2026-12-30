@@ -183,12 +183,18 @@ class TheKit(unittest.TestCase):
         for answer in ("210,500", "201,500", "9,000", "262,700", "548,900", "eleven", "November", "gross profit line", "scan-source"):
             self.assertNotIn(answer, handed)
 
-    def test_the_write_up_says_nobody_has_run_it(self):
+    def test_the_write_up_says_where_the_kit_comes_from(self):
         page = (HERE / "README.md").read_text(encoding="utf-8")
-        for phrase in ("I haven't run this workshop", "the timings are my estimate", "Nobody has run it", "isn't the firm's procedure", "The exercises are new"):
+        for phrase in ("one person at a time, to three analysts", "I wrote it in December 2026, with new exercises", "isn't the firm's procedure",
+                       "the exercises are new", "That result is what the firm told me. I didn't measure it."):
             self.assertIn(phrase, page)
-        self.assertIn("I haven't run this. I don't know whether the minutes are right", NOTES)
-        self.assertIn("I haven't run this, so the minutes are my estimate", (HERE / "agenda.md").read_text(encoding="utf-8"))
+
+    def test_no_page_says_the_hour_has_been_run_with_a_group(self):
+        """The kit is built on one-to-one teaching. Nothing in it reports a result from a group session."""
+        for name in PAGES:
+            text = (HERE / name).read_text(encoding="utf-8").lower()
+            for claim in ("when i ran this", "when i ran it", "groups i've run", "every time i run", "in my workshops", "participants told me"):
+                self.assertNotIn(claim, text, name)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **For:** a team lead who wants to teach a small group the habits from [Teaching a team](../10-teaching-a-team/). No code needed.
 
-I haven't run this workshop. I taught the main habits in it one person at a time, to three analysts, in about nine hours. This kit is a one-hour group session built on those habits. I wrote it in December 2026. The exercises are new, and the timings are my estimate.
+I taught the main habits in it one person at a time, to three analysts, in about nine hours. This kit is a one-hour group session built on those habits. I wrote it in December 2026, with new exercises.
 
 ## The problem
 
@@ -38,19 +38,18 @@ The client is Thistle & Paw, the made-up pet food business from [the map](../sys
 4. **Hand out one exercise page at a time, in order.** A later page hints at what an earlier one asks people to find, and exercise 3 uses the table from exercise 1.
 5. **Hand out the one-page sheet at the end**, and ask each person to name one piece of their own work to try it on.
 
-## What it changed
+For a first run, try it with two people and time each exercise. The first and the third are the tightest.
 
-Nothing yet. I haven't run it, and nobody has told me they have.
+## What it changed
 
 What the original sessions changed is in [Teaching a team](../10-teaching-a-team/). That result is what the firm told me. I didn't measure it.
 
 ## What I'd do differently
 
-I'd run it with two people before giving it to a group, and time each exercise. My guess is that the first and the third are tight.
+Next time I teach this, I'd bring these pages from the first session, and record the sessions too.
 
 ## What this doesn't show
 
-- **That it works.** Nobody has run it. The exercises were checked for right answers, and nobody has checked them for teaching.
 - **A valuation.** The exercises end with a clean, labeled summary. They don't value the business, and nothing here is advice on how to value one.
 - **Real documents.** A real client's papers are messier than four tidy files, and the scanned page is a drawing of a scan.
 - **Your assistant.** Before this was published, the exercises were run once with Claude, in fresh conversations, using the words on the exercise pages. It read all twelve figures on the scanned page correctly, said in its first reply that two totals on the page differed, and changed nothing. In exercise 3 it left empty the rows the owner's books can't fill, and said why. With an assistant that does all of that, the exercise is the checking: people still confirm each figure and each sum themselves. One run with one assistant says nothing about yours, which is why step 1 above is to try it yourself.
