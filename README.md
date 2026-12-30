@@ -6,9 +6,9 @@ I'm Bill Van Orsdel, a product manager and builder. For 20 years I changed how s
 
 AI agents write, test and review that product's code, and a person stays at the controls. I decide what gets built and what reaches customers. People call this a dark software factory, after factories so automated that they run with the lights off. Mine keeps the lights on in [three places where a person decides](notes/how-a-change-ships.md).
 
-This repo holds fourteen examples and a map. Thirteen examples come from that work, rewritten so other teams can use them. One comes from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
+This repo holds sixteen examples and a map. Fourteen examples come from that work, rewritten so other teams can use them. Two come from teaching a client's team. Each one starts with a problem and ends with what I would do differently.
 
-**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Four of the tools open in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html), [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html), [a shortlist of tenders to rate](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html) and [a support inbox, replayed one message at a time](https://bvanorsdel.github.io/ai-operations-playbook/09-inbox-assistant/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
+**Short on time?** Read [the whole repo on one page](notes/on-one-page.md), or [ask your own assistant](#ask-your-own-assistant) about it. Five of the tools open in your browser with nothing to install: [a board for people and AI agents](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html), [a reading list made from several newsletters](https://bvanorsdel.github.io/ai-operations-playbook/12-reading-list/index.html), [a shortlist of tenders to rate](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html), [a support inbox, replayed one message at a time](https://bvanorsdel.github.io/ai-operations-playbook/09-inbox-assistant/index.html) and [a worksheet for turning a process into steps](https://bvanorsdel.github.io/ai-operations-playbook/15-process-worksheet/index.html). There's more about me [on LinkedIn](https://www.linkedin.com/in/billvanorsdel).
 
 ## Two ways in
 
@@ -19,7 +19,9 @@ You don't need to read any code. Each of these opens with a business problem.
 | Start here | The problem | What you can use |
 |---|---|---|
 | [One process, start to finish](13-process-to-product/) | Research before a sales call was slow, and on a full day it got skipped | How that job became a product, step by step: what an AI does, what plain code checks, and where a person decides |
+| [A process worksheet](15-process-worksheet/) | Nobody can say which parts of a job to hand to an AI until the job is written down as steps | A form that asks, for each step, who does it, what checks it and when it stops, and then points at what's blank. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/15-process-worksheet/index.html). It comes with two filled-in examples |
 | [Teaching a team](10-teaching-a-team/) | A client's analysts wanted AI to get things done in one shot, and their source documents came in many formats | How I taught three analysts in about nine hours, and a one-page sheet to hand to your own team |
+| [A workshop kit](16-workshop-kit/) | Teaching one person at a time doesn't repeat by itself | One hour for a small group, built on that teaching: an agenda, three exercises, four made-up documents with things to catch in them, and notes for whoever leads it. I haven't run it yet |
 | [The inbox assistant](09-inbox-assistant/) | Mail that needed a quick answer waited until I noticed it | A program that sorts mail and writes draft replies for you to send. It has no code that can send one. [Watch a recorded run](https://bvanorsdel.github.io/ai-operations-playbook/09-inbox-assistant/index.html) |
 | [Watch, score, act](14-watch-score-act/) | Work worth answering was posted in several places, among hundreds of things that didn't fit | A system that sorts what's found, has an AI read the close ones, and waits for a person's rating before anything is drafted. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/index.html). It comes with [a guide](14-watch-score-act/guide.md) for building your own with your AI assistant, and [a starter kit](https://bvanorsdel.github.io/ai-operations-playbook/14-watch-score-act/watch-starter.zip) to download |
 | [One board for people and AI](11-shared-board/) | I couldn't see each morning what needed me and what an AI agent could get on with | A board drawn from one plain text file. [Open it](https://bvanorsdel.github.io/ai-operations-playbook/11-shared-board/index.html) and paste in your own |
@@ -154,13 +156,13 @@ following instructions? What would you still want to see before trusting it?
 
 The templates are plain text. Copy them and change whatever you like.
 
-The tools need Python 3.11 or later. The merge planner and the orchestrator also need Git, and the planner needs GitHub's `gh`. Three examples are different: the board, the reading list and watch, score, act. Their pages need only a browser, and their command-line versions need [Node](https://nodejs.org). The inbox assistant has a page too, which replays a recorded run. To run every test:
+The tools need Python 3.11 or later. The merge planner and the orchestrator also need Git, and the planner needs GitHub's `gh`. Three examples are different: the board, the reading list and watch, score, act. Their pages need only a browser, and their command-line versions need [Node](https://nodejs.org). The inbox assistant has a page too, which replays a recorded run. So does the process worksheet, and its page is the whole of it. To run every test:
 
 ```
 python run_tests.py
 ```
 
-Without Node, the tests of those three examples' own logic are skipped, and the run says how many.
+Without Node, the tests of those three examples' own logic, and of the worksheet's, are skipped, and the run says how many.
 
 The same tests run on every change, on Linux and Windows, and nothing reaches `main` until they pass: [![Tests](https://github.com/bvanorsdel/ai-operations-playbook/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bvanorsdel/ai-operations-playbook/actions/workflows/tests.yml)
 

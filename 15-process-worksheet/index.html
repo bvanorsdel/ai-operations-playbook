@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The browser enforces this: the page may load its own two kinds of file, scripts and styles, and its scripts may not connect anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A worksheet for turning a process into steps</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <h1>A worksheet for turning a process into steps</h1>
+  <p>Write down what happens today, one step at a time. For each step say who does it, what checks it, and when it stops. The page points at the blanks. <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/15-process-worksheet/README.md">How to use it</a>.</p>
+</header>
+<!-- For a reader that runs no scripts, such as an AI assistant asked to open this page. -->
+<noscript>
+  <p>This page is a form for writing a business process down as steps, and it needs scripts to work. Each step gets four answers: what happens, who does it (a person, a fixed rule or an AI), what checks it, and when it stops. The page then lists what was left blank, such as an AI step that nothing checks. It only looks for blanks and can't judge whether a check is a good one. Two filled-in worksheets are here as plain text: <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/15-process-worksheet/examples/sales-research.md">research before a sales call</a> and <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/15-process-worksheet/examples/document-intake.md">a client's documents</a>. To read about it instead, see <a href="https://github.com/bvanorsdel/ai-operations-playbook/blob/main/15-process-worksheet/README.md">how to use it</a>.</p>
+</noscript>
+<main>
+  <div id="bar" class="screen">
+    <div id="starts" role="group" aria-label="Start from"></div>
+    <p id="shown"></p>
+  </div>
+  <ul id="unread" class="screen" role="alert"></ul>
+  <section id="form" class="screen" aria-label="Fill it in">
+    <label><span>Name of the process</span><input id="title" type="text" autocomplete="off" spellcheck="false"></label>
+    <label><span>What it's for, in words a customer would recognize</span><input id="purpose" type="text" autocomplete="off" spellcheck="false"></label>
+    <label><span>Notes, one to a line. Say here what the worksheet is based on, or anything a reader should know</span><textarea id="notes-box" rows="2" spellcheck="false"></textarea></label>
+    <ol id="steps"></ol>
+    <p><button id="add" type="button">Add a step</button></p>
+  </section>
+  <section id="result" aria-label="The worksheet">
+    <h2 id="sheet-title"></h2>
+    <p id="sheet-purpose"></p>
+    <ul id="sheet-notes"></ul>
+    <div id="scroll">
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Who does it</th><th scope="col">What checks it</th><th scope="col">When it stops</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <h2>What to look at</h2>
+    <div aria-live="polite">
+      <p id="summary"></p>
+      <ul id="points"></ul>
+      <p id="clean"></p>
+    </div>
+  </section>
+  <section id="keep" class="screen" aria-label="Keep it">
+    <h2>Keep it</h2>
+    <p>This page has no code that sends or saves what you type, and your browser blocks its scripts from connecting to anything in the background. Close the tab and it's gone. To keep a worksheet, copy the text below into a file. To pick one up again, paste its text here.</p>
+    <label for="text">The worksheet as text</label>
+    <textarea id="text" rows="14" spellcheck="false"></textarea>
+    <p><button id="copy" type="button">Copy the text</button> <button id="read" type="button">Read this text into the form</button> <button id="fresh" type="button">Show the form's text again</button> <button id="print" type="button">Print the worksheet</button></p>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script src="worksheet.js"></script>
+<script src="examples.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
