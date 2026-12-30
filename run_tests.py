@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 # Named one by one, so that a suite that goes missing is a failure.
 SUITES = ("02-guardrails", "03-ai-reviewing-ai", "04-weekly-numbers", "05-human-grading", "06-factory-line",
-          "07-checking-yourself", "09-inbox-assistant", "11-shared-board", "12-reading-list", "14-watch-score-act", "notes", "system-map")
+          "07-checking-yourself", "09-inbox-assistant", "11-shared-board", "12-reading-list", "14-watch-score-act", "15-process-worksheet", "16-workshop-kit",
+          "notes", "system-map")
 
 
 def run(folder, *arguments):
