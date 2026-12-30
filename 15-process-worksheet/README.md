@@ -26,7 +26,7 @@ I did this for [my own product](../13-process-to-product/). I wrote the job down
 | File | What it does |
 |---|---|
 | [index.html](index.html), [page.js](page.js), [page.css](page.css) | The page: a form, the worksheet as a table, and a list of what to look at. It needs a browser and nothing else |
-| [worksheet.js](worksheet.js) | Reads a worksheet from text, writes one back, and lists the blanks. About 110 lines |
+| [worksheet.js](worksheet.js) | Reads a worksheet from text, writes one back, and lists the blanks. About 120 lines |
 | [examples/](examples/) | Two filled-in worksheets, as plain text. [examples.js](examples.js) is the same two in a form the page can load |
 
 A worksheet is also plain text, so you can keep one in a file and an AI assistant can read it. A step looks like this:
